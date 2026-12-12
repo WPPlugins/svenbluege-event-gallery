@@ -1,0 +1,368 @@
+/* Event - Ajaxpaging */
+
+.ajaxpaging {
+
+	/* The navigation clips the page track. It stays invisible until the
+	   gallery had a chance to select the first image.
+
+	   The thumbnails, the paging bar and the stage: the bar belongs to the
+	   thumbnails and stands a small step below them (its margin, --eg-space-2),
+	   the stage is a block of its own and stands a clearly larger step below
+	   the bar (the padding of the navigation, --eg-space-5) - inside the clip,
+	   so the focus ring of a page button shows, and below the navigation, so
+	   the recipe of the manual which puts the stage beside it keeps the two
+	   tops in line. Until 7.0.0 a page carried a margin of its own and a
+	   minimum height of 130 px, the bar 16 px above it, and the stage touched
+	   the bar: 28 px above the bar, none below (the maintainer: "oben zu groß,
+	   unten viel zu klein"). */
+	.navigation {
+	    overflow: hidden;
+	    width: 100%;
+	    padding: 0 0 var(--eg-space-5);
+	    margin: 0;
+	    border-width: 0;
+		opacity: 0;
+		transition: opacity var(--eg-duration-slow) var(--eg-ease);
+	}
+
+	.navigation > .eg-pagination {
+		margin-top: var(--eg-space-2);
+	}
+
+	.navigation.is-ready {
+		opacity: 1;
+	}
+
+	/* All pages sit next to each other in a single row, each exactly as wide as
+	   the navigation. Paging shifts the track by whole pages - no width
+	   calculation in JavaScript needed. */
+	/* The gutter is what keeps the neighbouring pages out of sight. Without it
+	   the next page starts exactly at the right edge of the current one, so the
+	   drop shadow of its thumbnails - and the odd sub-pixel of an image - bleeds
+	   into view. It is never visible itself, because it always sits outside the
+	   clipped area. showPage() shifts by one page plus one gutter. */
+	--eg-page-gap: 40px;
+
+	/* The pages are the items of one flex line, which is as tall as the tallest
+	   page: every page stretches to it, so the paging bar and the stage below
+	   stay where they are while the pages slide. */
+	.pageContainer {
+	    display: flex;
+	    align-items: stretch;
+	    width: 100%;
+	    gap: var(--eg-page-gap);
+	    transition: transform 1s var(--eg-ease);
+	}
+	.pagerContainer {
+	    width: 100%;
+	    margin-inline-end: 0;
+	}
+
+	.page {
+		flex: 0 0 100%;
+		/* without this a wide thumbnail row would push the page past 100% and
+		   the track would no longer move by exactly one page */
+		min-width: 0;
+		max-width: 100%;
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* The thumbnails take the end of their page, so the last row of every page
+	   stands directly above the paging bar: a page with fewer rows keeps its
+	   room above them, the first page between its intro and them, and the rows
+	   of two pages line up while they slide. The script takes this margin out
+	   when it measures the intro (measureIntroHeight()). */
+	.page > .event-thumbnails {
+		margin-top: auto;
+	}
+
+	/* paging bar entries outside of the visible window */
+	.eg-pagination__list li[hidden] {
+		display: none;
+	}
+
+	/* A grid of fixed width columns: the columns line up across all rows, the
+	   leftover width is spread evenly between them and the last row simply stops
+	   after its last image instead of being spread out.
+
+	   --eg-thumb-size is the *outer* size of a thumbnail. The template cannot
+	   know it, because the template only knows the image size while the theme
+	   adds its own padding and border on top, so the gallery measures a rendered
+	   thumbnail and publishes the result. The fallback only has to be close
+	   enough for that first measurement. */
+	.event-thumbnails {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, var(--eg-thumb-size, 90px));
+		gap: var(--eg-space-1);
+		justify-content: space-between;
+		justify-items: start;
+		align-content: start;
+	}
+
+	/* While the gallery measures a thumbnail the grid is switched off, so the
+	   thumbnail reports its natural size instead of the width of the column it
+	   is sitting in. Without this a thumbnail larger than the fallback column
+	   above would measure as that fallback for good, and the image would end up
+	   squeezed into it. Lasts for a single synchronous measurement, so nothing
+	   of it is ever painted. */
+	&.is-measuring .event-thumbnails {
+		display: block;
+	}
+
+	/* The link is an inline-block, so without this the container around it grows
+	   by the leading of its line box - a few stray pixels per row which would
+	   make a page taller than the configured maximum. */
+	.ajax-thumbnail-container {
+		line-height: 0;
+		font-size: 0;
+	}
+
+	/* The template asks for a square thumbnail and sets width and height to the
+	   configured size, but the delivered file keeps the proportions of the
+	   original. Without this a wide image would be squeezed into the square
+	   instead of being cropped to it. */
+	.event-thumbnails .eg-img {
+		object-fit: cover;
+	}
+
+	/* The eg-tile of a thumbnail is a square of the configured size (--eg-ajax-thumb, written
+	   by the template), so the gallery measures the right size before the image has loaded;
+	   the delivered file keeps the proportions of the original and is cropped to the square. */
+	.ajax-thumbnail-container .eg-tile {
+		--eg-tile-ratio: 1;
+		width: var(--eg-ajax-thumb, 90px);
+	}
+
+	.ajax-thumbnail-container .eg-tile__media img {
+		width: 100%;
+		height: 100%;
+	}
+
+	/* the selected thumbnail: a ring inside the tile, so selecting never reflows the grid */
+	.thumbnail-active .eg-tile::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		box-shadow: inset 0 0 0 3px var(--eg-accent);
+	}
+
+	.image {
+	    width: 100%;
+		opacity: 0;
+	}
+
+	/* The stage has a geometry of its own: its height follows the width and the
+	   viewport, never the aspect ratio of the image inside it. That is what keeps
+	   the description, the buttons and everything below from jumping around when
+	   the visitor steps from a landscape to a portrait image. Scrolled to the top
+	   of the window it ends above the bar at the bottom, with 2rem to spare: at
+	   most the small viewport height without the buy bar and the bar of the mini
+	   cart (their scripts publish both heights; the maintainer's answer 74, LAY-19).
+	   Until then 80vh, which knew nothing of the bar - on a phone held sideways its
+	   end lay behind it. */
+	.bigimageContainer {
+	    position: relative;
+	    text-align: center;
+	    width: 100%;
+	    aspect-ratio: 3 / 2;
+	    max-height: ~"calc(100svh - var(--eg-buy-bar-height, 0px) - var(--eg-cart-bar-height, 0px) - var(--eg-space-6))";
+	    overflow: hidden;
+	    background: var(--eg-lightbox-bg);
+	}
+
+	/* a 3:2 stage gets quite flat on a phone, which would leave portrait images
+	   tiny - give them a bit more room there */
+	@media (width < @eg-bp-sm) {
+		.bigimageContainer {
+			aspect-ratio: 4 / 3;
+		}
+	}
+
+	.bigimageContainer .link:hover {
+	    background-color: transparent;
+	}
+
+	.bigImage {
+		position: relative;
+		z-index: 1;
+	    width: 100%;
+	    height: 100%;
+	    object-fit: contain;
+		transition: opacity var(--eg-duration-slow) var(--eg-ease);
+	}
+
+	/* A blurred, zoomed copy of the same image fills the space contain() leaves
+	   over, so a portrait image looks deliberate instead of letterboxed. Same url
+	   as the big image, so it comes out of the cache. */
+	.bigImageBackdrop {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: blur(24px) saturate(1.4);
+		/* scaled up so the blurred edges do not bleed into the stage border */
+		transform: scale(1.15);
+	}
+
+	/* Sits on top of the big image, which carries a z-index of its own to stay
+	   above the backdrop - without one of its own the caption would end up
+	   behind the image and only show up next to a letterboxed one. */
+	.img_overlay {
+	    background: var(--eg-lightbox-caption-bg);
+	    position: absolute;
+	    z-index: 3;
+	    color: var(--eg-lightbox-text);
+	    inset-inline-start: var(--eg-space-3);
+	    bottom: var(--eg-space-4);
+	    text-align: center;
+	    font-variant: small-caps;
+	    line-height: 1.1em;
+	    width: 100%;
+	}
+
+	.img_overlay_fotos {
+	    inset-inline-start: 0;
+	    bottom: var(--eg-space-3);
+	    box-sizing: border-box;
+	    padding: var(--eg-space-1) var(--eg-space-3) 0;
+	    text-align: center;
+	    font-variant: small-caps;
+	    line-height: 1.1em;
+	}
+
+	/* the EXIF values of the caption (a flex row, File::getLightBoxTitle()) centred like its text */
+	.img_overlay_fotos .img-exif {
+	    justify-content: center;
+	}
+
+	/* The three zones lie on top of the big image and only show up for the one the pointer is
+	   over - or, for keyboard users, the focused one, with a ring inside the zone. They are
+	   buttons with a name (EventgalleryJSGallery2.js) and no frame of their own. They need a
+	   z-index of their own, otherwise the big image above the backdrop would swallow the
+	   clicks. Each shows what it does with a mark in its middle, an icon of the sprite drawn
+	   like the chips in the corners; until 7.0.0 the marks were three graphics with the
+	   English words PREV, ZOOM and NEXT. */
+	.jsgallery-prev,
+	.jsgallery-zoom,
+	.jsgallery-next {
+		display: grid;
+		place-items: center;
+		opacity: 0;
+		z-index: 2;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		cursor: pointer;
+		transition: opacity var(--eg-duration) var(--eg-ease);
+	}
+
+	/* A finger has no hover: on a touch screen the arrows show at .6, so a visitor sees that the
+	   stage leads on (the maintainer's answer 74, LAY-19); the zoom zone over the middle of the
+	   image stays invisible, a tap on the image zooms all the same. */
+	@media (hover: none) {
+		.jsgallery-prev,
+		.jsgallery-next {
+			opacity: .6;
+		}
+	}
+
+	.jsgallery-prev:hover,
+	.jsgallery-prev:focus-visible,
+	.jsgallery-zoom:hover,
+	.jsgallery-zoom:focus-visible,
+	.jsgallery-next:hover,
+	.jsgallery-next:focus-visible {
+		opacity: 1;
+	}
+
+	.jsgallery-prev:focus-visible,
+	.jsgallery-zoom:focus-visible,
+	.jsgallery-next:focus-visible {
+		outline: var(--eg-focus-width) solid var(--eg-on-photo);
+		outline-offset: -4px;
+		box-shadow: inset 0 0 0 6px var(--eg-scrim);
+	}
+
+	/* the zones stand at the start and the end of the reading direction; on a right-to-left
+	   page the previous image is to the right, and the arrows of the zones are mirrored with
+	   them */
+	.jsgallery-prev {
+	    height: 100%;
+	    inset-inline-start: 0;
+	    position: absolute;
+	    top: 0;
+	    width: 63px;
+	}
+
+	.jsgallery-zoom {
+	    height: 100%;
+	    inset-inline: 63px;
+	    position: absolute;
+	    top: 0;
+	}
+
+	.jsgallery-next {
+	    height: 100%;
+	    position: absolute;
+	    inset-inline-end: 0;
+	    top: 0;
+	    width: 63px;
+	}
+
+	:where([dir="rtl"]) & .jsgallery-prev,
+	:where([dir="rtl"]) & .jsgallery-next {
+		transform: scaleX(-1);
+	}
+
+	/* the mark of a zone; the zone is the control, so the mark takes no click and no hover of
+	   its own */
+	.jsgallery-zone-mark {
+		.eg-photo-chip();
+		pointer-events: none;
+	}
+
+	/* On a video the middle zone shows the play mark of the video tiles at all times
+	   (components/tile.less), so the stage shows that the thumbnail plays a video. */
+	.bigimageContainer.is-video .jsgallery-zoom {
+		opacity: 1;
+	}
+
+	.bigimageContainer.is-video .jsgallery-zoom .jsgallery-zone-mark {
+		width: 3rem;
+		height: 3rem;
+		border-radius: 50%;
+
+		.eg-icon {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+	}
+
+	/* the chips in the corners of the stage: the cart and the cart connector at the end, the
+	   share button at the start, drawn like the corner controls of a tile
+	   (components/tile.less); until 7.0.0 they were bare icons in the colour of a link, faint
+	   over a bright photo, and the cart of a video went by an inline display */
+	.jsgallery-chip {
+		.eg-photo-chip();
+		position: absolute;
+		top: var(--eg-space-3);
+		z-index: 3;
+	}
+
+	.jsgallery-add2cart,
+	.jsgallery-cartconnector {
+		inset-inline-end: var(--eg-space-3);
+	}
+
+	.jsgallery-socialmedia {
+		inset-inline-start: var(--eg-space-3);
+	}
+
+}

@@ -1,0 +1,1 @@
+Your order {$data->order->documentnumber} has been shipped

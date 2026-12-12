@@ -1,0 +1,1124 @@
+# The German texts of the text domain eventgallery: the texts the code of the plugin writes
+# with __(), esc_html__() and _n() - the menu, the taxonomies, the words of Joomla's own
+# language files which the screens print (WordPressTranslator::OF_THE_PLATFORM), the notes -,
+# the texts of the editor scripts (blocks/**/*.js) and the title, description and keywords of
+# every block.json (contexts "block title", "block description", "block keyword").
+# The build writes svenbluege-event-gallery-de_DE.l10n.php and the JSON file of each editor script from this
+# file. Every such text needs an entry here (WordPressGettextTest). The backend says "du".
+msgid ""
+msgstr ""
+"Project-Id-Version: Event Gallery\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: svenbluege-event-gallery\n"
+
+msgid "%1$d of the %2$d images of the event %3$s has no thumbnails yet and shows as a broken image. The command %4$s makes them."
+msgid_plural "%1$d of the %2$d images of the event %3$s have no thumbnails yet and show as broken images. The command %4$s makes them."
+msgstr[0] "%1$d der %2$d Bilder des Events %3$s hat noch keine Thumbnails und erscheint als defektes Bild. Der Befehl %4$s erstellt sie."
+msgstr[1] "%1$d der %2$d Bilder des Events %3$s haben noch keine Thumbnails und erscheinen als defekte Bilder. Der Befehl %4$s erstellt sie."
+
+msgid "%1$s needs the page of an event, and no page of this site shows events: an event has its address below a published page which holds %2$s (the command %3$s makes one). The shortcode shows nothing until there is such a page or the attribute is removed."
+msgstr "%1$s braucht die Seite eines Events, aber keine Seite dieser Website zeigt Events: Ein Event hat seine Adresse unter einer veröffentlichten Seite, die %2$s enthält (der Befehl %3$s legt eine an). Der Shortcode zeigt nichts, bis es eine solche Seite gibt oder das Attribut entfernt ist."
+
+msgid "%1$s of the event %2$s is a video. Videos are a feature of Event Gallery Extended, so it shows as a broken image."
+msgstr "%1$s des Events %2$s ist ein Video. Videos gehören zu Event Gallery Extended, deshalb erscheint es als defektes Bild."
+
+msgid "%1$s shows the page of an event - its name, its text, its images and its password form - on a published page, and makes that page the address of the event. Here - in a post, in a widget, in a list of pages or behind another gallery of the same page - it shows nothing. %2$s shows the images of an event anywhere."
+msgstr "%1$s zeigt die Seite eines Events – Name, Text, Bilder und Passwortformular – auf einer veröffentlichten Seite und macht diese Seite zur Adresse des Events. Hier – in einem Beitrag, in einem Widget, in einer Liste von Seiten oder hinter einer anderen Galerie derselben Seite – zeigt er nichts. %2$s zeigt die Bilder eines Events überall."
+
+msgid "%s shows the cart of the visitor on a published page, and makes that page the cart page of your site: \"View cart\" leads there. Here - in a post, in a widget, in a list of pages or behind a gallery of the same page - it shows nothing."
+msgstr "%s zeigt den Warenkorb des Besuchers auf einer veröffentlichten Seite und macht diese Seite zur Warenkorbseite deiner Website: „Warenkorb ansehen“ führt dorthin. Hier – in einem Beitrag, in einem Widget, in einer Liste von Seiten oder hinter einer Galerie derselben Seite – zeigt er nichts."
+
+msgid "%s shows the checkout of the visitor on a published page, and makes that page the checkout page of your site: the Checkout button of the cart leads there. Here - in a post, in a widget, in a list of pages or behind a gallery of the same page - it shows nothing."
+msgstr "%s zeigt die Kasse des Besuchers auf einer veröffentlichten Seite und macht diese Seite zur Kassenseite deiner Website: Der Button des Warenkorbs, der zur Kasse führt, führt dorthin. Hier – in einem Beitrag, in einem Widget, in einer Liste von Seiten oder hinter einer Galerie derselben Seite – zeigt er nichts."
+
+msgid "%s shows the form which takes the password of an event on a published page, and makes that page the event access page of your site. Here - in a post, in a widget, in a list of pages or behind a gallery of the same page - it shows nothing."
+msgstr "%s zeigt das Formular, das das Passwort eines Events entgegennimmt, auf einer veröffentlichten Seite und macht diese Seite zur Zugangsseite der Events deiner Website. Hier – in einem Beitrag, in einem Widget, in einer Liste von Seiten oder hinter einer Galerie derselben Seite – zeigt er nichts."
+
+msgid "%s shows the list of events on a published page and makes that page the place of your galleries: every event has its address below it. Here - in a post, in a widget, in a list of pages or behind another gallery of the same page - it shows nothing."
+msgstr "%s zeigt die Liste der Events auf einer veröffentlichten Seite und macht diese Seite zum Ort deiner Galerien: Jedes Event hat seine Adresse darunter. Hier – in einem Beitrag, in einem Widget, in einer Liste von Seiten oder hinter einer anderen Galerie derselben Seite – zeigt er nichts."
+
+msgid "%s shows the tracking form of a guest and the orders of a member on a published page, and makes that page the orders page of your site: the link of an order mail leads there. Here - in a post, in a widget, in a list of pages or behind a gallery of the same page - it shows nothing."
+msgstr "%s zeigt das Formular zur Bestellverfolgung für Gäste und die Bestellungen eines Mitglieds auf einer veröffentlichten Seite und macht diese Seite zur Bestellseite deiner Website: Der Link einer Bestellmail führt dorthin. Hier – in einem Beitrag, in einem Widget, in einer Liste von Seiten oder hinter einer Galerie derselben Seite – zeigt er nichts."
+
+msgid "%s shows your categories with their events on a published page and makes that page the place of your galleries: every category and every event has its address below it. Here - in a post, in a widget, in a list of pages or behind another gallery of the same page - it shows nothing."
+msgstr "%s zeigt deine Kategorien mit ihren Events auf einer veröffentlichten Seite und macht diese Seite zum Ort deiner Galerien: Jede Kategorie und jedes Event hat seine Adresse darunter. Hier – in einem Beitrag, in einem Widget, in einer Liste von Seiten oder hinter einer anderen Galerie derselben Seite – zeigt er nichts."
+
+msgid "&larr; Go to Categories"
+msgstr "&larr; Zu den Kategorien"
+
+msgid "&larr; Go to Tags"
+msgstr "&larr; Zu den Tags"
+
+msgid "- Keep original Tags -"
+msgstr "- Aktuelle Tags beibehalten -"
+
+msgid "- Select Category -"
+msgstr "- Kategorie auswählen -"
+
+msgid "- Select Status -"
+msgstr "- Status auswählen -"
+
+msgid "- Select Tag -"
+msgstr "- Tag auswählen -"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Add New Category"
+msgstr "Neue Kategorie hinzufügen"
+
+msgid "Add New Tag"
+msgstr "Neues Tag hinzufügen"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All Categories"
+msgstr "Alle Kategorien"
+
+msgid "All Tags"
+msgstr "Alle Tags"
+
+msgid "An error has occurred."
+msgstr "Ein Fehler ist aufgetreten."
+
+msgid "April"
+msgstr "April"
+
+msgid "As \"The page of the event\" this block shows the page of an event - its name, its text, its images and its password form - on a published page, and makes that page the address of the event. Here - in a post, in a widget, in a template of the theme, in a synced pattern, in a list of pages or behind another gallery of the same page - it shows nothing. As \"A gallery\" it shows the images of an event anywhere."
+msgstr "Als „The page of the event“ zeigt dieser Block die Seite eines Events – Name, Text, Bilder und Passwortformular – auf einer veröffentlichten Seite und macht diese Seite zur Adresse des Events. Hier – in einem Beitrag, in einem Widget, in einem Template des Themes, in einer synchronisierten Vorlage, in einer Liste von Seiten oder hinter einer anderen Galerie derselben Seite – zeigt er nichts. Als „A gallery“ zeigt er die Bilder eines Events überall."
+
+msgid "August"
+msgstr "August"
+
+msgid "Batch"
+msgstr "Stapelverarbeitung"
+
+msgid "Batch process completed successfully."
+msgstr "Die Stapelverarbeitung ist abgeschlossen."
+
+msgid "Batch process failed with the following error: %s"
+msgstr "Die Stapelverarbeitung ist mit diesem Fehler fehlgeschlagen: %s"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Category ascending"
+msgstr "Kategorie aufsteigend"
+
+msgid "Category descending"
+msgstr "Kategorie absteigend"
+
+msgid "Check All Items"
+msgstr "Alle auswählen"
+
+msgid "Clear"
+msgstr "Leeren"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Create record not permitted."
+msgstr "Du darfst keinen Eintrag anlegen."
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date ascending"
+msgstr "Datum aufsteigend"
+
+msgid "Date descending"
+msgstr "Datum absteigend"
+
+msgid "December"
+msgstr "Dezember"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete not permitted."
+msgstr "Du darfst nicht löschen."
+
+msgid "Download Log"
+msgstr "Download-Log"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Edit Category"
+msgstr "Kategorie bearbeiten"
+
+msgid "Edit Tag"
+msgstr "Tag bearbeiten"
+
+msgid "Edit not permitted."
+msgstr "Du darfst nicht bearbeiten."
+
+msgid "Edit state is not permitted."
+msgstr "Du darfst den Status nicht ändern."
+
+msgid "End"
+msgstr "Ende"
+
+msgid "Event Gallery"
+msgstr "Event Gallery"
+
+msgid "Event Gallery - Options"
+msgstr "Event Gallery - Optionen"
+
+msgid "Event Gallery Extended cannot be activated for the whole network. Activate it on each site of the network instead."
+msgstr "Event Gallery Extended kann nicht für das ganze Netzwerk aktiviert werden. Aktiviere es stattdessen auf jeder Website des Netzwerks."
+
+msgid "Event Gallery Extended is incomplete: its folder vendor-prefixed is missing. Please install the plugin again from its zip file."
+msgstr "Event Gallery Extended ist unvollständig: Der Ordner vendor-prefixed fehlt. Bitte installiere das Plugin noch einmal aus seiner ZIP-Datei."
+
+msgid "Event Gallery cannot be activated for the whole network. Activate it on each site of the network instead."
+msgstr "Event Gallery kann nicht für das ganze Netzwerk aktiviert werden. Aktiviere es stattdessen auf jeder Website des Netzwerks."
+
+msgid "Event Gallery could not render this shortcode, and visitors see nothing in its place. The error: %1$s The command %2$s shows the log."
+msgstr "Event Gallery konnte diesen Shortcode nicht darstellen, und Besucher sehen an seiner Stelle nichts. Der Fehler: %1$s Der Befehl %2$s zeigt das Log."
+
+msgid "Event Gallery for WordPress cannot do what %s asks for yet, so the shortcode shows nothing."
+msgstr "Event Gallery für WordPress kann noch nicht, was %s verlangt, deshalb zeigt der Shortcode nichts."
+
+msgid "Event Gallery for WordPress cannot show the event %1$s yet, so the shortcode shows nothing. It shows events whose images lie in a folder of this site. The part it lacks: %2$s"
+msgstr "Event Gallery für WordPress kann das Event %1$s noch nicht zeigen, deshalb zeigt der Shortcode nichts. Es zeigt Events, deren Bilder in einem Ordner dieser Website liegen. Was fehlt: %2$s"
+
+msgid "Event Gallery is incomplete: its folder vendor-prefixed is missing. Please install the plugin again from its zip file."
+msgstr "Event Gallery ist unvollständig: Der Ordner vendor-prefixed fehlt. Bitte installiere das Plugin noch einmal aus seiner ZIP-Datei."
+
+msgid "Event Gallery: a note for the editors of this page"
+msgstr "Event Gallery: ein Hinweis für die Redakteure dieser Seite"
+
+msgid "Events"
+msgstr "Events"
+
+msgid "February"
+msgstr "Februar"
+
+msgid "Filter Options"
+msgstr "Filteroptionen"
+
+msgid "Filtered by:"
+msgstr "Gefiltert nach:"
+
+msgid "Finish: %s"
+msgstr "Ende: %s"
+
+msgid "Go to page %s"
+msgstr "Gehe zu Seite %s"
+
+msgid "Help"
+msgstr "Hilfe"
+
+msgid "Hide Password"
+msgstr "Passwort verbergen"
+
+msgid "Hits ascending"
+msgstr "Aufrufe aufsteigend"
+
+msgid "Hits descending"
+msgstr "Aufrufe absteigend"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "ID ascending"
+msgstr "ID aufsteigend"
+
+msgid "ID descending"
+msgstr "ID absteigend"
+
+msgid "Image Reports"
+msgstr "Gemeldete Bilder"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Insufficient information to perform the batch operation."
+msgstr "Für die Stapelverarbeitung fehlen Angaben."
+
+msgid "Item saved."
+msgstr "Element gespeichert."
+
+msgid "January"
+msgstr "Januar"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "Keywords"
+msgstr "Schlüsselwörter"
+
+msgid "Keywords describing the content."
+msgstr "Schlüsselwörter, die den Inhalt beschreiben."
+
+msgid "March"
+msgstr "März"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Meta Description"
+msgstr "Meta-Beschreibung"
+
+msgid "Metadata description."
+msgstr "Die Beschreibung für die Metadaten."
+
+msgid "New"
+msgstr "Neu"
+
+msgid "New Category Name"
+msgstr "Name der neuen Kategorie"
+
+msgid "New Tag Name"
+msgstr "Name des neuen Tags"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "No Matching Results"
+msgstr "Keine passenden Ergebnisse"
+
+msgid "No categories"
+msgstr "Keine Kategorien"
+
+msgid "No categories found."
+msgstr "Keine Kategorien gefunden."
+
+msgid "No category of this site has the path %s, so the page of the categories shows nothing. The path is the slugs of the categories from the top, joined by a slash, as the screen Event Gallery > Categories lists them; leave it out for all categories."
+msgstr "Keine Kategorie dieser Website hat den Pfad %s, deshalb zeigt die Seite der Kategorien nichts. Der Pfad sind die Titelformen der Kategorien von oben, verbunden durch einen Schrägstrich, wie die Ansicht Event Gallery > Kategorien sie auflistet; lass ihn für alle Kategorien weg."
+
+msgid "No event has this folder name."
+msgstr "Kein Event hat diesen Ordnernamen."
+
+msgid "No image selected."
+msgstr "Kein Bild ausgewählt."
+
+msgid "No page of this site shows events, so a password entered here leads nowhere and is answered as a wrong one. Put %1$s on a page - every event then has its address below it -, or give an event a page of its own with %2$s."
+msgstr "Keine Seite dieser Website zeigt Events, deshalb führt ein hier eingegebenes Passwort nirgendwohin und gilt als falsch. Setze %1$s auf eine Seite – jedes Event hat dann seine Adresse darunter – oder gib einem Event mit %2$s eine eigene Seite."
+
+msgid "No published event has the folder name %1$s, so the shortcode shows nothing. The command %2$s lists the events of this site."
+msgstr "Kein veröffentlichtes Event hat den Ordnernamen %1$s, deshalb zeigt der Shortcode nichts. Der Befehl %2$s listet die Events dieser Website auf."
+
+msgid "No tags"
+msgstr "Keine Tags"
+
+msgid "No tags found."
+msgstr "Keine Tags gefunden."
+
+msgid "None"
+msgstr "Keine"
+
+msgid "November"
+msgstr "November"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "Opens in a new window"
+msgstr "Öffnet in einem neuen Fenster"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "Ordering"
+msgstr "Reihenfolge"
+
+msgid "Ordering ascending"
+msgstr "Reihenfolge aufsteigend"
+
+msgid "Ordering descending"
+msgstr "Reihenfolge absteigend"
+
+msgid "Ordering successfully saved."
+msgstr "Die Reihenfolge ist gespeichert."
+
+msgid "Orders"
+msgstr "Bestellungen"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Page %1$s of %2$s"
+msgstr "Seite %1$s von %2$s"
+
+msgid "Page %s"
+msgstr "Seite %s"
+
+msgid "Pagination"
+msgstr "Seitennummerierung"
+
+msgid "Parent Category"
+msgstr "Übergeordnete Kategorie"
+
+msgid "Parent Category:"
+msgstr "Übergeordnete Kategorie:"
+
+msgid "Please first make a selection from the list."
+msgstr "Bitte wähle zuerst etwas aus der Liste aus."
+
+msgid "Process"
+msgstr "Ausführen"
+
+msgid "Promotions"
+msgstr "Aktionen"
+
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+msgid "Published"
+msgstr "Veröffentlicht"
+
+msgid "Published, but has Expired."
+msgstr "Veröffentlicht, aber abgelaufen."
+
+msgid "Published, but is Pending."
+msgstr "Veröffentlicht, aber noch nicht sichtbar."
+
+msgid "Record number in the database."
+msgstr "Die Nummer des Datensatzes in der Datenbank."
+
+msgid "Results %1$s - %2$s of %3$s"
+msgstr "Ergebnisse %1$s - %2$s von %3$s"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Save & Close"
+msgstr "Speichern & Schließen"
+
+msgid "Save as Copy"
+msgstr "Als Kopie speichern"
+
+msgid "Save not permitted."
+msgstr "Du darfst nicht speichern."
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search Categories"
+msgstr "Kategorien durchsuchen"
+
+msgid "Search Tags"
+msgstr "Tags durchsuchen"
+
+msgid "Search Tools"
+msgstr "Suchwerkzeuge"
+
+msgid "Select"
+msgstr "Auswählen"
+
+msgid "Selected image."
+msgstr "Ausgewähltes Bild."
+
+msgid "September"
+msgstr "September"
+
+msgid "Show Password"
+msgstr "Passwort anzeigen"
+
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Du hast leider nicht die Berechtigung, auf diese Seite zuzugreifen."
+
+msgid "Sort Table By:"
+msgstr "Tabelle sortieren nach:"
+
+msgid "Sorted by:"
+msgstr "Sortiert nach:"
+
+msgid "Start"
+msgstr "Anfang"
+
+msgid "Start: %s"
+msgstr "Beginn: %s"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status ascending"
+msgstr "Status aufsteigend"
+
+msgid "Status descending"
+msgstr "Status absteigend"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "The category that this item is assigned to."
+msgstr "Die Kategorie, zu der dieses Element gehört."
+
+msgid "The event %1$s has a password or is limited to roles. Visitors see a placeholder in place of its images. The placeholder has no link: no page of this site shows the event, where a visitor could enter the password or sign in. An event has its address below a published page which holds %2$s."
+msgstr "Das Event %1$s hat ein Passwort oder ist auf Rollen beschränkt. Besucher sehen statt seiner Bilder einen Platzhalter. Der Platzhalter hat keinen Link: Keine Seite dieser Website zeigt das Event, auf der ein Besucher das Passwort eingeben oder sich anmelden könnte. Ein Event hat seine Adresse unter einer veröffentlichten Seite, die %2$s enthält."
+
+msgid "The event %1$s has no published image %2$s, so the shortcode shows nothing. A file name is written with its ending, like image.jpg."
+msgstr "Das Event %1$s hat kein veröffentlichtes Bild %2$s, deshalb zeigt der Shortcode nichts. Ein Dateiname steht mit seiner Endung, etwa image.jpg."
+
+msgid "The event %2$s holds %1$d video. Videos are a feature of Event Gallery Extended, so it shows as a broken image."
+msgid_plural "The event %2$s holds %1$d videos. Videos are a feature of Event Gallery Extended, so they show as broken images."
+msgstr[0] "Das Event %2$s enthält %1$d Video. Videos gehören zu Event Gallery Extended, deshalb erscheint es als defektes Bild."
+msgstr[1] "Das Event %2$s enthält %1$d Videos. Videos gehören zu Event Gallery Extended, deshalb erscheinen sie als defekte Bilder."
+
+msgid "The event %s has no published image, so there is nothing to show."
+msgstr "Das Event %s hat kein veröffentlichtes Bild, deshalb gibt es nichts zu zeigen."
+
+msgid "The folder name of an event."
+msgstr "Der Ordnername eines Events."
+
+msgid "The image %1$s of the event %2$s has no thumbnails yet and shows as a broken image. The command %3$s makes them."
+msgstr "Das Bild %1$s des Events %2$s hat noch keine Thumbnails und erscheint als defektes Bild. Der Befehl %3$s erstellt sie."
+
+msgid "The list leaves out %1$d event which Event Gallery for WordPress cannot show yet: %2$s. It shows events whose images lie in a folder of this site."
+msgid_plural "The list leaves out %1$d events which Event Gallery for WordPress cannot show yet: %2$s. It shows events whose images lie in a folder of this site."
+msgstr[0] "Die Liste lässt %1$d Event aus, das Event Gallery für WordPress noch nicht zeigen kann: %2$s. Sie zeigt Events, deren Bilder in einem Ordner dieser Website liegen."
+msgstr[1] "Die Liste lässt %1$d Events aus, die Event Gallery für WordPress noch nicht zeigen kann: %2$s. Sie zeigt Events, deren Bilder in einem Ordner dieser Website liegen."
+
+msgid "The most recent request was denied because it had an invalid security token. Please refresh the page and try again."
+msgstr "Die letzte Anfrage wurde abgelehnt, weil ihr Sicherheitstoken ungültig war. Bitte lade die Seite neu und versuche es noch einmal."
+
+msgid "The options are saved, but the files .htaccess and web.config in the folder eventgallery_generated do not match the option for thumbnails. Event Gallery could not write or remove them, or it did not write them. Check the folder rights, then save again. Run \"wp eventgallery status\" to see what the web server delivers."
+msgstr "Die Optionen sind gespeichert, aber die Dateien .htaccess und web.config im Ordner eventgallery_generated passen nicht zur Option für Thumbnails. Event Gallery konnte sie nicht schreiben oder entfernen, oder es hat sie nicht geschrieben. Prüfe die Rechte des Ordners und speichere dann noch einmal. Führe „wp eventgallery status“ aus, um zu sehen, was der Webserver ausliefert."
+
+msgid "The preview could not be written into the temporary folder."
+msgstr "Die Vorschau konnte nicht in den temporären Ordner geschrieben werden."
+
+msgid "The shortcode does not understand %1$s and ignores it. An attribute is a name, an equals sign and a value in straight quotes: %2$s"
+msgstr "Der Shortcode versteht %1$s nicht und ignoriert es. Ein Attribut ist ein Name, ein Gleichheitszeichen und ein Wert in geraden Anführungszeichen: %2$s"
+
+msgid "The shortcode has no attribute %1$s and ignores it. Its attributes are: %2$s"
+msgstr "Der Shortcode hat kein Attribut %1$s und ignoriert es. Seine Attribute sind: %2$s"
+
+msgid "The shortcode ignores %1$s: the attribute takes one of %2$s"
+msgstr "Der Shortcode ignoriert %1$s: Das Attribut nimmt einen dieser Werte: %2$s"
+
+msgid "The shortcode ignores %s: the attribute takes 1 or 0."
+msgstr "Der Shortcode ignoriert %s: Das Attribut nimmt 1 oder 0."
+
+msgid "The shortcode ignores %s: the attribute takes a whole number above 0."
+msgstr "Der Shortcode ignoriert %s: Das Attribut nimmt eine ganze Zahl größer als 0."
+
+msgid "The shortcode ignores %s: the attribute takes a whole number, 0 or more."
+msgstr "Der Shortcode ignoriert %s: Das Attribut nimmt eine ganze Zahl, 0 oder größer."
+
+msgid "The shortcode ignores %s: the attribute takes true or false."
+msgstr "Der Shortcode ignoriert %s: Das Attribut nimmt true oder false."
+
+msgid "The shortcode ignores %s: the attribute takes two numbers with a colon between them, like 4:3, or the word none."
+msgstr "Der Shortcode ignoriert %s: Das Attribut nimmt zwei Zahlen mit einem Doppelpunkt dazwischen, etwa 4:3, oder das Wort none."
+
+msgid "The shortcode lacks the attribute %1$s and shows nothing. Write it like this: %2$s"
+msgstr "Dem Shortcode fehlt das Attribut %1$s, deshalb zeigt er nichts. Schreibe es so: %2$s"
+
+msgid "This block shows nothing until an event is chosen in its settings."
+msgstr "Dieser Block zeigt nichts, bis in seinen Einstellungen ein Event ausgewählt ist."
+
+msgid "This block shows nothing until an image is chosen in its settings."
+msgstr "Dieser Block zeigt nichts, bis in seinen Einstellungen ein Bild ausgewählt ist."
+
+msgid "This block shows the form which takes the password of an event on a published page, and makes that page the event access page of your site. Here - in a post, in a widget, in a template of the theme, in a synced pattern, in a list of pages or behind a gallery of the same page - it shows nothing."
+msgstr "Dieser Block zeigt das Formular, das das Passwort eines Events entgegennimmt, auf einer veröffentlichten Seite und macht diese Seite zur Zugangsseite der Events deiner Website. Hier – in einem Beitrag, in einem Widget, in einem Template des Themes, in einer synchronisierten Vorlage, in einer Liste von Seiten oder hinter einer Galerie derselben Seite – zeigt er nichts."
+
+msgid "This block shows the list of events on a published page and makes that page the place of your galleries: every event has its address below it. Here - in a post, in a widget, in a template of the theme, in a synced pattern, in a list of pages or behind another gallery of the same page - it shows nothing."
+msgstr "Dieser Block zeigt die Liste der Events auf einer veröffentlichten Seite und macht diese Seite zum Ort deiner Galerien: Jedes Event hat seine Adresse darunter. Hier – in einem Beitrag, in einem Widget, in einem Template des Themes, in einer synchronisierten Vorlage, in einer Liste von Seiten oder hinter einer anderen Galerie derselben Seite – zeigt er nichts."
+
+msgid "This block shows your categories with their events on a published page and makes that page the place of your galleries: every category and every event has its address below it. Here - in a post, in a widget, in a template of the theme, in a synced pattern, in a list of pages or behind another gallery of the same page - it shows nothing."
+msgstr "Dieser Block zeigt deine Kategorien mit ihren Events auf einer veröffentlichten Seite und macht diese Seite zum Ort deiner Galerien: Jede Kategorie und jedes Event hat seine Adresse darunter. Hier – in einem Beitrag, in einem Widget, in einem Template des Themes, in einer synchronisierten Vorlage, in einer Liste von Seiten oder hinter einer anderen Galerie derselben Seite – zeigt er nichts."
+
+msgid "This screen or item does not exist. Select it again in the menu or in the list."
+msgstr "Diese Ansicht oder dieses Element gibt es nicht. Wähle es noch einmal im Menü oder in der Liste aus."
+
+msgid "Toolbar"
+msgstr "Werkzeugleiste"
+
+msgid "Unpublish"
+msgstr "Nicht mehr veröffentlichen"
+
+msgid "Unpublished"
+msgstr "Nicht veröffentlicht"
+
+msgid "Update Category"
+msgstr "Kategorie aktualisieren"
+
+msgid "Update Tag"
+msgstr "Tag aktualisieren"
+
+msgid "Use Global"
+msgstr "Globale Einstellung"
+
+msgid "View Category"
+msgstr "Kategorie anzeigen"
+
+msgid "View Tag"
+msgstr "Tag anzeigen"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "You are not authorised to view this resource."
+msgstr "Du darfst diese Seite nicht ansehen."
+
+msgid "visitors do not see this note."
+msgstr "Besucher sehen diesen Hinweis nicht."
+
+msgid "Default (from Settings)"
+msgstr "Standard (aus den Einstellungen)"
+
+msgid "Layout of the images"
+msgstr "Layout der Bilder"
+
+msgid "How the page of an event shows its images."
+msgstr "Wie die Seite eines Events seine Bilder zeigt."
+
+msgid "Image list"
+msgstr "Bilderliste"
+
+msgid "Grid"
+msgstr "Raster"
+
+msgid "Tiles"
+msgstr "Kacheln"
+
+msgid "Squares"
+msgstr "Quadrate"
+
+msgid "Image list with image pages"
+msgstr "Bilderliste mit Bildseiten"
+
+msgid "Large image with thumbnails"
+msgstr "Großes Bild mit Thumbnails"
+
+msgid "The list"
+msgstr "Die Liste"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "How the events are shown."
+msgstr "Wie die Events angezeigt werden."
+
+msgid "Cards"
+msgstr "Karten"
+
+msgid "Text list"
+msgstr "Textliste"
+
+msgid "Order"
+msgstr "Reihenfolge"
+
+msgid "Which event comes first."
+msgstr "Welches Event zuerst kommt."
+
+msgid "The order of the events"
+msgstr "Die Reihenfolge der Events"
+
+msgid "Date, newest first"
+msgstr "Datum, neueste zuerst"
+
+msgid "Date, oldest first"
+msgstr "Datum, älteste zuerst"
+
+msgid "Name, A to Z"
+msgstr "Name, A bis Z"
+
+msgid "Name, Z to A"
+msgstr "Name, Z bis A"
+
+msgid "Events per page"
+msgstr "Events pro Seite"
+
+msgid "More events get a second page. 0 shows all events on one page; empty is the setting of the site."
+msgstr "Mehr Events kommen auf eine zweite Seite. 0 zeigt alle Events auf einer Seite; leer nimmt die Einstellung der Website."
+
+msgid "Intro text"
+msgstr "Einleitungstext"
+
+msgid "A text above the list."
+msgstr "Ein Text über der Liste."
+
+msgid "What a card shows"
+msgstr "Was eine Karte zeigt"
+
+msgid "Show the date"
+msgstr "Datum anzeigen"
+
+msgid "Show the text"
+msgstr "Text anzeigen"
+
+msgid "Show the number of images"
+msgstr "Anzahl der Bilder anzeigen"
+
+msgid "Show the number of visits"
+msgstr "Anzahl der Besuche anzeigen"
+
+msgid "Hide the cover of an event with a password"
+msgstr "Titelbild eines Events mit Passwort ausblenden"
+
+msgid "Yes shows a lock in place of the cover image."
+msgstr "Ja zeigt ein Schloss anstelle des Titelbilds."
+
+msgid "Hide the cover of an event for some users"
+msgstr "Titelbild eines Events für bestimmte Nutzer ausblenden"
+
+msgid "Yes shows a lock in place of the cover image of an event which only some user roles may see."
+msgstr "Ja zeigt ein Schloss anstelle des Titelbilds eines Events, das nur bestimmte Benutzerrollen sehen dürfen."
+
+msgid "The pages of the events"
+msgstr "Die Seiten der Events"
+
+msgid "Cut the images into pages"
+msgstr "Bilder auf Seiten aufteilen"
+
+msgid "Yes shows a part of the images and links to the next page; No shows all images of an event on one page."
+msgstr "Ja zeigt einen Teil der Bilder und verlinkt auf die nächste Seite; Nein zeigt alle Bilder eines Events auf einer Seite."
+
+msgid "Images per page"
+msgstr "Bilder pro Seite"
+
+msgid "For an event which is cut into pages. Empty is the setting of the site."
+msgstr "Für ein Event, dessen Bilder auf Seiten aufgeteilt sind. Leer nimmt die Einstellung der Website."
+
+msgid "Show a way back to the list"
+msgstr "Weg zurück zur Liste anzeigen"
+
+msgid "Yes shows a link to this list above the images of an event."
+msgstr "Ja zeigt über den Bildern eines Events einen Link zu dieser Liste."
+
+msgid "The layout \"Image list\""
+msgstr "Das Layout „Bilderliste“"
+
+msgid "Height of a row"
+msgstr "Höhe einer Zeile"
+
+msgid "In pixels. Empty is the setting of the site."
+msgstr "In Pixeln. Leer nimmt die Einstellung der Website."
+
+msgid "Height of the first image"
+msgstr "Höhe des ersten Bildes"
+
+msgid "In rows: 2 makes the first cover two rows high. Empty is the setting of the site."
+msgstr "In Zeilen: 2 macht das erste Titelbild zwei Zeilen hoch. Leer nimmt die Einstellung der Website."
+
+msgid "The categories"
+msgstr "Die Kategorien"
+
+msgid "The category the page starts at: the slugs of the categories from the top, joined by a slash, as the screen Event Gallery > Categories lists them - for example landscapes/islands. Empty starts at the top and shows all categories."
+msgstr "Die Kategorie, bei der die Seite beginnt: die Slugs der Kategorien von oben, durch einen Schrägstrich verbunden, wie der Bildschirm Event Gallery > Kategorien sie auflistet – zum Beispiel landschaften/inseln. Leer beginnt ganz oben und zeigt alle Kategorien."
+
+msgid "Layout of the subcategories"
+msgstr "Layout der Unterkategorien"
+
+msgid "How the categories below a category are shown."
+msgstr "Wie die Kategorien unterhalb einer Kategorie angezeigt werden."
+
+msgid "Text links"
+msgstr "Textlinks"
+
+msgid "Show the section headlines"
+msgstr "Abschnittsüberschriften anzeigen"
+
+msgid "Yes shows \"Subcategories\" above the categories and \"Galleries\" above the events of a category."
+msgstr "Ja zeigt „Unterkategorien“ über den Kategorien und „Galerien“ über den Events einer Kategorie."
+
+msgid "Show the number of galleries"
+msgstr "Anzahl der Galerien anzeigen"
+
+msgid "Yes shows how many events a category below has."
+msgstr "Ja zeigt, wie viele Events eine Kategorie darunter hat."
+
+msgid "Count the galleries of the subcategories too"
+msgstr "Galerien der Unterkategorien mitzählen"
+
+msgid "Yes counts the events of the subcategories into the number of a category."
+msgstr "Ja zählt die Events der Unterkategorien zur Anzahl einer Kategorie."
+
+msgid "Show the galleries of the subcategories"
+msgstr "Galerien der Unterkategorien anzeigen"
+
+msgid "Yes lists the events of the subcategories with the events of a category."
+msgstr "Ja listet die Events der Unterkategorien zusammen mit den Events einer Kategorie auf."
+
+msgid "The events of a category"
+msgstr "Die Events einer Kategorie"
+
+msgid "The event"
+msgstr "Das Event"
+
+msgid "This block is"
+msgstr "Dieser Block ist"
+
+msgid "A gallery shows some images of the event wherever you put it. The page of the event shows all of it - its name, its text, its images, and the password form of an event with a password - and makes this page the address of the event: once per page, on a published page."
+msgstr "Eine Galerie zeigt einige Bilder des Events, wo immer du sie einfügst. Die Seite des Events zeigt alles davon – Name, Text, Bilder und das Passwortformular eines Events mit Passwort – und macht diese Seite zur Adresse des Events: einmal pro Seite, auf einer veröffentlichten Seite."
+
+msgid "A gallery"
+msgstr "Eine Galerie"
+
+msgid "The page of the event"
+msgstr "Die Seite des Events"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "The images of the event, or its name or its text."
+msgstr "Die Bilder des Events oder seinen Namen oder seinen Text."
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Which text"
+msgstr "Welcher Text"
+
+msgid "Full text"
+msgstr "Gesamter Text"
+
+msgid "The images"
+msgstr "Die Bilder"
+
+msgid "Simple thumbnails take the width and the aspect ratio below. \"Large image with thumbnails\" shows the images one by one above a strip of thumbnails. \"Hidden\" shows nothing, but adds the images to the lightbox which an image of the same event opens."
+msgstr "Einfache Thumbnails nehmen die Breite und das Seitenverhältnis von unten. „Großes Bild mit Thumbnails“ zeigt die Bilder einzeln über einem Streifen aus Thumbnails. „Ausgeblendet“ zeigt nichts, nimmt die Bilder aber in die Lightbox auf, die ein Bild desselben Events öffnet."
+
+msgid "Simple thumbnails"
+msgstr "Einfache Thumbnails"
+
+msgid "Hidden, for the lightbox only"
+msgstr "Ausgeblendet, nur für die Lightbox"
+
+msgid "When clicked"
+msgstr "Beim Klick"
+
+msgid "What a visitor gets after a click on an image. The page of the event needs a page of this site which shows the event: a list of events, or the page of the event itself."
+msgstr "Was ein Besucher nach einem Klick auf ein Bild bekommt. Die Seite des Events braucht eine Seite dieser Website, die das Event zeigt: eine Liste von Events oder die Seite des Events selbst."
+
+msgid "Open the lightbox"
+msgstr "Lightbox öffnen"
+
+msgid "Open the page of the event"
+msgstr "Seite des Events öffnen"
+
+msgid "Number of images"
+msgstr "Anzahl der Bilder"
+
+msgid "0 shows all images of the event."
+msgstr "0 zeigt alle Bilder des Events."
+
+msgid "Images to skip"
+msgstr "Zu überspringende Bilder"
+
+msgid "How many images at the start of the event are left out."
+msgstr "Wie viele Bilder am Anfang des Events ausgelassen werden."
+
+msgid "Width of an image"
+msgstr "Breite eines Bildes"
+
+msgid "The width of each thumbnail in pixels."
+msgstr "Die Breite jedes Thumbnails in Pixeln."
+
+msgid "Aspect ratio"
+msgstr "Seitenverhältnis"
+
+msgid "Original keeps the shape of each image; the others crop the images to the same shape."
+msgstr "Original behält die Form jedes Bildes; die anderen schneiden die Bilder auf dieselbe Form zu."
+
+msgid "Original"
+msgstr "Original"
+
+msgid "In rows: 2 makes the first image two rows high."
+msgstr "In Zeilen: 2 macht das erste Bild zwei Zeilen hoch."
+
+msgid "Show as a slider"
+msgstr "Als Slider anzeigen"
+
+msgid "The images move through slides instead of standing next to each other."
+msgstr "Die Bilder laufen durch Slides, statt nebeneinander zu stehen."
+
+msgid "Rows per slide"
+msgstr "Zeilen pro Slide"
+
+msgid "Next slide after"
+msgstr "Nächster Slide nach"
+
+msgid "In milliseconds; 0 waits for a visitor to move on."
+msgstr "In Millisekunden; 0 wartet, bis ein Besucher weiterschaltet."
+
+msgid "Cart buttons"
+msgstr "Warenkorb-Buttons"
+
+msgid "Each image gets the button which puts it into the cart, where your site sells."
+msgstr "Jedes Bild bekommt den Button, der es in den Warenkorb legt, wo deine Website verkauft."
+
+msgid "In rows: 2 makes the first image two rows high. Empty is the setting of the site."
+msgstr "In Zeilen: 2 macht das erste Bild zwei Zeilen hoch. Leer nimmt die Einstellung der Website."
+
+msgid "The image"
+msgstr "Das Bild"
+
+msgid "The image with its title and caption"
+msgstr "Das Bild mit Titel und Bildunterschrift"
+
+msgid "Its title"
+msgstr "Sein Titel"
+
+msgid "Its caption"
+msgstr "Seine Bildunterschrift"
+
+msgid "Its ID"
+msgstr "Seine ID"
+
+msgid "Nothing: a plain image"
+msgstr "Nichts: ein schlichtes Bild"
+
+msgid "Width"
+msgstr "Breite"
+
+msgid "The width of the image in pixels."
+msgstr "Die Breite des Bildes in Pixeln."
+
+msgid "Crop to a square"
+msgstr "Auf ein Quadrat zuschneiden"
+
+msgid "Cart button"
+msgstr "Warenkorb-Button"
+
+msgid "The image gets the button which puts it into the cart, where your site sells."
+msgstr "Das Bild bekommt den Button, der es in den Warenkorb legt, wo deine Website verkauft."
+
+msgid "The form"
+msgstr "Das Formular"
+
+msgid "Instructions"
+msgstr "Hinweistext"
+
+msgid "What visitors read above the password field, for example where they got the password or whom to ask for it. Empty is a sentence of Event Gallery."
+msgstr "Was Besucher über dem Passwortfeld lesen, zum Beispiel woher sie das Passwort haben oder wen sie danach fragen. Leer ist ein Satz von Event Gallery."
+
+msgid "Event"
+msgstr "Event"
+
+msgid "The events of this site, by their names."
+msgstr "Die Events dieser Website, nach ihren Namen."
+
+msgid "Loading the events …"
+msgstr "Events werden geladen …"
+
+msgid "The folder name of the event, as the command \"wp eventgallery events\" lists it."
+msgstr "Der Ordnername des Events, wie ihn der Befehl „wp eventgallery events“ auflistet."
+
+msgid "Type the folder name of the event and press Enter. The list of the events of this site is shown to users who may edit the posts of others, like editors: ask one of them for the folder name."
+msgstr "Gib den Ordnernamen des Events ein und drücke die Eingabetaste. Die Liste der Events dieser Website sehen Nutzer, die die Beiträge anderer bearbeiten dürfen, zum Beispiel Redakteure: Frage einen von ihnen nach dem Ordnernamen."
+
+msgid "— Choose an event —"
+msgstr "— Event auswählen —"
+
+msgid "%s (no event of this site)"
+msgstr "%s (kein Event dieser Website)"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "The published images of the event, in its order."
+msgstr "Die veröffentlichten Bilder des Events in seiner Reihenfolge."
+
+msgid "Loading the images …"
+msgstr "Bilder werden geladen …"
+
+msgid "The file name of the image with its ending, like image.jpg."
+msgstr "Der Dateiname des Bildes mit Endung, zum Beispiel bild.jpg."
+
+msgid "— Choose an image —"
+msgstr "— Bild auswählen —"
+
+msgid "%s (no published image of this event)"
+msgstr "%s (kein veröffentlichtes Bild dieses Events)"
+
+msgid "Choose an event and one of its images."
+msgstr "Wähle ein Event und eines seiner Bilder aus."
+
+msgid "Choose the event this block shows."
+msgstr "Wähle das Event aus, das dieser Block zeigt."
+
+msgid "With these settings the block shows nothing on the page."
+msgstr "Mit diesen Einstellungen zeigt der Block nichts auf der Seite."
+
+msgid "This block makes the page the event access page of your site: visitors enter the password of an event here and are taken to that event - or to a list to choose from, when the password opens more than one. Hand out the address of this page together with a password."
+msgstr "Dieser Block macht die Seite zur Zugangsseite der Events deiner Website: Besucher geben hier das Passwort eines Events ein und gelangen zu diesem Event – oder zu einer Liste zur Auswahl, wenn das Passwort mehr als eines öffnet. Gib die Adresse dieser Seite zusammen mit einem Passwort weiter."
+
+msgid "This block is the page of the event. On the published page visitors get the name of the event as the heading, its text and all its images - cut into pages where the settings say so - and, for an event with a password, the form which takes the password. Below: its first images in the layout of the page."
+msgstr "Dieser Block ist die Seite des Events. Auf der veröffentlichten Seite sehen Besucher den Namen des Events als Überschrift, seinen Text und alle seine Bilder – auf Seiten aufgeteilt, wo die Einstellungen es sagen – und bei einem Event mit Passwort das Formular, das das Passwort entgegennimmt. Unten: seine ersten Bilder im Layout der Seite."
+
+msgid "This block names its event by a number with more digits than a browser holds exactly (it reads about %s), so the editor cannot tell which event it is. Choose the event again. Until then this page cannot be saved here: the block would lose its event. To keep the number as it is, write it between quotes in the code editor."
+msgstr "Dieser Block nennt sein Event mit einer Zahl mit mehr Stellen, als ein Browser genau halten kann (er liest etwa %s), deshalb kann der Editor nicht erkennen, welches Event gemeint ist. Wähle das Event erneut aus. Bis dahin kann diese Seite hier nicht gespeichert werden: Der Block würde sein Event verlieren. Um die Zahl unverändert zu lassen, schreibe sie im Code-Editor in Anführungszeichen."
+
+msgid "Which image comes first. By date: the day the photo was taken; an image without it is left out."
+msgstr "Welches Bild zuerst kommt. Nach Datum: der Tag, an dem das Foto aufgenommen wurde; ein Bild ohne dieses Datum wird weggelassen."
+
+msgid "File name, A to Z"
+msgstr "Dateiname, A bis Z"
+
+msgid "File name, Z to A"
+msgstr "Dateiname, Z bis A"
+
+msgid "Random"
+msgstr "Zufällig"
+
+msgid "Only the images of the events of this category: the slugs of the categories from the top, joined by a slash, as the screen Event Gallery > Categories lists them - for example landscapes/islands. Empty takes the events of all categories. If no image shows, check the spelling of the path."
+msgstr "Nur die Bilder der Events dieser Kategorie: die Slugs der Kategorien von oben, durch einen Schrägstrich verbunden, wie der Bildschirm Event Gallery > Kategorien sie auflistet – zum Beispiel landschaften/inseln. Leer nimmt die Events aller Kategorien. Wenn kein Bild erscheint, prüfe die Schreibweise des Pfads."
+
+msgid "With the categories below it"
+msgstr "Mit den Kategorien darunter"
+
+msgid "Only the images of the events with one of these tags: their slugs, separated by commas. Empty takes the events with any tag or none."
+msgstr "Nur die Bilder der Events mit einem dieser Tags: ihre Slugs, durch Kommas getrennt. Leer nimmt die Events mit beliebigem Tag oder ohne Tag."
+
+msgid "The layout"
+msgstr "Das Layout"
+
+msgid "A click on an image opens the lightbox. Only images of events which everybody may see are shown."
+msgstr "Ein Klick auf ein Bild öffnet die Lightbox. Es werden nur Bilder von Events gezeigt, die jeder sehen darf."
+
+msgctxt "block title"
+msgid "Event Gallery: Event Access"
+msgstr "Event Gallery: Event-Zugang"
+
+msgctxt "block description"
+msgid "A form which takes the password of an event and leads to that event. The page this block stands on is the address you hand out with a password."
+msgstr "Ein Formular, das das Passwort eines Events entgegennimmt und zu diesem Event führt. Die Seite, auf der dieser Block steht, ist die Adresse, die du zusammen mit einem Passwort weitergibst."
+
+msgctxt "block keyword"
+msgid "gallery"
+msgstr "Galerie"
+
+msgctxt "block keyword"
+msgid "password"
+msgstr "Passwort"
+
+msgctxt "block keyword"
+msgid "access"
+msgstr "Zugang"
+
+msgctxt "block keyword"
+msgid "event"
+msgstr "Event"
+
+msgctxt "block title"
+msgid "Event Gallery: Cart"
+msgstr "Event Gallery: Warenkorb"
+
+msgctxt "block description"
+msgid "The card of the cart of the visitor: the items, the subtotal and a link to the cart page. It stays hidden until the cart holds something."
+msgstr "Die Karte mit dem Warenkorb des Besuchers: die Positionen, die Zwischensumme und ein Link zur Warenkorbseite. Sie bleibt ausgeblendet, bis der Warenkorb etwas enthält."
+
+msgctxt "block keyword"
+msgid "photos"
+msgstr "Fotos"
+
+msgctxt "block keyword"
+msgid "cart"
+msgstr "Warenkorb"
+
+msgctxt "block keyword"
+msgid "shop"
+msgstr "Shop"
+
+msgctxt "block keyword"
+msgid "basket"
+msgstr "Einkaufskorb"
+
+msgctxt "block title"
+msgid "Event Gallery: Categories"
+msgstr "Event Gallery: Kategorien"
+
+msgctxt "block description"
+msgid "Your categories with their events. Every category and every event gets its address below the page this block stands on."
+msgstr "Deine Kategorien mit ihren Events. Jede Kategorie und jedes Event bekommt seine Adresse unterhalb der Seite, auf der dieser Block steht."
+
+msgctxt "block keyword"
+msgid "albums"
+msgstr "Alben"
+
+msgctxt "block keyword"
+msgid "categories"
+msgstr "Kategorien"
+
+msgctxt "block title"
+msgid "Event Gallery: Event"
+msgstr "Event Gallery: Event"
+
+msgctxt "block description"
+msgid "The images of one of your events, its name or its text - or the page of the event, with all its images and its password form."
+msgstr "Die Bilder eines deiner Events, sein Name oder sein Text – oder die Seite des Events mit allen Bildern und seinem Passwortformular."
+
+msgctxt "block keyword"
+msgid "album"
+msgstr "Album"
+
+msgctxt "block title"
+msgid "Event Gallery: Events"
+msgstr "Event Gallery: Events"
+
+msgctxt "block description"
+msgid "The list of your events. Every event gets its address below the page this block stands on."
+msgstr "Die Liste deiner Events. Jedes Event bekommt seine Adresse unterhalb der Seite, auf der dieser Block steht."
+
+msgctxt "block keyword"
+msgid "events"
+msgstr "Events"
+
+msgctxt "block title"
+msgid "Event Gallery: Image"
+msgstr "Event Gallery: Bild"
+
+msgctxt "block description"
+msgid "One image of one of your events, alone or with its title and caption."
+msgstr "Ein Bild eines deiner Events, allein oder mit Titel und Bildunterschrift."
+
+msgctxt "block keyword"
+msgid "photo"
+msgstr "Foto"
+
+msgctxt "block keyword"
+msgid "picture"
+msgstr "Bild"
+
+msgctxt "block title"
+msgid "Event Gallery: Latest images"
+msgstr "Event Gallery: Neueste Bilder"
+
+msgctxt "block description"
+msgid "The newest images of the events everybody may see, from one category or from all of them. A click opens the lightbox."
+msgstr "Die neuesten Bilder der Events, die jeder sehen darf, aus einer Kategorie oder aus allen. Ein Klick öffnet die Lightbox."
+
+msgctxt "block keyword"
+msgid "latest"
+msgstr "neueste"
+
+msgctxt "block keyword"
+msgid "newest"
+msgstr "neuste"
+
+msgctxt "block keyword"
+msgid "recent"
+msgstr "aktuell"

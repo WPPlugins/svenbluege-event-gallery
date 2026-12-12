@@ -1,0 +1,1 @@
+Your order {$data->order->documentnumber} at {$data->shop->name|default:""}

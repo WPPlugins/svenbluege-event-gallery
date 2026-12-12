@@ -1,0 +1,113 @@
+/* the title of a page wraps, also a file or folder name without a space ("Image:
+   _20130603_172020_8H4A9993_3840_x_5760.jpg"): anywhere, unlike break-word, lowers the smallest
+   width too, so the flex boxes of Atum's header shrink and a phone does not scroll sideways */
+.com_eventgallery {
+	.header .page-title {
+		min-width: 0;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* below sm Atum's toolbar button (the gears) is fixed at the right of the header, over the end of a
+   long title */
+@media (max-width: 575.98px) {
+	.com_eventgallery .header .page-title {
+		padding-inline-end: 4rem;
+	}
+}
+
+.eg-modal-body {
+	padding: 0 20px;
+}
+
+.eg-modal-body .row {
+	margin-left: 0;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * A disclosure: a part of a page which opens with a click, <details class="eg-disclosure"> - the
+ * "How ... works" of a list (.eg-list-help), the technical details of a method, an order and the
+ * system check, "Show N more" in a card, the placeholders of a mail template. Atum gives every
+ * details element a padding, a border, a background and a margin of 2rem, which moved the summary
+ * off the line of the headings around it and left empty bands; a disclosure keeps none of it but a
+ * gap of 1rem below. As a card (details.card, summary.card-header) it keeps the border and the
+ * background of the card, and its summary is a heading of weight 500. The summary starts with a
+ * chevron which turns down when the part is open. See documentation_internal/concepts/
+ * backend-design.md, "Disclosures".
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-disclosure {
+	margin: 0 0 1rem;
+	padding: 0;
+}
+
+.eg-disclosure:where(:not(.card)) {
+	border: 0;
+	background: none;
+}
+
+.eg-disclosure > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25rem .5rem;
+	cursor: pointer;
+	list-style: none;
+}
+
+.eg-disclosure > summary.card-header {
+	font-weight: 500;
+}
+
+.eg-disclosure > summary::-webkit-details-marker {
+	display: none;
+}
+
+.eg-disclosure > summary::before {
+	flex-shrink: 0;
+	align-self: center;
+	width: .5rem;
+	height: .5rem;
+	margin-right: .25rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	content: "";
+	transform: rotate(-45deg);
+}
+
+.eg-disclosure[open] > summary::before {
+	transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The clean-up below a counter of the statistics card of the overview: a link on Joomla, the
+ * submit button of a small form on WordPress (documentation_internal/concepts/backend-overview.md,
+ * "The cleanup actions"). Both look like a small link of the card, and on a touch screen both give
+ * a finger 44px of height; on a desktop the row stays as tall as its text.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-overview-cleanup {
+	display: inline-block;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: .875em;
+	color: var(--link-color);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.eg-overview-cleanup:hover,
+.eg-overview-cleanup:focus {
+	color: var(--link-hover-color, var(--link-color));
+}
+
+@media (pointer: coarse) {
+	.eg-overview-cleanup {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}

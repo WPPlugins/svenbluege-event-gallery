@@ -1,0 +1,54 @@
+/*
+ * eg-notice: a message of the page - the cart feedback, an error, a warning, a success.
+ * Variants --info (default), --success, --warning, --danger; parts __icon, __body,
+ * __action. role="status" or role="alert" comes from the markup. The sides are logical: the
+ * bar at the start, the action at the end, mirrored on a right-to-left page.
+ */
+.eg-notice {
+  --eg-notice-color: var(--eg-info);
+  --eg-notice-bg: var(--eg-info-soft);
+  display: flex;
+  gap: var(--eg-space-3);
+  align-items: flex-start;
+  padding: var(--eg-space-3) var(--eg-space-4);
+  border: 1px solid ~"color-mix(in oklab, var(--eg-notice-color) 35%, transparent)";
+  border-inline-start-width: 3px;
+  border-radius: var(--eg-radius-md);
+  background: var(--eg-notice-bg);
+  color: var(--eg-text);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-notice--success {
+  --eg-notice-color: var(--eg-success);
+  --eg-notice-bg: var(--eg-success-soft);
+}
+
+.eg-notice--warning {
+  --eg-notice-color: var(--eg-warning);
+  --eg-notice-bg: var(--eg-warning-soft);
+}
+
+.eg-notice--danger {
+  --eg-notice-color: var(--eg-danger);
+  --eg-notice-bg: var(--eg-danger-soft);
+}
+
+.eg-notice__icon {
+  color: var(--eg-notice-color);
+  margin-top: .1rem;
+}
+
+.eg-notice__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eg-notice__action {
+  margin-inline-start: auto;
+  align-self: center;
+}
+
+.eg-notice p {
+  margin: 0;
+}

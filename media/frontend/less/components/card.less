@@ -1,0 +1,247 @@
+/*
+ * eg-card: a framed section - the checkout sections, the order status, the access and report
+ * forms, a cart row. Parts __header (a heading), __body; variants
+ * --raised (what floats: the mini cart), --choice (a label around a radio: the method cards,
+ * the address choice; :has(:checked) marks the chosen one), --event (a cover above and the
+ * text below, in the colours of the page).
+ */
+.eg-card {
+  background: var(--eg-surface);
+  color: var(--eg-text);
+  border: 1px solid var(--eg-border);
+  border-radius: var(--eg-radius-md);
+  overflow: hidden;
+}
+
+.eg-card--raised {
+  background: var(--eg-surface-raised);
+  box-shadow: var(--eg-shadow-md);
+}
+
+.eg-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2) var(--eg-space-3);
+  align-items: baseline;
+  padding: var(--eg-space-3) var(--eg-space-4);
+  border-bottom: 1px solid var(--eg-border);
+}
+
+.eg-card__header .eg-heading {
+  margin: 0;
+}
+
+.eg-card__header > a {
+  margin-inline-start: auto;
+  font-size: var(--eg-text-sm);
+}
+
+.eg-card__body {
+  padding: var(--eg-space-4);
+}
+
+.eg-card__body + .eg-card__body {
+  padding-top: 0;
+}
+
+/* a card which is a choice: a label around a radio */
+.eg-card--choice {
+  display: flex;
+  gap: var(--eg-space-3);
+  align-items: flex-start;
+  padding: var(--eg-space-3) var(--eg-space-4);
+  margin: 0;
+  cursor: pointer;
+  font-weight: var(--eg-weight-normal);
+  transition: border-color var(--eg-duration) var(--eg-ease), background-color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-card--choice:hover {
+  border-color: var(--eg-border-strong);
+}
+
+.eg-card--choice:has(:checked),
+.eg-card--choice.is-selected {
+  border-color: var(--eg-accent);
+  background: var(--eg-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--eg-accent);
+}
+
+.eg-card--choice .eg-radio {
+  margin-top: .125rem;
+}
+
+.eg-card__choice-body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--eg-space-1) var(--eg-space-3);
+  min-width: 0;
+}
+
+.eg-card__choice-title {
+  font-weight: var(--eg-weight-medium);
+}
+
+.eg-card__choice-price {
+  font-weight: var(--eg-weight-bold);
+  white-space: nowrap;
+}
+
+/* an event or category card: the cover above, the text below in the colours of the page */
+.eg-card--event {
+  background: transparent;
+  border: 0;
+  border-radius: var(--eg-tile-radius);
+  color: inherit;
+  overflow: visible;
+  position: relative;
+}
+
+.eg-card--event .eg-tile {
+  border-radius: var(--eg-tile-radius);
+}
+
+.eg-card--event:hover .eg-tile__media img,
+.eg-card--event:focus-within .eg-tile__media img {
+  transform: scale(1.03);
+}
+
+.eg-card__event-body {
+  padding: var(--eg-space-2) var(--eg-space-1) 0;
+  display: grid;
+  gap: .125rem;
+}
+
+.eg-card__event-title {
+  font-size: var(--eg-text-lg);
+  font-weight: var(--eg-weight-bold);
+  line-height: var(--eg-leading-tight);
+  margin: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.eg-card__event-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* the whole card is the link: the title link is stretched over it */
+.eg-card__event-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.eg-card__event-title a:focus-visible {
+  outline: none;
+}
+
+.eg-card--event:has(.eg-card__event-title a:focus-visible) {
+  outline: var(--eg-focus-width) solid var(--eg-focus-color);
+  outline-offset: var(--eg-focus-offset);
+}
+
+/* the date, the number of images and the hits of an event in one line, joined by a middle dot
+   (Helper\EventMeta, .eg-meta-sep) */
+.eg-card__event-meta {
+  margin: 0;
+  font-size: var(--eg-text-xs);
+  color: var(--eg-text-muted);
+}
+
+/*
+ * An event card with its data on the cover (the grid of events; until answer 54 the tiles of the
+ * categories too; the maintainer's design feedback, variant A): the name, the date and the number
+ * of images in white at the bottom of the cover, on a gradient which is dark under the text and
+ * fades out above it (--eg-scrim-cover), always visible. The cover and the body share one cell of
+ * a grid, so the body lies over the cover without a position of its own and the stretched link of
+ * the title still covers the whole card. The card is a container: its body never grows past the
+ * square of the cover (100cqi), and a narrow card leaves the text of the event out. In 6.x a band
+ * of 70 % black lay over the cover; WP1 had moved the data below the cover.
+ */
+.eg-card--cover {
+  display: grid;
+  overflow: hidden;
+  container: eg-card / inline-size;
+}
+
+.eg-card--cover > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.eg-card--cover .eg-card__event-body {
+  align-self: end;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: .125rem;
+  max-height: 100cqi;
+  overflow: hidden;
+  padding: var(--eg-space-6) var(--eg-space-3) calc(var(--eg-space-2) + var(--eg-space-1) / 2);
+  background: var(--eg-scrim-cover);
+  color: var(--eg-on-photo);
+}
+
+/* the colour by name and not from the body of the card: a theme which gives its headings a colour
+   (Astra: `h3`, `.entry-content :where(h3)`) would draw the name of the event in the colour of
+   its text, dark on the dark gradient */
+.eg-card--cover .eg-card__event-title {
+  color: var(--eg-on-photo);
+  font-size: calc(var(--eg-text-md) * .9375);
+  overflow-wrap: break-word;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .45);
+}
+
+.eg-card--cover .eg-card__event-meta,
+.eg-card--cover .eg-card__event-text {
+  color: color-mix(in srgb, var(--eg-on-photo) 88%, transparent);
+  .eg-line-clamp(2);
+}
+
+.eg-card--cover .eg-card__event-text {
+  margin: 0;
+  font-size: var(--eg-text-xs);
+}
+
+.eg-card--cover .eg-card__event-text > * {
+  margin: 0;
+}
+
+@container eg-card (width < 14rem) {
+  .eg-card--cover .eg-card__event-text {
+    display: none;
+  }
+}
+
+/* under the pointer and the keyboard focus the gradient of a cover darkens, as the band of 6.x
+   did (the maintainer's answer 28): a second gradient (--eg-scrim-cover-hover) over the photo and
+   below the data fades in. Its opacity is what the transition draws - a gradient itself cannot be
+   animated -, and prefers-reduced-motion sets the duration to 0, so it then changes at once. No
+   shadow: the card stays flat, as the maintainer chose. */
+.eg-card--cover .eg-tile__media {
+  position: relative;
+}
+
+.eg-card--cover .eg-tile__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--eg-scrim-cover-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--eg-duration-slow) var(--eg-ease);
+}
+
+.eg-card--cover:hover .eg-tile__media::after,
+.eg-card--cover:focus-within .eg-tile__media::after {
+  opacity: 1;
+}

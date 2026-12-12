@@ -1,0 +1,1 @@
+{$data->sitename} // Ein Bild wurde gemeldet: {$data->report->folder}/{$data->report->file}

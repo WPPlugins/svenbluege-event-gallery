@@ -1,0 +1,85 @@
+/* The lightbox (PhotoSwipe) with the buttons of the component (concepts/frontend-design.md,
+   "The lightbox"). The three lightbox tokens are the same in both colour schemes; a theme may
+   make the backdrop translucent again (LB-2: opaque by default, so the page does not show
+   through the image and the caption). The buttons draw their glyphs from the icon sprite
+   (common/js/icon.js). The bars keep out of the safe areas of the screen (a notch, the home
+   indicator), which a template with viewport-fit=cover hands to the page (LB-4); the image
+   keeps out of them through the padding the script reads from .pswp__safe-area
+   (photoswipe/LightboxPadding.js). The sides of the bars are logical, so the top bar mirrors
+   on a right-to-left page; the strip of the images stays left to right, as PhotoSwipe draws
+   it. */
+.pswp {
+  .pswp__bg {
+    background-color: var(--eg-lightbox-bg);
+  }
+
+  .pswp__top-bar {
+    box-sizing: border-box;
+    height: ~"calc(60px + env(safe-area-inset-top, 0px))";
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  }
+
+  /* PhotoSwipe pushes the buttons to the end of the bar by the preloader and keeps the close
+     button off the edge with physical margins */
+  .pswp__preloader {
+    margin-right: 0;
+    margin-inline-end: auto;
+  }
+
+  .pswp__button--close {
+    margin-right: 0;
+    margin-inline-end: 6px;
+  }
+
+  /* the probe of the safe areas, read by the script; never seen */
+  .pswp__safe-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  button.pswp__button--add2cart-button,
+  button.pswp__button--download-button,
+  button.pswp__button--playpause-button,
+  button.pswp__button--share-button {
+    color: var(--eg-lightbox-text) !important;
+    display: grid;
+    place-items: center;
+    background: none;
+    background-image: none !important;
+    width: 44px;
+  }
+
+  .pswp__button .eg-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--eg-lightbox-text);
+  }
+
+  /* the caption of the image, centred at the bottom, above the home indicator */
+  .pswp__custom-caption {
+    background: var(--eg-lightbox-caption-bg);
+    border: 1px solid rgb(66 66 66 / .5);
+    font-size: var(--eg-text-sm);
+    color: var(--eg-lightbox-text);
+    width: calc(100% - 32px);
+    max-width: 500px;
+    padding: var(--eg-space-1) var(--eg-space-2);
+    border-radius: var(--eg-radius-xs);
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    bottom: ~"calc(var(--eg-space-3) + env(safe-area-inset-bottom, 0px))";
+    max-height: 50%;
+    overflow-y: auto;
+  }
+  .pswp__custom-caption a {
+    color: var(--eg-lightbox-text);
+    text-decoration: underline;
+  }
+
+}

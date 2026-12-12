@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form of an order status (tmpl/orderstatus/default.php): one card, Basics. A status which
+    Event Gallery sets itself (systemmanaged) keeps its type and internal name; the model makes
+    both read-only and keeps them on a save. See documentation_internal/concepts/order-screens.md,
+    "The form of an order status".
+-->
+<form name="orderstatus" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fieldset name="basics" label="COM_EVENTGALLERY_ORDERSTATUS_CARD_BASICS">
+        <field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL" readonly="true"/>
+
+        <field name="type" type="list" default="0"
+               label="COM_EVENTGALLERY_ORDERSTATUS_TYPE"
+               description="COM_EVENTGALLERY_ORDERSTATUS_TYPE_DESCRIPTION">
+            <option value="0">COM_EVENTGALLERY_ORDERSTATUS_TYPE_ORDER</option>
+            <option value="2">COM_EVENTGALLERY_ORDERSTATUS_TYPE_PAYMENT</option>
+            <option value="1">COM_EVENTGALLERY_ORDERSTATUS_TYPE_SHIPPING</option>
+        </field>
+
+        <field name="name"
+               type="text"
+               label="COM_EVENTGALLERY_ORDERSTATUS_NAME"
+               description="COM_EVENTGALLERY_ORDERSTATUS_NAME_DESCRIPTION"
+               required="true"
+               maxlength="255"
+                />
+
+        <field name="displayname"
+               type="localizabletext"
+               label="COM_EVENTGALLERY_ORDERSTATUS_DISPLAYNAME"
+               description="COM_EVENTGALLERY_ORDERSTATUS_DISPLAYNAME_DESCRIPTION"
+               required="true"
+                />
+
+        <field name="description"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_ORDERSTATUS_DESCRIPTION"
+               description="COM_EVENTGALLERY_ORDERSTATUS_DESCRIPTION_DESCRIPTION"
+               required="false"
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+                />
+
+        <field name="highlightcolor"
+               type="color"
+               format="HEX"
+               label="COM_EVENTGALLERY_ORDERSTATUS_HIGHLIGHTCOLOR"
+               description="COM_EVENTGALLERY_ORDERSTATUS_HIGHLIGHTCOLOR_DESCRIPTION"
+               required="false"
+        />
+    </fieldset>
+</form>

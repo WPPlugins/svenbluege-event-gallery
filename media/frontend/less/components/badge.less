@@ -1,0 +1,127 @@
+/*
+ * eg-badge: a number or one word (the count on a cart control, the mini cart, a tag); --success
+ * names a saving (the tier of the scale prices which lowered the price of a cart row).
+ * eg-chip: a thing with an action (an applied promotion code with its remove button); --link a
+ * chip which is a link (a subcategory with the number of its galleries).
+ */
+.eg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 .4rem;
+  border-radius: var(--eg-radius-pill);
+  background: var(--eg-accent);
+  color: var(--eg-on-accent);
+  font-size: var(--eg-text-xs);
+  font-weight: var(--eg-weight-bold);
+  line-height: 1;
+}
+
+.eg-badge--neutral {
+  background: var(--eg-surface-muted);
+  color: var(--eg-text);
+}
+
+.eg-badge--success {
+  background: var(--eg-success-soft);
+  color: var(--eg-success);
+  white-space: nowrap;
+}
+
+.eg-badge--photo {
+  background: var(--eg-scrim);
+  color: var(--eg-on-photo);
+}
+
+.eg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eg-space-2);
+  min-height: var(--eg-control-height-sm);
+  padding: 0 var(--eg-space-3);
+  border: 1px solid var(--eg-border-strong);
+  border-radius: var(--eg-radius-pill);
+  background: var(--eg-surface);
+  color: var(--eg-text);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-chip__code {
+  font-weight: var(--eg-weight-bold);
+  letter-spacing: .02em;
+}
+
+.eg-chip__remove {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-end: calc(-1 * var(--eg-space-2));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--eg-text-muted);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.eg-chip__remove:hover {
+  background: var(--eg-surface-muted);
+  color: var(--eg-danger);
+}
+
+.eg-chip.is-inactive {
+  color: var(--eg-text-muted);
+  border-style: dashed;
+}
+
+.eg-chip.is-inactive .eg-chip__code {
+  text-decoration: line-through;
+}
+
+.eg-chip--success {
+  border-color: ~"color-mix(in oklab, var(--eg-success) 45%, transparent)";
+  background: var(--eg-success-soft);
+}
+
+.eg-chip--success .eg-chip__code {
+  color: var(--eg-success);
+}
+
+/* a chip which is a link (the subcategories of a category, categories/textlinks): the name in the
+   bold weight, an optional __count as a muted badge close to its end, the soft accent and an ink
+   border under the pointer, the focus ring of the system (base.less); a long name wraps inside
+   the chip instead of leaving the row */
+.eg-chip--link {
+  max-width: 100%;
+  box-sizing: border-box;
+  font-weight: var(--eg-weight-bold);
+  line-height: var(--eg-leading-tight);
+  text-decoration: none;
+  transition: background-color var(--eg-duration) var(--eg-ease), border-color var(--eg-duration) var(--eg-ease);
+
+  &:hover {
+    background: var(--eg-accent-soft);
+    border-color: var(--eg-accent);
+    color: var(--eg-text);
+    text-decoration: none;
+  }
+
+  &:has(.eg-chip__count) {
+    padding-inline-end: var(--eg-space-2);
+  }
+}
+
+.eg-chip__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eg-chip__count {
+  flex: none;
+  color: var(--eg-text-muted);
+  font-variant-numeric: tabular-nums;
+}

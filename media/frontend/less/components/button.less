@@ -1,0 +1,158 @@
+/*
+ * eg-btn: every button and button-like link of the frontend. Variants --primary (the one
+ * primary action of a screen), --secondary (outlined), --quiet (text), --danger (outlined,
+ * filled on hover), --icon (square); sizes --sm, md, --lg; states :hover, :focus-visible,
+ * :active, disabled, aria-busy="true" (a spinner, the width kept).
+ * eg-link: a link in our texts, in the link colour of the template.
+ */
+.eg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--eg-space-2);
+  min-height: var(--eg-control-height);
+  padding: var(--eg-space-1) var(--eg-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--eg-radius-sm);
+  font: inherit;
+  font-size: var(--eg-text-md);
+  font-weight: var(--eg-weight-medium);
+  line-height: 1.2;
+  color: var(--eg-text);
+  background: var(--eg-surface);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--eg-duration) var(--eg-ease), border-color var(--eg-duration) var(--eg-ease), color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-btn:hover {
+  color: var(--eg-text);
+  text-decoration: none;
+}
+
+.eg-btn--primary {
+  background: var(--eg-accent);
+  border-color: var(--eg-accent);
+  color: var(--eg-on-accent);
+}
+
+.eg-btn--primary:hover {
+  background: var(--eg-accent-hover);
+  border-color: var(--eg-accent-hover);
+  color: var(--eg-on-accent);
+}
+
+.eg-btn--secondary {
+  border-color: var(--eg-border-strong);
+}
+
+.eg-btn--secondary:hover {
+  background: var(--eg-surface-muted);
+}
+
+.eg-btn--quiet {
+  background: transparent;
+}
+
+.eg-btn--quiet:hover {
+  background: var(--eg-surface-muted);
+}
+
+.eg-btn--danger {
+  background: transparent;
+  color: var(--eg-danger);
+  border-color: ~"color-mix(in oklab, var(--eg-danger) 45%, transparent)";
+}
+
+/* the words in the colour of the surface: white on the red of the light scheme, dark on the
+   light red of the dark scheme (white there was 2.3:1) */
+.eg-btn--danger:hover {
+  background: var(--eg-danger);
+  border-color: var(--eg-danger);
+  color: var(--eg-surface);
+}
+
+.eg-btn--icon {
+  width: var(--eg-control-height);
+  padding: 0;
+}
+
+.eg-btn--sm {
+  min-height: var(--eg-control-height-sm);
+  padding-inline: var(--eg-space-3);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-btn--sm.eg-btn--icon {
+  width: var(--eg-control-height-sm);
+}
+
+/* A finger needs 44 px (--eg-control-height), a mouse the small control as drawn: a small button
+   grows under a coarse pointer only - the stepper of the format dialogs, the actions of a cart row,
+   the login of the checkout, the paging (the review of #1894, UX-7) */
+@media (pointer: coarse) {
+  .eg-btn--sm {
+    min-height: var(--eg-control-height);
+  }
+
+  .eg-btn--sm.eg-btn--icon {
+    min-width: var(--eg-control-height);
+  }
+}
+
+.eg-btn--lg {
+  min-height: 3.25rem;
+  padding-inline: var(--eg-space-5);
+  font-size: var(--eg-text-lg);
+}
+
+.eg-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.eg-btn:disabled,
+.eg-btn[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.eg-btn[aria-busy="true"] {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.eg-btn[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  border: 2px solid var(--eg-on-accent);
+  border-right-color: transparent;
+  animation: eg-spin .8s linear infinite;
+}
+
+.eg-btn--secondary[aria-busy="true"]::after,
+.eg-btn--quiet[aria-busy="true"]::after {
+  border-color: var(--eg-text);
+  border-right-color: transparent;
+}
+
+.eg-link {
+  color: var(--eg-link, inherit);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+
+.eg-link:hover {
+  text-decoration-thickness: 2px;
+}

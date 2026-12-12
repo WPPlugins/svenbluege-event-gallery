@@ -1,0 +1,184 @@
+/*
+ * eg-share: the share dialog (singleimage/share_body.php) in the eg-dialog frame. The header
+ * of the frame holds the image, the title and the name of the image; the body the link with
+ * its copy button, the status line of the copy and the targets as a grid of tiles, as many
+ * columns as fit (four on a phone). The networks keep their brand colours - LESS constants,
+ * not tokens, because a theme has no business changing them -; the targets of the site (the
+ * mail, the image by mail, the download) take the accent, the report a quiet mark. The sides
+ * are logical, so a right-to-left page mirrors the dialog. Until 7.0.0 the template carried
+ * its rules in an inline <style> block with --share-* properties of its own, a min-width
+ * which pushed the dialog off a 412 px phone (SHR-3) and a muted tile label below 4.5:1.
+ */
+@eg-share-facebook: #1877f2;
+@eg-share-pinterest: #e60023;
+@eg-share-x: #000000;
+@eg-share-linkedin: #0a66c2;
+@eg-share-on-brand: #ffffff;
+
+/* the share dialog is a column, not a list: narrower than the format dialog; the sheet of a
+   phone keeps its full width */
+@media (width >= @eg-bp-sm) {
+  .eg-dialog:where(:has(> .eg-share)) {
+    width: ~"min(30rem, calc(100vw - 2 * var(--eg-space-4)))";
+  }
+}
+
+/* the content of the frame: the header stays, the body scrolls */
+.eg-share {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* the image, the title and the close button on one line */
+.eg-share__header {
+  align-items: center;
+}
+
+/* the link and its copy button */
+.eg-share__link {
+  display: flex;
+  gap: var(--eg-space-2);
+  align-items: stretch;
+}
+
+.eg-share__url {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--eg-text-sm);
+  text-overflow: ellipsis;
+}
+
+.eg-share__copy {
+  flex: none;
+}
+
+/* the button shows the tick for two seconds once the link is on the clipboard */
+.eg-share__copy.is-copied {
+  background: var(--eg-success);
+  border-color: var(--eg-success);
+  color: var(--eg-on-accent);
+}
+
+/* what the copy did, in words: a live region, empty until the first copy */
+.eg-share__status {
+  margin: 0;
+  font-size: var(--eg-text-sm);
+  color: var(--eg-success);
+}
+
+.eg-share__status:not(:empty) {
+  margin-block-start: var(--eg-space-2);
+}
+
+.eg-share__status.is-failed {
+  color: var(--eg-danger);
+}
+
+.eg-share__label {
+  margin: var(--eg-space-5) 0 var(--eg-space-3);
+  font-size: var(--eg-text-xs);
+  font-weight: var(--eg-weight-medium);
+  color: var(--eg-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* the targets: a tile each, the mark above the name */
+.eg-share__targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: var(--eg-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* min-width 0: a long name ("Herunterladen") wraps inside its column instead of widening it */
+.eg-share__item {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+}
+
+.eg-share__target {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--eg-space-1);
+  min-height: var(--eg-control-height);
+  padding: var(--eg-space-3) var(--eg-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--eg-radius-sm);
+  background: var(--eg-surface-muted);
+  color: var(--eg-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--eg-duration) var(--eg-ease), border-color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-share__target:hover {
+  background: var(--eg-surface);
+  border-color: var(--eg-border-strong);
+  color: var(--eg-text);
+  text-decoration: none;
+}
+
+.eg-share__mark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--eg-accent);
+  color: var(--eg-on-accent);
+}
+
+.eg-share__mark--facebook {
+  background: @eg-share-facebook;
+  color: @eg-share-on-brand;
+}
+
+.eg-share__mark--pinterest {
+  background: @eg-share-pinterest;
+  color: @eg-share-on-brand;
+}
+
+.eg-share__mark--x {
+  background: @eg-share-x;
+  color: @eg-share-on-brand;
+}
+
+.eg-share__mark--linkedin {
+  background: @eg-share-linkedin;
+  color: @eg-share-on-brand;
+}
+
+/* the report is no way of sharing: a quiet mark */
+.eg-share__mark--quiet {
+  background: var(--eg-surface);
+  color: var(--eg-text);
+  box-shadow: inset 0 0 0 1px var(--eg-border-strong);
+}
+
+.eg-share__name {
+  max-width: 100%;
+  font-size: var(--eg-text-xs);
+  font-weight: var(--eg-weight-medium);
+  line-height: var(--eg-leading-tight);
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* a narrow dialog (a 320 px phone): the copy button below the link */
+@container dialog (max-width: 22rem) {
+  .eg-share__link {
+    flex-direction: column;
+  }
+}

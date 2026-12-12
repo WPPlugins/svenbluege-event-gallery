@@ -1,0 +1,741 @@
+/*
+ * The order list (admin/tmpl/orders) and the order page (admin/tmpl/order) of the backend, see
+ * documentation_internal/concepts/order-screens.md. Colours come from Atum's variables;
+ * the one exception is the colour of a status, which the template sets per dot as
+ * --eg-order-status-color (the highlight colour of the status or a suggested one).
+ */
+
+.eg-orders td,
+.eg-orders th {
+	vertical-align: top;
+}
+
+/* the order cell: number as link, date, and on a phone the name and the items */
+.eg-order {
+	font-weight: normal;
+}
+
+.eg-order__number {
+	display: block;
+	font-size: 1.05rem;
+	font-weight: 700;
+}
+
+.eg-order__date,
+.eg-order__name,
+.eg-order__items {
+	display: block;
+	font-size: .875rem;
+}
+
+.eg-order__date,
+.eg-order__items {
+	color: var(--secondary-color);
+}
+
+.eg-order__date {
+	white-space: nowrap;
+}
+
+.eg-order__items {
+	overflow-wrap: anywhere;
+}
+
+/* the customer cell: name, company, email, phone and the badges of user and newsletter */
+.eg-order-customer {
+	max-width: 18rem;
+}
+
+.eg-order-customer__name {
+	display: block;
+	font-weight: 500;
+}
+
+.eg-order-customer__name,
+.eg-order-customer__line {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.eg-order-customer__line {
+	display: block;
+	font-size: .875rem;
+}
+
+.eg-order-customer__phone {
+	color: var(--secondary-color);
+}
+
+/* the email and the phone are links: each a target of 24 px in height, the least WCAG 2.5.8 asks
+   for links stacked one below the other */
+a.eg-order-customer__line {
+	line-height: 1.5rem;
+}
+
+.eg-order-customer__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25rem;
+	margin-top: .25rem;
+}
+
+.eg-order-customer__tags .badge {
+	max-width: 100%;
+}
+
+/* the status cell: three lines of label and value, the value marked by a coloured dot */
+.eg-order-status {
+	display: grid;
+	/* auto tracks: the table keeps the cell as wide as a status which does not wrap */
+	grid-template-columns: auto auto;
+	justify-content: start;
+	column-gap: .75rem;
+	row-gap: .125rem;
+	font-size: .875rem;
+}
+
+.eg-order-status__label {
+	color: var(--secondary-color);
+}
+
+.eg-order-status__value {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: .375rem;
+}
+
+/* dot and status stay together, the method moves to the next line when it does not fit */
+.eg-order-status__state {
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+	white-space: nowrap;
+}
+
+.eg-order-status__method {
+	color: var(--secondary-color);
+}
+
+.eg-status-dot {
+	display: inline-block;
+	flex-shrink: 0;
+	width: .625rem;
+	height: .625rem;
+	border-radius: 50%;
+	background-color: var(--eg-order-status-color, var(--secondary-color));
+}
+
+/* the status cell: the statuses and, to their right, the pencil of the quick status change -
+   a quiet icon button which shows a background on hover, focus and while its row is open */
+/* on a phone the pencil wraps below the statuses */
+.eg-order-status-cell {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: .25rem .5rem;
+}
+
+/* from md the statuses and the pencil stay on one line: a long method ("Download w/o address")
+   wraps inside its value, so the pencil stays at the top right in every row */
+@media (min-width: 768px) {
+	.eg-order-status-cell {
+		flex-wrap: nowrap;
+	}
+
+	.eg-order-status-cell > :first-child {
+		min-width: 0;
+	}
+}
+
+.eg-order-status-cell__change {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius);
+	color: var(--link-color);
+	background-color: transparent;
+}
+
+.eg-order-status-cell__change:hover,
+.eg-order-status-cell__change:focus-visible,
+.eg-order-status-cell__change[aria-expanded="true"] {
+	color: var(--link-color);
+	background-color: var(--tertiary-bg);
+}
+
+/* the quick status change: a row below the order (media/backend/js/OrderQuickEdit.js) */
+.eg-order-quickedit-row > td {
+	padding: 1rem;
+	background-color: var(--tertiary-bg);
+	border-top: 1px dashed var(--border-color);
+}
+
+/* flex, not grid: a wrapping flex row does not make the table wider than a phone */
+.eg-order-quickedit__fields {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 1rem;
+	max-width: 64rem;
+}
+
+.eg-order-quickedit__fields .control-group {
+	display: block;
+	flex: 1 1 12rem;
+	min-width: 0;
+	margin-bottom: .75rem;
+}
+
+.eg-order-quickedit__fields .control-label {
+	width: auto;
+	padding: 0 0 .25rem;
+}
+
+.eg-order-quickedit__fields textarea {
+	height: 4.5rem;
+}
+
+.eg-order-quickedit__hint {
+	display: flex;
+	align-items: baseline;
+	gap: .5rem;
+	margin: 0 0 .75rem;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-order-quickedit__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem 1rem;
+}
+
+/* the items cell: quantity and file, below event and image type */
+.eg-order-items {
+	font-size: .875rem;
+}
+
+.eg-order-items li + li {
+	margin-top: .25rem;
+}
+
+.eg-order-items__file,
+.eg-order-items__meta {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+.eg-order-items__meta {
+	color: var(--secondary-color);
+}
+
+/* the total cell: the total, below each promotion with its amount */
+.eg-order-total__promotion {
+	display: block;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+/* a phone: the status cell is narrow, so it shows dot and status only; the labels stay for
+   screen readers, the methods are on the order page */
+@media (max-width: 767.98px) {
+	.eg-orders > :not(caption) > * > * {
+		padding-left: .375rem;
+		padding-right: .375rem;
+	}
+
+	/* a date in words ("October 28, 2026 7:30 pm", the format of WordPress) wraps on a phone */
+	.eg-order__date {
+		white-space: normal;
+	}
+
+	.eg-order-status {
+		grid-template-columns: auto;
+	}
+
+	.eg-order-status__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.eg-order-status__method {
+		display: none;
+	}
+
+	/* the pencil is a tap target of 44 px on a touch screen */
+	.eg-order-status-cell__change {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The order page (admin/tmpl/order/default.php)
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-order-page .card-header {
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+.eg-order-card-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25rem .75rem;
+}
+
+.eg-order-card-header h2 {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+.eg-order-card-header span {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+/* the overview: four tiles, two per row on a small screen */
+.eg-order-overview {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1px;
+	margin-bottom: 1rem;
+	overflow: hidden;
+	background-color: var(--border-color);
+}
+
+@media (min-width: 992px) {
+	.eg-order-overview {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.eg-order-overview__tile {
+	display: flex;
+	flex-direction: column;
+	gap: .125rem;
+	min-width: 0;
+	padding: .75rem 1rem;
+	background-color: var(--body-bg);
+}
+
+.eg-order-overview__label,
+.eg-order-overview__detail {
+	font-size: .875rem;
+	overflow-wrap: anywhere;
+}
+
+.eg-order-overview__label {
+	color: var(--secondary-color);
+}
+
+.eg-order-overview__value {
+	font-size: 1.125rem;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+.eg-order-overview__value--large {
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+/* status, items (with the technical details below), customer and addresses: one column in the
+   order of the markup, from 1200 px the items on the left and the rest on the right */
+.eg-order-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	align-items: start;
+}
+
+@media (min-width: 1200px) {
+	.eg-order-layout {
+		grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+		/* the last row takes what the items are longer, so the cards on the right stay together */
+		grid-template-rows: auto auto 1fr;
+		grid-template-areas:
+			"main status"
+			"main customer"
+			"main addresses";
+	}
+
+	.eg-order-layout__status {
+		grid-area: status;
+	}
+
+	.eg-order-layout__main {
+		grid-area: main;
+	}
+
+	.eg-order-layout__customer {
+		grid-area: customer;
+	}
+
+	.eg-order-layout__addresses {
+		grid-area: addresses;
+	}
+}
+
+.eg-order-layout > .card,
+.eg-order-layout__main > .card {
+	margin-bottom: 0;
+}
+
+.eg-order-layout__main {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	min-width: 0;
+}
+
+/* the status form: labels above the fields */
+.eg-order-layout__status .control-group {
+	display: block;
+	margin-bottom: 1rem;
+}
+
+.eg-order-layout__status .control-label {
+	width: auto;
+	padding: 0 0 .25rem;
+}
+
+.eg-order-mail-hint {
+	display: flex;
+	align-items: baseline;
+	gap: .5rem;
+	margin: 0 0 1rem;
+	padding: .5rem .75rem;
+	border-radius: var(--border-radius);
+	font-size: .875rem;
+	background-color: var(--tertiary-bg);
+}
+
+/* the items */
+.eg-order-item__image {
+	width: 6rem;
+}
+
+.eg-order-item__image a {
+	display: block;
+	padding: 0;
+}
+
+.eg-order-item__image img {
+	display: block;
+	width: 5.5rem !important;
+	max-width: none;
+	height: 4rem !important;
+	object-fit: cover;
+}
+
+.eg-order-item__file {
+	display: block;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.eg-order-item__type {
+	display: block;
+	margin-top: .25rem;
+	font-weight: 500;
+}
+
+.eg-order-item__detail {
+	display: block;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-order-item__note {
+	margin: .5rem 0 0;
+	padding: .5rem .75rem;
+	border-radius: var(--border-radius);
+	font-size: .875rem;
+	background-color: var(--tertiary-bg);
+}
+
+@media (max-width: 575.98px) {
+	.eg-order-item__image {
+		width: 3.75rem;
+	}
+
+	.eg-order-item__image img {
+		width: 3.25rem !important;
+		height: 2.5rem !important;
+	}
+}
+
+/* the totals: a list of label and amount on the right */
+.eg-order-totals {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+
+.eg-order-totals dl {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	/* no column gap: the line above the total runs through */
+	gap: .25rem 0;
+	width: min(100%, 28rem);
+	margin: 0;
+}
+
+.eg-order-totals dl > div {
+	display: contents;
+}
+
+.eg-order-totals dt {
+	font-weight: normal;
+}
+
+.eg-order-totals dd {
+	margin: 0;
+	padding-left: 2rem;
+	text-align: end;
+	white-space: nowrap;
+}
+
+.eg-order-totals .total dt,
+.eg-order-totals .total dd {
+	padding-top: .5rem;
+	border-top: 1px solid var(--border-color);
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.eg-order-totals__vat {
+	margin: .25rem 0 0;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-order-lablist__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25rem .75rem;
+	margin-bottom: .5rem;
+}
+
+.eg-order-lablist__header h3,
+.eg-order-method-data h3 {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.eg-order-lablist__desc {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-order-lablist__header .btn {
+	margin-left: auto;
+}
+
+.eg-order-lablist pre {
+	margin: 0 0 1rem;
+	padding: .5rem .75rem;
+	border-radius: var(--border-radius);
+	font-size: .8125rem;
+	background-color: var(--tertiary-bg);
+	overflow: auto;
+}
+
+.eg-order-method-data {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 1rem;
+}
+
+.eg-order-method-data__none {
+	margin: .25rem 0 0;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+/* customer and addresses */
+.eg-order-customer-card__name {
+	margin: 0 0 .25rem;
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+/* the email and the phone are links one below the other: each a target of 24 px in height, as in
+   the order list (WCAG 2.5.8) */
+.eg-order-customer-card__contact {
+	display: block;
+	overflow-wrap: anywhere;
+	line-height: 1.5rem;
+}
+
+.eg-order-facts {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: .25rem 1rem;
+	margin: .75rem 0 0;
+	font-size: .875rem;
+}
+
+.eg-order-facts > div {
+	display: contents;
+}
+
+.eg-order-facts dt {
+	font-weight: normal;
+	color: var(--secondary-color);
+}
+
+.eg-order-facts dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.eg-order-message {
+	margin: .75rem 0 0;
+}
+
+.eg-order-message figcaption {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-order-message blockquote {
+	margin: .25rem 0 0;
+	padding: .5rem .75rem;
+	border-radius: var(--border-radius);
+	background-color: var(--tertiary-bg);
+}
+
+.eg-order-addresses {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	gap: 1rem;
+}
+
+.eg-order-addresses h3 {
+	margin: 0 0 .25rem;
+	font-size: .875rem;
+	font-weight: normal;
+	color: var(--secondary-color);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The order status list (admin/tmpl/orderstatuses/default.php); the star and the arrows are
+ * .eg-list-default and .eg-list-action of lists.css
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-orderstatuses-intro {
+	max-width: 60rem;
+	color: var(--secondary-color);
+}
+
+.eg-orderstatuses td,
+.eg-orderstatuses th {
+	vertical-align: top;
+}
+
+/* one group per type: order, payment, shipping */
+.eg-orderstatuses-group > th {
+	padding-top: 1.25rem;
+	font-size: 1rem;
+	font-weight: 700;
+	background-color: var(--tertiary-bg);
+}
+
+/* the row header holds more than the name; the th rule of Atum would make all of it bold */
+.eg-orderstatuses th.eg-orderstatus {
+	font-weight: normal;
+}
+
+.eg-orderstatus__name {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	font-weight: 500;
+}
+
+.eg-orderstatus__internal,
+.eg-orderstatus__description {
+	display: block;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-orderstatus__internal code {
+	color: inherit;
+}
+
+.eg-orderstatus__system {
+	margin-top: .25rem;
+}
+
+.eg-orderstatus-description {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+/* the colour: a swatch and the hex code, "Suggested" or "None" */
+.eg-orderstatus-color {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	font-size: .875rem;
+	white-space: nowrap;
+}
+
+.eg-orderstatus-color__swatch {
+	flex-shrink: 0;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--eg-order-status-color, transparent);
+}
+
+.eg-orderstatus-color__swatch--none {
+	border-style: dashed;
+}
+
+.eg-orderstatus-color__note {
+	color: var(--secondary-color);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The form of an order status (tmpl/orderstatus/default.php): the status as the order screens
+ * show it, and whether a new order starts with it
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-orderstatus-preview {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin-bottom: .25rem;
+	font-size: 1.125rem;
+	overflow-wrap: anywhere;
+}
+
+.eg-orderstatus-page__default {
+	margin: 1rem 0;
+}
+
+.eg-orderstatus-page__default-line {
+	display: flex;
+	align-items: center;
+	gap: .25rem;
+}

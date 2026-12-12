@@ -1,0 +1,239 @@
+/*
+ * The lists of events. The grid (snippets/events/default) is a grid of eg-card--event
+ * cards - as many columns as --eg-tile-min allows, or the columns the breakpoint editor
+ * writes on .eventgallery-events - with a square cover, drawn by the stylesheet alone (until 7.0.0 a
+ * script sized the cover after the page had loaded); the image list
+ * (snippets/events/imagelist) rows of eg-tiles with the name of the event on the scrim;
+ * the tiles (snippets/events/tiles) cards in the columns of the masonry. The whole card
+ * is the link by its markup (components/card.less stretches the link of the title over the
+ * card). As a slider the slides are the same grid.
+ */
+
+/* the grid of events */
+.eventgallery-events {
+	container-type: inline-size;
+}
+
+.eventgallery-events .eventgallery-events-gridlist {
+	.eg-grid-columns(@eg-tile-min-cards);
+	gap: var(--eg-space-4) var(--eg-gap);
+	align-items: start;
+}
+
+.eventgallery-events .item-container {
+	min-width: 0;
+}
+
+.eventgallery-events .eventgallery-events-gridlist > .glide {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.eventgallery-events .glide__slide {
+	.eg-grid-columns(@eg-tile-min-cards);
+	gap: var(--eg-space-4) var(--eg-gap);
+	align-items: start;
+}
+
+/* the cards of the module Event Gallery Events keep their smaller minimum: two in a row in a
+   sidebar of 284 px, as before, where the minimum of a page would leave one (components/tile.less) */
+.eventgallery-module .eventgallery-events .eventgallery-events-gridlist,
+.eventgallery-module .eventgallery-events .glide__slide {
+	.eg-grid-columns(@eg-tile-min-cards-module);
+}
+
+.eventgallery-events .eg-card--event .event-thumbnails {
+	line-height: 0;
+}
+
+/* the cover of a card in the grid of events is a square of the width of the column */
+.eventgallery-events-gridlist .eg-tile {
+	--eg-tile-ratio: 1;
+}
+
+.eventgallery-events .eg-card--event .eg-tile__media img {
+	width: 100%;
+	height: 100%;
+}
+
+/* the text of a card in the colours of the page */
+.eg-card__event-text {
+	font-size: var(--eg-text-sm);
+	color: var(--eg-text-muted);
+	margin-top: var(--eg-space-1);
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+/* the text layout of events (snippets/events/list): every event a calm text card in a grid (the
+   maintainer's answer 82; until then rows a hairline apart). The list has one column, two from a
+   container of 32rem, three from 52rem, four from 72rem - the container is .eventgallery-events,
+   so the module in a sidebar and the column of a page each take their own form from the same
+   rules (one column in the module of 284 px, two in the column of 740 px of a window of 1024 px,
+   three in the 986 px beside the sidebar at 1440 px); the gutter is --eg-gap, the one gutter of
+   every grid */
+.eventgallery-events ul.events {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--eg-gap);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+@container (min-width: 32rem) {
+	.eventgallery-events ul.events {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@container (min-width: 52rem) {
+	.eventgallery-events ul.events {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@container (min-width: 72rem) {
+	.eventgallery-events ul.events {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* the card is the item: the frame of the event tiles (a hairline on the surface, --eg-radius-md)
+   without a picture, at least as high as a control for a finger. The link of the name is
+   stretched over the card (as eg-card--event in components/card.less), so the whole card is the
+   one link while the text of the event stands outside it; --eg-event-row-name is the size of the
+   name, which the chevron reads too */
+.eventgallery-events ul.events .event {
+	--eg-event-row-name: var(--eg-text-lg);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--eg-space-1);
+	box-sizing: border-box;
+	min-width: 0;
+	min-height: var(--eg-control-height);
+	margin: 0;
+	padding: var(--eg-space-3) var(--eg-space-4);
+	border: 1px solid var(--eg-event-row-border, var(--eg-border));
+	border-radius: var(--eg-radius-md);
+	background: var(--eg-surface);
+	color: var(--eg-text);
+	transition: background-color var(--eg-duration) var(--eg-ease), border-color var(--eg-duration) var(--eg-ease);
+}
+
+/* under a pointer which hovers (not after a tap on a touch screen, where :hover would stick) and
+   under the keyboard focus: the muted surface, the stronger frame, the chevron a step on; the
+   focus ring is drawn around the card, as on the event cards */
+@media (hover: hover) {
+	.eventgallery-events ul.events .event:hover {
+		--eg-event-row-shift: var(--eg-space-1);
+		--eg-event-row-go: var(--eg-text);
+		--eg-event-row-border: var(--eg-border-strong);
+		background: var(--eg-surface-muted);
+	}
+}
+
+.eventgallery-events ul.events .event:has(> .eg-event-row:focus-visible) {
+	--eg-event-row-shift: var(--eg-space-1);
+	--eg-event-row-go: var(--eg-text);
+	--eg-event-row-border: var(--eg-border-strong);
+	background: var(--eg-surface-muted);
+	outline: var(--eg-focus-width) solid var(--eg-focus-color);
+	outline-offset: var(--eg-focus-offset);
+}
+
+/* a finger which presses the card sees it at once (the soft accent), before the next page loads */
+.eventgallery-events ul.events .event:has(> .eg-event-row:active) {
+	background: var(--eg-accent-soft);
+}
+
+.eg-event-row {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: var(--eg-space-3);
+	min-width: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.eg-event-row:hover,
+.eg-event-row:focus-visible {
+	color: inherit;
+	text-decoration: none;
+}
+
+.eg-event-row::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.eg-event-row:focus-visible {
+	outline: none;
+}
+
+.eg-event-row__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--eg-space-1);
+	min-width: 0;
+}
+
+/* the name leads, in the size and the weight of the titles of the event cards
+   (eg-card__event-title), hyphenated in the language of the page and never cut off */
+.eg-event-row .displayname {
+	font-size: var(--eg-event-row-name);
+	font-weight: var(--eg-weight-bold);
+	line-height: var(--eg-leading-tight);
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+/* the data line of the cards (Helper\EventMeta::line()): the date, the number of images and the
+   hits; one step larger than on a cover (--eg-text-xs there), since here it is the only thing
+   beside the name */
+.eg-event-row__meta {
+	color: var(--eg-text-muted);
+	font-size: var(--eg-text-sm);
+	line-height: var(--eg-leading-tight);
+	font-variant-numeric: tabular-nums;
+}
+
+/* the text of the event (option Show event text) below the link, inside the card: two lines at
+   most, the whole text is on the page of the event */
+.eg-event-row__text {
+	.eg-line-clamp(2);
+	color: var(--eg-text-muted);
+	font-size: var(--eg-text-sm);
+	line-height: var(--eg-leading);
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+.eg-event-row__text :where(p) {
+	margin: 0;
+}
+
+/* the chevron at the end stands on the first line of the name (its box as high as that line, the
+   glyph in its middle), so the names and the chevrons of one row of cards stand on one line even
+   beside a long name; it moves a step along the reading direction under the pointer and the
+   focus - a relative inset-inline-start flips by itself on a right-to-left page and moves nothing
+   else */
+.eg-event-row__go {
+	block-size: calc(var(--eg-event-row-name) * var(--eg-leading-tight));
+	position: relative;
+	inset-inline-start: var(--eg-event-row-shift, 0);
+	color: var(--eg-event-row-go, var(--eg-text-muted));
+	transition: inset-inline-start var(--eg-duration) var(--eg-ease), color var(--eg-duration) var(--eg-ease);
+}
+
+/* a narrow container (the module in a sidebar, a phone of 320 px): a smaller card */
+@container (max-width: 20rem) {
+	.eventgallery-events ul.events .event {
+		--eg-event-row-name: var(--eg-text-md);
+		padding-inline: var(--eg-space-3);
+	}
+}

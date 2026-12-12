@@ -1,0 +1,268 @@
+/*
+ * eg-form and eg-field: the label above, the control, one sentence of help below and the
+ * error below that (aria-describedby links hint and error). --required adds the star,
+ * --inline puts the label into a column from a 36rem container (the report and the share
+ * forms), eg-field-row puts two fields side by side from 28rem. The controls: eg-input,
+ * eg-select (in an eg-select-wrap, which draws the arrow), eg-textarea, eg-check, eg-radio,
+ * eg-consent (the bordered consent box).
+ * Joomla's form.validate adds the class "invalid"; it is styled like is-invalid. The sides
+ * are logical (the arrow of a select at the end, a quiet button of the actions at the start),
+ * so a right-to-left page mirrors the forms.
+ */
+.eg-form {
+  container-type: inline-size;
+}
+
+.eg-field {
+  display: grid;
+  gap: var(--eg-space-1);
+  margin: 0 0 var(--eg-space-4);
+}
+
+.eg-field__label {
+  font-size: var(--eg-text-sm);
+  font-weight: var(--eg-weight-medium);
+  color: var(--eg-text);
+}
+
+.eg-field--required .eg-field__label::after {
+  content: " *";
+  color: var(--eg-danger);
+}
+
+.eg-field__hint {
+  font-size: var(--eg-text-xs);
+  color: var(--eg-text-muted);
+}
+
+.eg-field__error {
+  margin: 0;
+  font-size: var(--eg-text-xs);
+  color: var(--eg-danger);
+  display: flex;
+  gap: var(--eg-space-1);
+  align-items: center;
+}
+
+.eg-field-row {
+  display: grid;
+  gap: 0 var(--eg-space-4);
+}
+
+@container (min-width: 28rem) {
+  .eg-field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@container (min-width: 36rem) {
+  .eg-field--inline {
+    grid-template-columns: minmax(8rem, 25%) 1fr;
+    grid-template-areas: "label control" ". hint" ". error";
+    align-items: start;
+    gap: var(--eg-space-1) var(--eg-space-4);
+  }
+
+  .eg-field--inline .eg-field__label {
+    grid-area: label;
+    padding-top: calc((var(--eg-control-height) - 1.5em) / 2);
+  }
+
+  .eg-field--inline .eg-field__control {
+    grid-area: control;
+  }
+
+  .eg-field--inline .eg-field__hint {
+    grid-area: hint;
+  }
+
+  .eg-field--inline .eg-field__error {
+    grid-area: error;
+  }
+}
+
+.eg-input,
+.eg-select,
+.eg-textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--eg-control-height);
+  padding: var(--eg-space-2) var(--eg-space-3);
+  border: 1px solid var(--eg-border-strong);
+  border-radius: var(--eg-radius-sm);
+  background: var(--eg-surface);
+  color: var(--eg-text);
+  font: inherit;
+  line-height: 1.4;
+  box-sizing: border-box;
+  transition: border-color var(--eg-duration) var(--eg-ease), box-shadow var(--eg-duration) var(--eg-ease);
+}
+
+.eg-input::placeholder,
+.eg-textarea::placeholder {
+  color: var(--eg-text-muted);
+  opacity: .8;
+}
+
+.eg-input:focus-visible,
+.eg-select:focus-visible,
+.eg-textarea:focus-visible {
+  outline: none;
+  border-color: var(--eg-accent);
+  box-shadow: ~"0 0 0 3px color-mix(in oklab, var(--eg-accent) 22%, transparent)";
+}
+
+.eg-input.is-invalid,
+.eg-input.invalid,
+.eg-input:user-invalid,
+.eg-input[aria-invalid="true"],
+.eg-select.is-invalid,
+.eg-select.invalid,
+.eg-select[aria-invalid="true"],
+.eg-textarea.is-invalid,
+.eg-textarea.invalid,
+.eg-textarea[aria-invalid="true"] {
+  border-color: var(--eg-danger);
+}
+
+.eg-input.is-invalid:focus-visible,
+.eg-input.invalid:focus-visible,
+.eg-input[aria-invalid="true"]:focus-visible,
+.eg-select[aria-invalid="true"]:focus-visible,
+.eg-textarea[aria-invalid="true"]:focus-visible {
+  box-shadow: ~"0 0 0 3px color-mix(in oklab, var(--eg-danger) 22%, transparent)";
+}
+
+.eg-input:disabled,
+.eg-select:disabled,
+.eg-textarea:disabled {
+  background: var(--eg-surface-muted);
+  color: var(--eg-text-muted);
+  cursor: not-allowed;
+}
+
+.eg-input--sm,
+.eg-select--sm {
+  min-height: var(--eg-control-height-sm);
+  padding-block: var(--eg-space-1);
+  font-size: var(--eg-text-sm);
+}
+
+/* 44 px for a finger, like the small buttons beside them (button.less) */
+@media (pointer: coarse) {
+  .eg-input--sm,
+  .eg-select--sm {
+    min-height: var(--eg-control-height);
+  }
+}
+
+.eg-input--center {
+  text-align: center;
+}
+
+.eg-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.eg-select {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  cursor: pointer;
+}
+
+.eg-select-wrap {
+  position: relative;
+}
+
+.eg-select-wrap::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: .9rem;
+  top: 50%;
+  width: .5rem;
+  height: .5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  color: var(--eg-text-muted);
+}
+
+.eg-check,
+.eg-radio {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--eg-accent);
+  cursor: pointer;
+}
+
+.eg-consent {
+  display: flex;
+  gap: var(--eg-space-3);
+  align-items: flex-start;
+  padding: var(--eg-space-3) var(--eg-space-4);
+  border: 1px solid var(--eg-border-strong);
+  border-radius: var(--eg-radius-md);
+  background: var(--eg-surface);
+  color: var(--eg-text);
+  font-size: var(--eg-text-sm);
+  cursor: pointer;
+}
+
+.eg-consent .eg-check {
+  margin-top: .125rem;
+}
+
+.eg-consent.is-invalid,
+.eg-consent:has(.invalid) {
+  border-color: var(--eg-danger);
+}
+
+.eg-consent__text a {
+  color: var(--eg-link, inherit);
+}
+
+/* one sentence below the text of a consent: what happens with the data */
+.eg-consent__hint {
+  display: block;
+  margin-top: var(--eg-space-1);
+  font-size: var(--eg-text-xs);
+  color: var(--eg-text-muted);
+}
+
+.eg-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: var(--eg-space-5);
+}
+
+.eg-form__actions .eg-btn--quiet {
+  margin-inline-end: auto;
+}
+
+@container (max-width: 28rem) {
+  .eg-form__actions .eg-btn--primary {
+    width: 100%;
+  }
+}
+
+/* the quantity control: minus, the number, plus */
+.eg-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eg-space-1);
+}
+
+.eg-qty .eg-input {
+  width: 3.25rem;
+}
+
+.eg-qty.is-busy .eg-input {
+  background: var(--eg-surface-muted);
+}

@@ -1,0 +1,191 @@
+/* ------------------------------------------------------------------------------------------
+ * The sales statistics (admin/tmpl/salesstatistics/): the period line, the key metrics - the tiles
+ * of the order page, .eg-order-overview in orders.css -, the cards with their tables, two cards
+ * side by side from xl, the bar of the trend and the dialog "Sold images". Below md the cards hide
+ * the columns their rows repeat under the name. Colours come from Atum's variables. See
+ * documentation_internal/concepts/sales-statistics.md.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-stats__period {
+	margin: .25rem 0 1rem;
+	color: var(--secondary-color);
+	font-size: .875rem;
+}
+
+.eg-stats__metrics {
+	margin-bottom: 1rem;
+}
+
+.eg-stats__tiles {
+	margin-bottom: .5rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+}
+
+.eg-stats__outstanding {
+	margin: 0;
+	font-size: .875rem;
+}
+
+.eg-stats__pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	align-items: start;
+	margin-bottom: 1rem;
+}
+
+@media (min-width: 1200px) {
+	.eg-stats__pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.eg-stats__pair--wide {
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+	}
+}
+
+.eg-stats-card {
+	margin-bottom: 1rem;
+}
+
+.eg-stats__pair > .eg-stats-card {
+	margin-bottom: 0;
+}
+
+/* the header of a card is the one of the form cards (.eg-form-card__header, forms.css); a note
+   written elsewhere - in a dialog, a summary, a heading - looks like one of its notes */
+.eg-stats-card__note {
+	color: var(--secondary-color);
+	font-size: .875rem;
+}
+
+.eg-stats-card__empty {
+	margin: 0;
+	padding: 1rem;
+	color: var(--secondary-color);
+}
+
+.eg-stats-card__footer {
+	padding: 0 1rem;
+}
+
+.eg-stats-card__footer:empty {
+	display: none;
+}
+
+/* "Show N more" at the end of a card: a disclosure (eventgallery.css) as a link-coloured line */
+.eg-stats-card__more {
+	margin: 0;
+	border-top: 1px solid var(--border-color);
+}
+
+.eg-stats-card__more > summary {
+	padding: .625rem 1rem;
+	color: var(--link-color);
+	font-size: .875rem;
+}
+
+.eg-stats-table {
+	margin-bottom: 0;
+}
+
+.eg-stats-table th,
+.eg-stats-table td {
+	vertical-align: top;
+}
+
+.eg-stats-table tbody th {
+	font-weight: normal;
+}
+
+/* on a phone the cells keep less room to their sides, so the statuses and the total of the recent
+   orders fit next to each other */
+@media (max-width: 767.98px) {
+	.eg-stats .eg-stats-table th,
+	.eg-stats .eg-stats-table td {
+		padding-right: .375rem;
+		padding-left: .375rem;
+	}
+}
+
+.eg-stats-table__caption {
+	caption-side: top;
+	padding: .5rem .5rem .25rem;
+	color: var(--body-color);
+	font-weight: 500;
+}
+
+.eg-stats-table__rank {
+	width: 2rem;
+	color: var(--secondary-color);
+	text-align: right;
+}
+
+/* the links of an event in the list (its form, its images) stand one below the other: each a
+   target of 24 px (WCAG 2.5.8), also where the host sets a small font (the dashboard of WordPress) */
+.eg-stats-table .eg-list-name > a {
+	display: block;
+	width: fit-content;
+	min-height: 1.5rem;
+}
+
+/* the trend: the bar takes the room between the orders and the revenue */
+.eg-stats-table .eg-stats-table__bar {
+	width: 40%;
+	vertical-align: middle;
+}
+
+.eg-stats-bar {
+	display: block;
+	height: .625rem;
+	overflow: hidden;
+	border-radius: .3125rem;
+	background-color: var(--border-color);
+}
+
+.eg-stats-bar__fill {
+	display: block;
+	width: var(--eg-stats-bar-width, 0);
+	height: 100%;
+	border-radius: .3125rem;
+	background-color: var(--link-color);
+}
+
+/* the orders by status: three tables side by side from lg */
+.eg-stats__statuses {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: .5rem 1rem;
+	padding: 0 .5rem .5rem;
+}
+
+@media (min-width: 992px) {
+	.eg-stats__statuses {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.eg-stats__thumb {
+	width: 48px;
+	height: 36px;
+}
+
+.eg-stats__file {
+	overflow-wrap: anywhere;
+}
+
+.eg-stats__open {
+	white-space: nowrap;
+}
+
+/* the dialog "Sold images": a native <dialog class="eg-dialog"> (forms.css); here only its width */
+.eg-stats-dialog {
+	width: min(48rem, calc(100vw - 2rem));
+}
+
+.eg-stats-dialog__status {
+	margin: 0;
+	color: var(--secondary-color);
+}

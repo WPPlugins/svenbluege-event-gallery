@@ -1,0 +1,19 @@
+/*
+ * The format dialogs (snippets/imageset): the container is the content of the eg-dialog
+ * and hands the room down, so the body (.imagetypeselection, an eg-dialog__body) scrolls
+ * while the header and the footer stay in view. Everything inside draws with eg-dialog,
+ * eg-tabs, eg-formats, eg-format, eg-qty and eg-notice.
+ */
+.imagetypeselection-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* A notice at the top of the body of the dialog for several images: when tabs follow it,
+   their own top padding (--eg-dialog-pad) leaves the room; without tabs (a format set of
+   one group) the notice leaves the room to the formats below it. */
+.imagetypeselection > .eg-notice:not(:has(+ .eg-tabs--sticky)) {
+  margin-bottom: var(--eg-space-4);
+}

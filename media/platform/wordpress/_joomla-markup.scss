@@ -1,0 +1,350 @@
+// The classes of Joomla's markup and of Atum which the shared templates and the fields of the form
+// engine carry, and the frame of a screen of the plugin (Admin\BackendView): the toolbar, the
+// messages. Nested below .eventgallery-admin by backend.scss.
+
+[hidden] {
+  display: none !important;
+}
+
+// a heading cell starts at the start of its column, as Bootstrap's reboot sets it on Joomla: the
+// reboot is not in this sheet, and the browser centres a th (the column Event of the event list,
+// whose cells are th of the row); the utility text-center of a template still wins
+th {
+  text-align: start;
+}
+
+// the width utility of Atum: a column as narrow as its content
+.w-1 {
+  width: 1%;
+}
+
+// a badge of Bootstrap has white text: on the green of WordPress (#00a32a) that is a contrast of
+// 3.3, so a badge of success takes the darker green of the notices of WordPress (6.3)
+.badge.bg-success {
+  background-color: #007017 !important;
+}
+
+// a row of Bootstrap reaches beyond its parent by half a gutter on each side, which the container
+// of Atum takes up; the wrapper of a screen of WordPress has no such padding (the overview)
+.eg-overview > .row {
+  margin-inline: 0;
+}
+
+// a column of the grid counts its gutters inside its width, as the reboot of Bootstrap makes every
+// box count, which the sheet leaves out
+.row > * {
+  box-sizing: border-box;
+}
+
+// WordPress gives .card a look of its own (wp-admin/css/common.css: a padding, a margin above, a
+// least and a largest width, a shadow), which a card of Bootstrap does not have
+.card {
+  max-width: none;
+  margin-top: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+// the classes of the type of Bootstrap the shared templates print (the banner and the cards of the
+// overview), without the rules for elements of its partial type, which the dashboard has its own of
+.h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.small {
+  font-size: .875em;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+// ---- the frame of a screen -----------------------------------------------------------------------
+
+.eg-admin-title {
+  margin-bottom: .5rem;
+}
+
+.eg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: flex-start;
+  margin: .5rem 0 1rem;
+
+  .btn {
+    display: inline-flex;
+    gap: .375rem;
+    align-items: center;
+  }
+}
+
+.eg-toolbar__actions {
+  position: relative;
+
+  > summary {
+    display: inline-flex;
+    gap: .375rem;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+}
+
+.eg-toolbar__menu {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 12rem;
+  margin-top: .25rem;
+  padding: .25rem 0;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--body-bg);
+  box-shadow: var(--box-shadow);
+}
+
+.eg-toolbar__item {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  width: 100%;
+  padding: .375rem .75rem;
+  border: 0;
+  background: none;
+  color: var(--body-color);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--tertiary-bg);
+  }
+}
+
+.eg-admin-messages {
+  .notice {
+    margin: 0 0 1rem;
+  }
+}
+
+// ---- the fields of a form (Joomla's layouts joomla.form.renderfield and the switcher) -------------
+
+.control-group {
+  margin-bottom: 1rem;
+}
+
+.control-label {
+  margin-bottom: .25rem;
+
+  label {
+    font-weight: 600;
+  }
+
+  .star {
+    color: var(--danger-text-emphasis);
+  }
+}
+
+.form-text {
+  color: var(--secondary-color);
+}
+
+.form-control,
+.form-select {
+  max-width: 100%;
+  min-height: 2.25rem;
+  box-shadow: none;
+}
+
+.switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: center;
+
+  input[type="radio"] {
+    margin: 0 .25rem 0 0;
+  }
+
+  label {
+    margin-inline-end: .5rem;
+  }
+
+  .toggle-outside {
+    display: none;
+  }
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// the picker of a media field: the preview above the input and its buttons
+.field-media-wrapper {
+  max-width: 100%;
+
+  .field-media-preview {
+    margin-bottom: .5rem;
+  }
+
+  .preview_empty {
+    color: var(--secondary-color);
+  }
+
+  .media-preview {
+    max-width: 200px;
+    max-height: 200px;
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+  }
+}
+
+// ---- the state of a row (Joomla's jgrid) ----------------------------------------------------------
+
+.tbody-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 50%;
+  background: var(--body-bg);
+  color: var(--danger-text-emphasis);
+
+  &.active {
+    border-color: currentColor;
+    color: var(--success-text-emphasis);
+  }
+}
+
+button.tbody-icon {
+  cursor: pointer;
+}
+
+// ---- the tools of a list: the search tools, the pager (snippets list/searchtools, list/pagination)
+
+.js-stools {
+  margin-bottom: 1rem;
+}
+
+.js-stools-container-bar .btn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+// the search takes the whole line of a phone (the breakpoint of the dashboard)
+.filter-search-bar {
+  flex: 1 1 16rem;
+  max-width: 28rem;
+
+  @media (max-width: 782px) {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+// Filter Options and Clear are one group, as on Joomla: it wraps as one unit
+.filter-search-actions,
+.ordering-select {
+  flex: 0 0 auto;
+}
+
+.js-stools-container-filters-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .5rem;
+
+  .form-select {
+    width: auto;
+    min-width: 12rem;
+  }
+}
+
+.js-stools-column-order {
+  color: inherit;
+  text-decoration: none;
+}
+
+.eg-list-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+}
+
+.pagination__wrapper .pagination {
+  margin-bottom: 0;
+}
+
+.pagination__counter,
+.pagination__results {
+  color: var(--secondary-color);
+}
+
+// The tabs below the cards of a form (BackendView::showTabs()), which the host script switches: a
+// line of tabs above a panel, the chosen tab underlined in the colour of the links. A line wider
+// than its set wraps: a line which scrolled sideways hid its last tab on a phone, with no sign
+// that there was more. On a phone (the breakpoint of the dashboard) the tabs are narrower, so the
+// three tabs of the event form fit in one line where they can.
+.eg-tabs {
+  min-width: 0;
+}
+
+.eg-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.eg-tabs__tab {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin-bottom: calc(-1 * var(--border-width));
+  padding: .5rem 1rem;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 782px) {
+    padding: .5rem;
+  }
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--body-color);
+  font: inherit;
+  cursor: pointer;
+
+  &[aria-selected="true"] {
+    border-bottom-color: var(--link-color);
+    color: var(--link-color);
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+}
+
+.eg-tabs__panel {
+  padding-top: 1rem;
+}

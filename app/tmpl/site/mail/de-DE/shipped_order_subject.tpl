@@ -1,0 +1,1 @@
+Ihre Bestellung {$data->order->documentnumber} wurde versendet

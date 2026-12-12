@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The format group page (admin/tmpl/imagetypegroup/default.php): one card, Basics, rendered with
+    Joomla's renderFieldset() through the snippet form/card. A group has no published
+    state a site owner can change: the hidden field keeps the column at 1, and nothing reads it.
+    See documentation_internal/concepts/format-screens.md, "The format group page".
+-->
+<form name="imagetypegroup" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fieldset name="basics" label="COM_EVENTGALLERY_IMAGETYPEGROUP_CARD_BASICS">
+        <field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL"
+               readonly="true" class="readonly"
+               description="JGLOBAL_FIELD_ID_DESC"/>
+
+        <field name="name"
+               type="text"
+               label="COM_EVENTGALLERY_IMAGETYPEGROUP_NAME"
+               description="COM_EVENTGALLERY_IMAGETYPEGROUP_NAME_DESCRIPTION"
+               required="true"
+               class="input-xlarge"
+                />
+        <field name="displayname"
+               type="localizabletext"
+               label="COM_EVENTGALLERY_IMAGETYPEGROUP_DISPLAYNAME"
+               description="COM_EVENTGALLERY_IMAGETYPEGROUP_DISPLAYNAME_DESCRIPTION"
+               required="true"
+               class="input-xlarge"
+                />
+        <field name="description"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_IMAGETYPEGROUP_DESCRIPTION"
+               description="COM_EVENTGALLERY_IMAGETYPEGROUP_DESCRIPTION_DESCRIPTION"
+               required="false"
+               class="input-xlarge"
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+        />
+        <!-- default, not value: a hidden field takes "value" only as long as the data has no
+             key of that name, so a group saved with NULL came back as "" and failed to save -->
+        <field name="published" type="hidden" default="1" filter="integer" />
+    </fieldset>
+</form>

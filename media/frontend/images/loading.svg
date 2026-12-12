@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+  <!-- Drawn for Event Gallery: what the stage of the ajax layout shows until its first image
+       is there. The ring stays small in the middle however large the stage is, and stands
+       still for a visitor who asked for less motion. -->
+  <style>
+    .ring { fill: none; stroke: #9aa0a6; stroke-width: 3; stroke-linecap: round; }
+    .turn { transform-origin: 240px 160px; animation: turn .9s linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .turn { animation: none; } }
+  </style>
+  <circle class="ring" cx="240" cy="160" r="16" stroke-opacity=".25"/>
+  <path class="ring turn" d="M256 160a16 16 0 0 0-16-16"/>
+</svg>

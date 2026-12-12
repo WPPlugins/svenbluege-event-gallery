@@ -1,0 +1,235 @@
+/*
+ * The three viewport breakpoints of the frontend, as LESS variables: CSS cannot read a
+ * custom property inside a media query. Only what is tied to the viewport uses them
+ * (the buy bar, the dialog as a bottom sheet, the lightbox); lists, rows and dialogs
+ * adapt to their container. No custom property carries them: until the review of #1894
+ * --eg-bp-sm/-md/-lg were published "for scripts", which none read.
+ * @eg-bp-short is a height: a window of that height or less is a phone held sideways, where
+ * the dialog keeps its list (components/dialog.less), the single image page shows the toolbar
+ * and the whole photo on one screen (singleimage.less) and the buy bar gets slim
+ * (components/bar.less); the lightbox asks the same 520 px in its script (PhotoSwipeGallery.js).
+ */
+@eg-bp-sm: 36em;   // 576px
+@eg-bp-md: 48em;   // 768px
+@eg-bp-lg: 64em;   // 1024px
+@eg-bp-short: 32.5em; // 520px high
+
+/*
+ * Design tokens of the Event Gallery frontend.
+ *
+ * Every colour, size, space, radius, shadow and duration the component draws with
+ * comes from here (documentation_internal/concepts/frontend-design.md, "Tokens").
+ * The tokens sit on :where(:root): zero specificity, so a `:root { --eg-... }` of
+ * the site owner wins wherever it loads, and they reach the modules, the dialogs
+ * and the content plugin output as well as the component pages.
+ *
+ * The first block declares every colour as a plain light value. The @supports
+ * block below replaces the colours with their light-dark() form for browsers
+ * which know it (Baseline 2024): light-dark() resolves against the color-scheme
+ * of the element, so a template which declares `color-scheme: dark` gets the
+ * dark values with no further step, `data-eg-theme="dark"` on <html> or the
+ * option "Colour scheme" of the component set the scheme on purpose, and a
+ * template which declares nothing stays light. The component never follows the
+ * OS preference on its own. A browser without light-dark() keeps the light values.
+ *
+ * Why two blocks and not two declarations one below the other: a custom property
+ * takes any value, so the last declaration always wins, whether the browser
+ * understands it or not. Only @supports keeps an old browser on the plain value.
+ *
+ * Derived colours (hover, soft, the status backgrounds) are color-mix() of the
+ * accent or the status colour and the surface, so a theme which changes the
+ * accent gets them for free.
+ */
+:where(:root) {
+  /* colour: the one accent and what stands on it */
+  --eg-accent: #17191c;
+  --eg-on-accent: #ffffff;
+  --eg-accent-hover: #2e3137;
+  --eg-accent-soft: #eceded;
+  /* the tick and the ring of a selected image, over the photo: dark in both schemes, so a selected
+     tick (dark, with a white tick) stands apart from the white circle of an unselected one; the
+     selection token of 6.5.0 is gone, a theme sets this one (frontend-design.md, "Tokens") */
+  --eg-selection-on-photo: #17191c;
+  /* --eg-link stays unset: links in our texts inherit the link colour of the template */
+
+  /* colour: text and surfaces */
+  --eg-text: #17191c;
+  --eg-text-muted: #5b6067;
+  --eg-surface: #ffffff;
+  --eg-surface-muted: #f1f2f4;
+  --eg-surface-raised: #ffffff;
+  --eg-border: #e2e4e8;
+  --eg-border-strong: #c9ccd1;
+  --eg-backdrop: rgb(0 0 0 / .55);
+
+  /* colour: over photos, the same in both schemes; the gradient of a caption keeps at least
+     the scrim under its text and fades out above it, in the top padding of the caption
+     (1.5rem, --eg-space-5), so white text stays 6.2:1 even over a white photo (until 7.0.0
+     the fade ran through the text: 1.75:1 at the top of a two-line title, A11Y-5) */
+  --eg-scrim: rgb(0 0 0 / .62);
+  --eg-scrim-gradient: linear-gradient(to top, rgb(0 0 0 / .72), rgb(0 0 0 / .62) calc(100% - 1.5rem), rgb(0 0 0 / 0));
+  /* the gradient under the data of an event on its cover (the grid of events; until answer 54 the
+     tiles of the categories too): .8 at the bottom, still .55 at the top of the text - white keeps 4.7:1 there
+     even over a white photo - and a long fade in the top padding of the body (2rem,
+     --eg-space-6), so the band reads as a gradient and not as a block */
+  --eg-scrim-cover: linear-gradient(to top, rgb(0 0 0 / .8), rgb(0 0 0 / .55) calc(100% - 2rem), rgb(0 0 0 / 0));
+  /* the shade a cover takes under the pointer and the keyboard focus, over the photo and below
+     the data: darkest at the bottom, gone at two thirds of the height, so the gradient under the
+     text darkens as the band of 6.x did (the maintainer's answer 28); it only ever darkens */
+  --eg-scrim-cover-hover: linear-gradient(to top, rgb(0 0 0 / .45), rgb(0 0 0 / .25) 40%, rgb(0 0 0 / 0) 70%);
+  --eg-on-photo: #ffffff;
+  --eg-lightbox-bg: #000000;
+  --eg-lightbox-text: #ffffff;
+  --eg-lightbox-caption-bg: rgb(0 0 0 / .8);
+
+  /* colour: the states */
+  --eg-success: #15703e;
+  --eg-warning: #8a5700;
+  --eg-danger: #b42318;
+  --eg-info: var(--eg-accent);
+  --eg-success-soft: #e3efe8;
+  --eg-warning-soft: #f1ebe0;
+  --eg-danger-soft: #f6e4e2;
+  --eg-info-soft: var(--eg-accent-soft);
+
+  /* colour: the shadows */
+  --eg-shadow-color-sm: rgb(0 0 0 / .06);
+  --eg-shadow-color-md: rgb(0 0 0 / .10);
+  --eg-shadow-color-lg: rgb(0 0 0 / .25);
+
+  /* focus: one style everywhere */
+  --eg-focus-color: var(--eg-accent);
+  --eg-focus-width: 2px;
+  --eg-focus-offset: 2px;
+
+  /* typography: --eg-font and --eg-font-display stay unset, so the font of the template is used */
+  --eg-text-xs: .75rem;
+  --eg-text-sm: .875rem;
+  --eg-text-md: 1rem;
+  --eg-text-lg: 1.125rem;
+  --eg-text-xl: 1.25rem;
+  --eg-text-display: ~"clamp(1.375rem, 1.15rem + 1vw, 1.75rem)";
+  --eg-weight-normal: 400;
+  --eg-weight-medium: 500;
+  --eg-weight-bold: 600;
+  --eg-leading: 1.5;
+  --eg-leading-tight: 1.25;
+
+  /* spacing */
+  --eg-space-1: .25rem;
+  --eg-space-2: .5rem;
+  --eg-space-3: .75rem;
+  --eg-space-4: 1rem;
+  --eg-space-5: 1.5rem;
+  --eg-space-6: 2rem;
+  --eg-space-7: 3rem;
+  --eg-space-8: 4rem;
+
+  /* radii; the tiles have one of their own, so a contact sheet can set it to 0 */
+  --eg-radius-xs: 4px;
+  --eg-radius-sm: 6px;
+  --eg-radius-md: 10px;
+  --eg-radius-lg: 14px;
+  --eg-radius-pill: 999px;
+  --eg-tile-radius: var(--eg-radius-sm);
+
+  /* shadows: only what floats has one */
+  --eg-shadow-sm: 0 1px 2px var(--eg-shadow-color-sm);
+  --eg-shadow-md: 0 4px 14px var(--eg-shadow-color-md);
+  --eg-shadow-lg: 0 20px 50px var(--eg-shadow-color-lg);
+
+  /* motion: every transition names its property and uses these */
+  --eg-duration: 150ms;
+  --eg-duration-slow: 300ms;
+  --eg-ease: cubic-bezier(.2, 0, 0, 1);
+
+  /* layers: the dialog is in the top layer and needs none; the lightbox has the z-index of
+     PhotoSwipe, --pswp-root-z-index in photoswipe.less */
+  --eg-z-bar: 1000;
+
+  /* layout */
+  --eg-gap: var(--eg-space-2);
+  --eg-content-max: 82.5rem;
+  /* no token for the size of the tiles: every kind of list has its own smallest width
+     (components/tile.less), and the breakpoint editor sets columns instead */
+  /* the height of a row of the image lists until their script has laid them out, and without
+     JavaScript; a list writes the height of its option on itself */
+  --eg-row-height: 16rem;
+  --eg-control-height: 2.75rem;
+  --eg-control-height-sm: 2.25rem;
+  --eg-icon-size: 1.25rem;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :where(:root) {
+    --eg-accent: light-dark(#17191c, #f2f3f5);
+    --eg-on-accent: light-dark(#ffffff, #131417);
+    --eg-accent-hover: color-mix(in oklab, var(--eg-accent) 86%, var(--eg-surface));
+    --eg-accent-soft: color-mix(in oklab, var(--eg-accent) 8%, var(--eg-surface));
+
+    --eg-text: light-dark(#17191c, #ececee);
+    --eg-text-muted: light-dark(#5b6067, #a2a6ad);
+    --eg-surface: light-dark(#ffffff, #131417);
+    --eg-surface-muted: light-dark(#f1f2f4, #1d1f24);
+    --eg-surface-raised: light-dark(#ffffff, #1b1d22);
+    --eg-border: light-dark(#e2e4e8, #2b2e35);
+    --eg-border-strong: light-dark(#c9ccd1, #3d414a);
+    --eg-backdrop: light-dark(rgb(0 0 0 / .55), rgb(0 0 0 / .7));
+
+    --eg-success: light-dark(#15703e, #5ad48b);
+    --eg-warning: light-dark(#8a5700, #f2c14e);
+    --eg-danger: light-dark(#b42318, #ff8a80);
+    --eg-success-soft: color-mix(in oklab, var(--eg-success) 12%, var(--eg-surface));
+    --eg-warning-soft: color-mix(in oklab, var(--eg-warning) 12%, var(--eg-surface));
+    --eg-danger-soft: color-mix(in oklab, var(--eg-danger) 12%, var(--eg-surface));
+
+    --eg-shadow-color-sm: light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .4));
+    --eg-shadow-color-md: light-dark(rgb(0 0 0 / .10), rgb(0 0 0 / .5));
+    --eg-shadow-color-lg: light-dark(rgb(0 0 0 / .25), rgb(0 0 0 / .6));
+  }
+}
+
+/* the documented switch for a template which does not declare its colour scheme */
+:where([data-eg-theme="dark"]) {
+  color-scheme: dark;
+}
+
+:where([data-eg-theme="light"]) {
+  color-scheme: light;
+}
+
+/* no motion when the visitor asked for none: every transition stops here */
+@media (prefers-reduced-motion: reduce) {
+  :where(:root) {
+    --eg-duration: 0ms;
+    --eg-duration-slow: 0ms;
+  }
+}
+
+/*
+ * The token names of 6.5.0, kept for one release: a theme which still sets
+ * --eg-primary (the recipe of the 6.5.0 FAQ) keeps recolouring the accent.
+ * The tokens which 7.0.0 does not read any more (--eg-primary-hover,
+ * --eg-primary-soft, --eg-on-primary, --eg-border-hover, --eg-radius,
+ * --eg-shadow) are mapped onto their successors the same way; --eg-focus-ring
+ * and --eg-transition have no successor. 7.1.0 removes this block.
+ */
+:where(:root) {
+  --eg-accent: var(--eg-primary, #17191c);
+  --eg-accent-hover: var(--eg-primary-hover, #2e3137);
+  --eg-accent-soft: var(--eg-primary-soft, #eceded);
+  --eg-on-accent: var(--eg-on-primary, #ffffff);
+  --eg-border-strong: var(--eg-border-hover, #c9ccd1);
+  --eg-radius-lg: var(--eg-radius, 14px);
+  --eg-shadow-lg: var(--eg-shadow, 0 20px 50px var(--eg-shadow-color-lg));
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :where(:root) {
+    --eg-accent: var(--eg-primary, light-dark(#17191c, #f2f3f5));
+    --eg-accent-hover: var(--eg-primary-hover, color-mix(in oklab, var(--eg-accent) 86%, var(--eg-surface)));
+    --eg-accent-soft: var(--eg-primary-soft, color-mix(in oklab, var(--eg-accent) 8%, var(--eg-surface)));
+    --eg-on-accent: var(--eg-on-primary, light-dark(#ffffff, #131417));
+    --eg-border-strong: var(--eg-border-hover, light-dark(#c9ccd1, #3d414a));
+  }
+}

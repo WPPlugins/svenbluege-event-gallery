@@ -1,0 +1,17 @@
+/*
+ * The buy mode of an event page and the selection of several images.
+ *
+ * The buy bar (an eg-bar) is fixed to the bottom of the viewport; the page keeps its last
+ * row clear of it. The tick control and the cart control of a tile are parts of the eg-tile
+ * (components/tile.less), which the buy mode (body.eventgallery-buy-mode) shows and hides.
+ */
+
+/* a page with the bar keeps its last row of thumbnails clear of it; the script publishes the bar's height */
+body:has(.eventgallery-buy-bar) {
+    padding-bottom: ~"calc(var(--eg-buy-bar-height, 80px) + 12px)";
+}
+
+/* the cart control of a thumbnail belongs to the buy mode; off buy mode a page with the bar hides it */
+body:has(.eventgallery-buy-bar):not(.eventgallery-buy-mode) .eg-tile__control--cart {
+    display: none;
+}

@@ -1,0 +1,39 @@
+{
+    "name": "svenbluege/eventgallery-wordpress",
+    "description": "The libraries the WordPress plugin of Event Gallery bundles. The build installs them and moves them into a namespace of the plugin's own, vendor-prefixed/.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Sven Bluege",
+            "email": "svenbluege@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-mbstring": "*",
+        "joomla/database": "4.0.0",
+        "joomla/registry": "4.0.1",
+        "ovidigital/js-object-to-json": "1.1.4"
+    },
+    "replace": {
+        "symfony/polyfill-mbstring": "*"
+    },
+    "config": {
+        "_comment_platform": "Keep this in sync with minPhpVersion in build/eventgallery-version.json, as the composer.json of the Joomla component does.",
+        "platform": {
+            "php": "8.3.0"
+        }
+    },
+    "extra": {
+        "_comment_replace": "The plugin needs the mbstring extension (System Check), so the polyfill for sites without it is replaced by nothing and not bundled.",
+        "_comment_strauss": "The build runs Strauss over the staged plugin (build/robotasks/WordPress/LibraryBundler.php): the libraries go to vendor-prefixed/ below this namespace, and the PHP files of the plugin which name them are rewritten. The sources keep the names the libraries have on Joomla.",
+        "strauss": {
+            "target_directory": "vendor-prefixed",
+            "namespace_prefix": "Svenbluege\\Eventgallery\\Vendor\\",
+            "classmap_prefix": "Eventgallery_Vendor_",
+            "constant_prefix": "EVENTGALLERY_VENDOR_",
+            "delete_vendor_packages": false
+        }
+    }
+}

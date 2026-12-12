@@ -1,0 +1,164 @@
+/*
+ * The single image page (singleimage/default.php; concepts/frontend-design.md, "The single
+ * image page"): the toolbar above the image - the way through the gallery at its start, the
+ * actions of the image (zoom, share, cart, buy) at its end - and the figure with the image
+ * and its caption below. The page is a container: on a narrow one the two groups of the
+ * toolbar take a row each, the buttons to the first and the last image go and the buy
+ * button fills the rest of its row, so the toolbar fits a phone in every language. The
+ * sides are logical, so a right-to-left page mirrors the toolbar by itself.
+ */
+.eg-singleimage {
+    container: singleimage / inline-size;
+}
+
+.eg-singleimage__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--eg-space-2) var(--eg-space-4);
+    margin: var(--eg-space-3) 0;
+    /* the links of the toolbar lead to #image: a little air above it after the jump */
+    scroll-margin-block-start: var(--eg-space-3);
+}
+
+/* a theme may set its own margin for every :target (Ipsum): this one wins, as the height of the
+   photo on a short screen counts on the air above the toolbar after the jump */
+.eg-singleimage__toolbar:target {
+    scroll-margin-block-start: var(--eg-space-3);
+}
+
+.eg-singleimage__nav,
+.eg-singleimage__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--eg-space-2);
+}
+
+.eg-singleimage__actions {
+    margin-inline-start: auto;
+}
+
+/* "131 / 143" between the previous and the next button; tabular digits, so the toolbar
+   keeps its width from one image to the next */
+.eg-singleimage__position {
+    padding-inline: var(--eg-space-1);
+    font-size: var(--eg-text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--eg-text-muted);
+    white-space: nowrap;
+}
+
+@container singleimage (max-width: 30rem) {
+    .eg-singleimage__edge {
+        display: none;
+    }
+
+    .eg-singleimage__nav,
+    .eg-singleimage__actions {
+        flex: 1 1 100%;
+    }
+
+    .eg-singleimage__actions {
+        margin-inline-start: 0;
+    }
+
+    .eg-singleimage__actions .eg-btn--primary {
+        flex: 1 1 auto;
+    }
+}
+
+/* The figure: the one image of the page, sized by the stylesheet. As wide as the page at
+   most, never wider than the file and never taller than the screen - the width is the
+   smallest of the three, the height follows the proportions of the file (--eg-si-width and
+   --eg-si-ratio, which the link carries, and the width and height attributes), so the box is
+   right before the file arrives. A definite width is what makes that so: with width: auto an
+   image without its file has no height. No script sizes it. */
+.eg-singleimage__figure,
+.eg-minipage__figure {
+    --eg-si-max-height: ~"min(85svh, 100svh - 10rem)";
+    margin: 0;
+}
+
+/* the image in its lightbox link, or a video in its player box (the same box: the width and
+   the proportions of the file on the box, the size from the formula below); the image of the
+   page a shared link opens in the same way (HtmlView::imageBoxStyle()) */
+.eg-singleimage__link,
+.eg-singleimage__player,
+.eg-minipage__link {
+    display: block;
+    text-align: center;
+}
+
+.eg-singleimage__link .eg-img,
+.eg-singleimage__video,
+.eg-minipage__image {
+    display: inline-block;
+    width: ~"min(100%, var(--eg-si-width, 100%), calc(var(--eg-si-max-height) * var(--eg-si-ratio, 1.5)))";
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--eg-tile-radius);
+}
+
+/* the poster and the frames of a video on the dark ground of a player */
+.eg-singleimage__video {
+    background: var(--eg-lightbox-bg);
+}
+
+/* a phone held sideways: the toolbar and the whole photo on one screen, which the jump to
+   #image shows, so the photo may be as tall as what is left below the toolbar */
+@media (max-height: @eg-bp-short) {
+    .eg-singleimage__figure {
+        --eg-si-max-height: ~"calc(100svh - var(--eg-control-height) - 3 * var(--eg-space-3))";
+    }
+}
+
+/* the words about the image below it: the title, the caption, the EXIF data, the file name
+   and the hits (snippets/singleimage/description.php) */
+.eg-singleimage__description {
+    margin-block-start: var(--eg-space-4);
+}
+
+.eg-singleimage__description .img-exif,
+.eg-singleimage__description .img-id,
+.eg-singleimage__hits {
+    font-size: var(--eg-text-sm);
+    color: var(--eg-text-muted);
+}
+
+.eg-singleimage__hits {
+    margin: var(--eg-space-2) 0 0;
+}
+
+/* The report and the share-by-mail form (singleimage/report.php, sharemail.php): the page
+   head, the thumbnail of the image and the form in one eg-card of the width of a form. */
+.eg-mailform-card {
+    max-inline-size: 48rem;
+}
+
+.eg-mailform-card .report-image,
+.eg-mailform-card .sharemail-image {
+    margin: 0 0 var(--eg-space-4);
+}
+
+.eg-mailform-card .eg-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+/* The page a shared link opens (singleimage/minipage.php): below the head of the event the
+   image in its figure (sized like the image of the single image page, above), the words about
+   it as the caption, and the ways on as a row of buttons. A video gets the mark of a video
+   tile over its poster (components/tile.less). */
+.eg-minipage__link {
+    position: relative;
+}
+
+.eg-minipage__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--eg-space-2);
+    margin: var(--eg-space-4) 0 0;
+}

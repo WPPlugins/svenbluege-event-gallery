@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form name="trackorder" addfieldpath="/components/com_eventgallery/src/Field">
+	<fieldset name="credentials"
+		label="COM_EVENTGALLERY_TRACKORDER_FORM_LABEL"	>
+
+		<field name="orderid" type="html5text"
+			class="validate eg-input"
+			filter=""
+			inputtype="text"
+			label="COM_EVENTGALLERY_TRACKORDER_FORM_ORDERID_LABEL"
+			description="COM_EVENTGALLERY_TRACKORDER_FORM_ORDERID_DESC"
+			placeholder="COM_EVENTGALLERY_TRACKORDER_FORM_ORDERID_PLACEHOLDER"
+			required="true"
+			validate="required"
+		/>
+
+		<field name="email" type="html5text"
+			autocomplete="email"
+			class="validate-email eg-input"
+			filter=""
+			inputtype="email"
+			label="COM_EVENTGALLERY_TRACKORDER_FORM_EMAIL_LABEL"
+			description="COM_EVENTGALLERY_TRACKORDER_FORM_EMAIL_DESC"
+			placeholder="COM_EVENTGALLERY_TRACKORDER_FORM_EMAIL_PLACEHOLDER"
+			required="true"
+			validate="required email"
+		/>
+		
+	</fieldset>
+</form>

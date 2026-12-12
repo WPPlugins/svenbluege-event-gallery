@@ -1,0 +1,77 @@
+/*
+ * The form of a promotion (admin/tmpl/promotion/default.php); the cards come from forms.css.
+ *
+ * The rule and code lists are Joomla subforms rendered with the "repeatable" layout, which stacks
+ * every field with its label - usable on a phone. On a wide screen the fields of a row sit side
+ * by side in a grid. Atum's variables only, so the dark mode of the backend follows. See
+ * documentation_internal/concepts/promotions.md, "The form".
+ */
+
+/* Nothing may grow wider than the card it sits in. */
+.eg-promotion-page input,
+.eg-promotion-page select,
+.eg-promotion-page textarea {
+	max-width: 100%;
+}
+
+/* One rule or code per block so the rows stay apart from each other. The padding stays Atum's: it
+   keeps the room in which Atum puts the remove button (top right corner) and the add button (bottom
+   right corner) of a row, absolutely positioned, so they never cover a field. */
+.eg-promotion-page joomla-field-subform .subform-repeatable-group {
+	margin-bottom: .75rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--tertiary-bg);
+}
+
+.eg-promotion-page joomla-field-subform .subform-repeatable-group .control-group {
+	margin-bottom: .5rem;
+}
+
+/* The add button of the whole list needs some air above the first row. */
+.eg-promotion-page joomla-field-subform > .btn-toolbar {
+	margin-bottom: .75rem;
+}
+
+/*
+ * From md the fields of a row sit next to each other: as long as a field can hold 15rem it gets a
+ * column of its own, otherwise the grid falls back to fewer columns. A field showon hides carries
+ * the class "hidden" (forms.css) and leaves no empty cell.
+ */
+@media (min-width: 768px) {
+	.eg-promotion-page joomla-field-subform .subform-repeatable-group {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 0 1rem;
+		align-items: start;
+	}
+
+	/* The toolbar of a row stays in the flow without a height (only its buttons are positioned); spanning
+	   the full width keeps it out of the first cell of the grid, which would push "Type" to the second. */
+	.eg-promotion-page joomla-field-subform .subform-repeatable-group > .btn-toolbar {
+		grid-column: 1 / -1;
+	}
+
+	.eg-promotion-page joomla-field-subform .subform-repeatable-group .control-group {
+		min-width: 0;
+	}
+}
+
+/* The bulk code field holds long lists. */
+.eg-promotion-page #jform_codes_bulk {
+	width: 100%;
+	max-width: 40rem;
+	font-family: var(--font-family-monospace, monospace);
+}
+
+/* What the list says about the promotion, as saved: the discounts first, the conditions below. */
+.eg-promotion-summary__discount {
+	margin: 0 0 .25rem;
+	font-weight: 500;
+}
+
+.eg-promotion-summary__conditions {
+	margin: .25rem 0 .75rem;
+	padding-inline-start: 1.25rem;
+	font-size: .875rem;
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The period of the sales statistics (admin/tmpl/salesstatistics/default.php): every card of the
+    page counts the orders of this period. SalesstatisticsModel reads it as filter.period; from and
+    to show only for "From - to". The event list sorts by the headers of its card
+    (list.fullordering, a hidden field of the page). See
+    documentation_internal/concepts/sales-statistics.md.
+-->
+<form>
+    <fields name="filter">
+        <field
+            name="period"
+            type="list"
+            label="COM_EVENTGALLERY_SALESSTATISTICS_PERIOD_LABEL"
+            default="year"
+            onchange="this.form.submit();"
+            >
+            <option value="year">COM_EVENTGALLERY_SALESSTATISTICS_PERIOD_THIS_YEAR</option>
+            <option value="lastyear">COM_EVENTGALLERY_SALESSTATISTICS_PERIOD_LAST_YEAR</option>
+            <option value="12m">COM_EVENTGALLERY_SALESSTATISTICS_PERIOD_12M</option>
+            <option value="all">COM_EVENTGALLERY_SALESSTATISTICS_PERIOD_ALL_TIME</option>
+            <option value="range">COM_EVENTGALLERY_SALESSTATISTICS_PERIOD_RANGE</option>
+        </field>
+        <field
+            name="from"
+            type="calendar"
+            label="COM_EVENTGALLERY_SALESSTATISTICS_FROM"
+            hint="COM_EVENTGALLERY_SALESSTATISTICS_FROM"
+            format="%Y-%m-%d"
+            filter="string"
+            onchange="this.form.submit();"
+            showon="period:range"
+        />
+        <field
+            name="to"
+            type="calendar"
+            label="COM_EVENTGALLERY_SALESSTATISTICS_TO"
+            hint="COM_EVENTGALLERY_SALESSTATISTICS_TO"
+            format="%Y-%m-%d"
+            filter="string"
+            onchange="this.form.submit();"
+            showon="period:range"
+        />
+    </fields>
+</form>

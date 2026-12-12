@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form name="order" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fieldset name="general" label="COM_EVENTGALLERY_EVENTS_OPTIONS_DETAILS_LABEL" description="COM_EVENTGALLERY_EVENTS_OPTIONS_DETAILS_DESC">
+    	<field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL"
+			readonly="true" class="readonly"
+			description="JGLOBAL_FIELD_ID_DESC"/>
+
+        <field name="version" type="hidden" default="0" label="Version"
+               readonly="true" class="readonly"
+               description=""/>
+
+        <field name="language" type="language" client="site" default="*" label="COM_EVENTGALLERY_ORDER_LANGUAGE" description="COM_EVENTGALLERY_ORDER_LANGUAGE_DESCRIPTION" >
+            <option value="*">JALL</option>
+        </field>
+
+        <field name="orderstatusid"
+               type="orderstatustypes"
+               inputtype="text"
+               label="COM_EVENTGALLERY_ORDER_ORDERSTATUS"
+               description="COM_EVENTGALLERY_ORDER_ORDERSTATUS_DESCRIPTION"
+               required="true"
+               validate=""
+               class="input-xlarge"
+                />
+
+        <field name="paymentstatusid"
+               type="paymentstatustypes"
+               inputtype="text"
+               label="COM_EVENTGALLERY_ORDER_PAYMENTSTATUS"
+               description="COM_EVENTGALLERY_ORDER_PAYMENTSTATUS_DESCRIPTION"
+               required="false"
+               validate=""
+               class="input-xlarge"
+                />
+
+        <field name="shippingstatusid"
+               type="shippingstatustypes"
+               inputtype="text"
+               label="COM_EVENTGALLERY_ORDER_SHIPPINGSTATUS"
+               description="COM_EVENTGALLERY_ORDER_SHIPPINGSTATUS_DESCRIPTION"
+               required="false"
+               validate=""
+               class="input-xlarge"
+                />
+
+        <field name="backoffice_notes"
+               type="textarea"
+               label="COM_EVENTGALLERY_ORDER_BACKOFFICE_NOTES"
+               description="COM_EVENTGALLERY_ORDER_BACKOFFICE_NOTES_DESCRIPTION"
+               required="false"
+               rows="5"
+               class="w-100 form-control-sm"
+                />
+
+    </fieldset>
+</form>

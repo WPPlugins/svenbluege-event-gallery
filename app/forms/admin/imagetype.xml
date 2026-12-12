@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The format page (admin/tmpl/imagetype/default.php): one fieldset per card of the page - Basics,
+    Price, Delivery, Publishing -, rendered with Joomla's renderField() through the snippet
+    form/card. The hint of a field is its description. The labels are the words the
+    tests type into (tests/shared/playwright/pages/backend/ImageTypePage.js).
+    See documentation_internal/concepts/format-screens.md, "The format page".
+-->
+<form name="imagetype" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field"
+      addruleprefix="Svenbluege\Component\Eventgallery\Administrator\Rule">
+    <fieldset name="basics" label="COM_EVENTGALLERY_IMAGETYPE_CARD_BASICS">
+        <field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL"
+               readonly="true" class="readonly"
+               description="JGLOBAL_FIELD_ID_DESC"/>
+
+        <field name="name"
+               type="text"
+               label="COM_EVENTGALLERY_IMAGETYPE_NAME"
+               description="COM_EVENTGALLERY_IMAGETYPE_NAME_DESCRIPTION"
+               required="true"
+               class="input-xlarge"
+        />
+        <field name="displayname"
+               type="localizabletext"
+               label="COM_EVENTGALLERY_IMAGETYPE_DISPLAYNAME"
+               description="COM_EVENTGALLERY_IMAGETYPE_DISPLAYNAME_DESCRIPTION"
+               required="true"
+               class="input-xlarge"
+        />
+        <field name="description"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_IMAGETYPE_DESCRIPTION"
+               description="COM_EVENTGALLERY_IMAGETYPE_DESCRIPTION_DESCRIPTION"
+               required="false"
+               class="input-xlarge"
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+        />
+        <!-- "- Select a group -" while the format has none; manage="true": the link to the group list -->
+        <field name="imagetypegroupid"
+               type="imagetypegroups"
+               label="COM_EVENTGALLERY_IMAGETYPE_GROUP"
+               description="COM_EVENTGALLERY_IMAGETYPE_GROUP_DESCRIPTION"
+               required="true"
+               manage="true"
+        />
+    </fieldset>
+
+    <fieldset name="price" label="COM_EVENTGALLERY_IMAGETYPE_CARD_PRICE">
+        <!-- the description names the currency; the view fills it in (Imagetype\HtmlView) -->
+        <field name="price"
+               type="amount"
+               min="0"
+               step="0.01"
+               currency="true"
+               label="COM_EVENTGALLERY_IMAGETYPE_PRICE"
+               description="COM_EVENTGALLERY_IMAGETYPE_PRICE_DESCRIPTION"
+               required="true"
+        />
+        <!-- DECIMAL(4,2): at most 99.99 -->
+        <field name="taxrate"
+               type="amount"
+               min="0"
+               max="99.99"
+               step="0.01"
+               suffix="%"
+               default="0"
+               label="COM_EVENTGALLERY_IMAGETYPE_TAXRATE"
+               description="COM_EVENTGALLERY_IMAGETYPE_TAXRATE_DESCRIPTION"
+               required="true"
+        />
+        <field name="scaleprice"
+               type="scalepriceeditor"
+               pricefield="price"
+               typefield="scalepricetype"
+               validate="scaleprices"
+               message="COM_EVENTGALLERY_IMAGETYPE_SCALEPRICE_INVALID"
+               label="COM_EVENTGALLERY_IMAGETYPE_SCALEPRICE"
+               required="false"
+        />
+        <!-- shown only while quantity prices exist (media/backend/js/FormatPage.js) -->
+        <field name="scalepricetype" type="list" class="form-select" default="discount"
+               label="COM_EVENTGALLERY_IMAGETYPE_SCALEPRICETYPE_LABEL"
+               description="COM_EVENTGALLERY_IMAGETYPE_SCALEPRICETYPE_DESC">
+            <option value="discount">COM_EVENTGALLERY_IMAGETYPE_SCALEPRICETYPE_DISCOUNT_LABEL</option>
+            <option value="package">COM_EVENTGALLERY_IMAGETYPE_SCALEPRICETYPE_PACKAGE_LABEL</option>
+            <option value="singlepackage">COM_EVENTGALLERY_IMAGETYPE_SCALEPRICETYPE_SINGLEPACKAGE_LABEL</option>
+        </field>
+        <field name="scalepricescope" type="list" class="form-select" default="imagetype"
+               label="COM_EVENTGALLERY_IMAGETYPE_SCALEPRICESCOPE_LABEL"
+               description="COM_EVENTGALLERY_IMAGETYPE_SCALEPRICESCOPE_DESC">
+            <option value="imagetype">COM_EVENTGALLERY_IMAGETYPE_SCALEPRICESCOPE_IMAGETYPE_LABEL</option>
+            <option value="lineitem">COM_EVENTGALLERY_IMAGETYPE_SCALEPRICESCOPE_LINEITEM_LABEL</option>
+        </field>
+        <!-- not required: an emptied field is stored as 0 -->
+        <field name="freequantity"
+               type="amount"
+               min="0"
+               step="1"
+               default="0"
+               filter="int"
+               label="COM_EVENTGALLERY_IMAGETYPE_FREEQUANTITY"
+               description="COM_EVENTGALLERY_IMAGETYPE_FREEQUANTITY_DESCRIPTION"
+               required="false"
+        />
+        <!-- the price cap of all images of this format in the cart; 0 = no cap, also for an emptied field -->
+        <field name="flatprice"
+               type="amount"
+               min="0"
+               step="0.01"
+               currency="true"
+               default="0"
+               filter="float"
+               label="COM_EVENTGALLERY_IMAGETYPE_FLATPRICE"
+               description="COM_EVENTGALLERY_IMAGETYPE_FLATPRICE_DESCRIPTION"
+               required="false"
+        />
+    </fieldset>
+
+    <fieldset name="delivery" label="COM_EVENTGALLERY_IMAGETYPE_CARD_DELIVERY">
+        <field name="isdigital" type="radio" class="btn-group" default="0" label="COM_EVENTGALLERY_IMAGETYPE_ISDIGITAL"
+               layout="joomla.form.field.radio.switcher"
+               description="COM_EVENTGALLERY_IMAGETYPE_ISDIGITAL_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="watermarkid"
+               type="watermark"
+               label="COM_EVENTGALLERY_IMAGETYPE_WATERMARK"
+               description="COM_EVENTGALLERY_IMAGETYPE_WATERMARK_DESCRIPTION"
+               required="false"
+               showon="isdigital:1"
+        />
+
+        <!-- "Offered for": the two switches share one hint (COM_EVENTGALLERY_IMAGETYPE_OFFERED_FOR_HINT) -->
+        <field name="supportsimage" type="radio" class="btn-group" default="1" label="COM_EVENTGALLERY_IMAGETYPE_SUPPORTSIMAGE"
+               layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="supportsvideo" type="radio" class="btn-group" default="0" label="COM_EVENTGALLERY_IMAGETYPE_SUPPORTSVIDEO"
+               layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="size"
+               type="text"
+               default="0"
+               label="COM_EVENTGALLERY_IMAGETYPE_SIZE"
+               description="COM_EVENTGALLERY_IMAGETYPE_SIZE_DESCRIPTION"
+               required="true"
+        />
+
+        <field name="maxorderquantity"
+               type="amount"
+               min="0"
+               step="1"
+               default="0"
+               label="COM_EVENTGALLERY_IMAGETYPE_MAXORDERQUANTITY"
+               description="COM_EVENTGALLERY_IMAGETYPE_MAXORDERQUANTITY_DESCRIPTION"
+               required="true"
+        />
+    </fieldset>
+
+    <fieldset name="publishing" label="COM_EVENTGALLERY_IMAGETYPE_CARD_PUBLISHING">
+        <field name="published" type="radio" class="btn-group" default="1" label="JPUBLISHED"
+               layout="joomla.form.field.radio.switcher"
+               description="COM_EVENTGALLERY_IMAGETYPE_PUBLISHED_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="note"
+               type="textarea"
+               label="COM_EVENTGALLERY_IMAGETYPE_NOTE"
+               description="COM_EVENTGALLERY_IMAGETYPE_NOTE_DESCRIPTION"
+               required="false"
+               class="input-xlarge"
+        />
+    </fieldset>
+</form>

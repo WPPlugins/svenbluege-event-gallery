@@ -1,0 +1,88 @@
+/*
+ * The options of the component: the headings of the sections inside a tab and the pictures of the
+ * layouts (Administrator\Field\LayoutpreviewField), buttons which select a layout
+ * (backend/js/LayoutPicker.js). Atum's variables only, so the dark mode of the
+ * backend follows. See documentation_internal/concepts/backend-overview.md, "The options".
+ */
+
+.eg-options-section {
+	margin: 1.5rem 0 1rem;
+	padding-bottom: .25rem;
+	border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+/* h4 in com_config of Joomla, h2 on the options screen of WordPress */
+.eg-options-section h2,
+.eg-options-section h4 {
+	margin: 0 0 .25rem;
+	font-size: 1.1rem;
+}
+
+/* a wrapping row, not an auto-fill grid: the fieldset of the tab is as wide as the narrowest its
+   content can be, and that of an auto-fill grid is every column side by side */
+.eg-layoutpreview {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	margin: 0 0 .5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.eg-layoutpreview > li {
+	display: flex;
+	flex: 0 1 10rem;
+	min-width: 8rem;
+}
+
+.eg-layoutpreview__item {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: .25rem;
+	padding: .5rem;
+	border: 1px solid var(--bs-border-color, #dee2e6);
+	border-radius: var(--bs-border-radius, .375rem);
+	background: var(--bs-body-bg, transparent);
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.eg-layoutpreview__item:hover {
+	border-color: var(--bs-primary, #0d6efd);
+}
+
+.eg-layoutpreview__item:focus-visible {
+	outline: 2px solid var(--bs-primary, #0d6efd);
+	outline-offset: 2px;
+}
+
+/* the selected layout */
+.eg-layoutpreview__item[aria-pressed="true"] {
+	border-color: var(--bs-primary, #0d6efd);
+	box-shadow: 0 0 0 2px var(--bs-primary, #0d6efd);
+	background: var(--bs-primary-bg-subtle, transparent);
+}
+
+/* a choice without a picture (Use Global, the override of a template) */
+.eg-layoutpreview__item--text {
+	justify-content: center;
+}
+
+.eg-layoutpreview__picture {
+	display: block;
+	width: 100%;
+	height: auto;
+	color: var(--bs-secondary-color, #6c757d);
+}
+
+.eg-layoutpreview__title {
+	font-size: .875rem;
+}
+
+.eg-layoutpreview__text {
+	font-size: .75rem;
+	color: var(--bs-secondary-color, #6c757d);
+}

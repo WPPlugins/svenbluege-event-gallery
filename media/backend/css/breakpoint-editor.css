@@ -1,0 +1,203 @@
+/*
+ * The breakpoint editor of a list (Administrator\Field\BreakpointeditorField, BreakpointEditor.js)
+ * in the options of the component, of a menu item and of a module. Atum's variables only, so the
+ * dark mode of the backend follows. The cards wrap and never scroll sideways. See
+ * documentation_internal/concepts/frontend-lists.md, "The breakpoint editor".
+ */
+
+.eg-breakpoints {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .75rem;
+	max-width: 50rem;
+}
+
+.eg-breakpoints__plain {
+	margin: 0;
+	padding-left: 1.25rem;
+}
+
+/* the presets: one row of buttons which wraps; the one which matches the breakpoints is pressed */
+.eg-breakpoints__presets {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem;
+}
+
+.eg-breakpoints__presets-label {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-breakpoints__preset .icon-check {
+	display: none;
+	margin-inline-end: .25rem;
+}
+
+/* the colours of the text and the page swapped, and a tick: words and a glyph, not colour alone */
+.eg-breakpoints__preset[aria-pressed="true"],
+.eg-breakpoints__preset[aria-pressed="true"]:hover {
+	border-color: var(--body-color);
+	background-color: var(--body-color);
+	color: var(--body-bg);
+}
+
+.eg-breakpoints__preset[aria-pressed="true"] .icon-check {
+	display: inline-block;
+}
+
+.eg-breakpoints__add .icon-plus {
+	margin-inline-end: .375rem;
+}
+
+.eg-breakpoints__empty {
+	margin: 0;
+}
+
+/* the cards: as many in a row as fit, the next ones below */
+.eg-breakpoints__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+	gap: .75rem;
+	align-self: stretch;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.eg-breakpoints__card {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	min-width: 0;
+	padding: .5rem .75rem .75rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--body-bg);
+}
+
+.eg-breakpoints__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .25rem;
+}
+
+.eg-breakpoints__device {
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+	min-width: 0;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+.eg-breakpoints__device svg {
+	flex-shrink: 0;
+	color: var(--secondary-color);
+}
+
+.eg-breakpoints__width {
+	display: flex;
+	align-items: center;
+	gap: .375rem;
+	font-size: .875rem;
+}
+
+.eg-breakpoints__width label {
+	margin: 0;
+	color: var(--secondary-color);
+}
+
+.eg-breakpoints__width .form-control {
+	width: 5.5rem;
+}
+
+/* the picture of the columns: two rows of tiles on a screen of the width of its kind */
+.eg-breakpoints__screen {
+	display: grid;
+	grid-template-columns: repeat(var(--eg-bp-columns, 1), minmax(0, 1fr));
+	align-content: start;
+	gap: 2px;
+	height: 3.25rem;
+	padding: 4px;
+	overflow: hidden;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--tertiary-bg);
+}
+
+.eg-breakpoints__card--phone .eg-breakpoints__screen {
+	width: 3rem;
+}
+
+.eg-breakpoints__card--tablet .eg-breakpoints__screen {
+	width: 5rem;
+}
+
+.eg-breakpoints__card--desktop .eg-breakpoints__screen {
+	width: 7rem;
+}
+
+.eg-breakpoints__card--wide .eg-breakpoints__screen {
+	width: 100%;
+	max-width: 8.5rem;
+}
+
+.eg-breakpoints__tile {
+	aspect-ratio: 4 / 3;
+	border-radius: 1px;
+	background-color: var(--secondary-color);
+	opacity: .45;
+}
+
+.eg-breakpoints__columns {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .25rem;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-breakpoints__stepper {
+	display: inline-flex;
+	align-items: center;
+}
+
+.eg-breakpoints__stepper output {
+	min-width: 1.75rem;
+	font-weight: 600;
+	text-align: center;
+	color: var(--body-color);
+}
+
+/* a button at its limit stays in place and focusable, only faded */
+.eg-breakpoints .eg-list-action[aria-disabled="true"] {
+	opacity: .4;
+	cursor: default;
+}
+
+.eg-breakpoints .eg-list-action[aria-disabled="true"]:hover {
+	background-color: transparent;
+}
+
+.eg-breakpoints__status {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+}
+
+.eg-breakpoints__status:empty {
+	display: none;
+}
+
+@media (pointer: coarse) {
+	.eg-breakpoints__preset,
+	.eg-breakpoints__add,
+	.eg-breakpoints__width .form-control {
+		min-height: 2.75rem;
+	}
+}

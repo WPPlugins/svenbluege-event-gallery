@@ -1,0 +1,36 @@
+/**
+* fixes the broken layout in the Joomla4 blog layout.
+ */
+
+.blog-item {
+  min-width: 0;
+}
+
+ul.glide__slides {
+  margin: 0;
+}
+
+/* The slider of the content tags and of the event module (js/slider): Glide's core CSS lays out
+   the track, this file the arrows - two eg-btn--secondary icon buttons with a chevron and a name
+   (SliderTransformator.js), centred below the track. Until 7.0.0 a SCSS theme of Glide drew them
+   as "PREV" and "NEXT" in black with a white border, which was invisible on a white page, and
+   removed the outline of the focus. */
+.glide__arrows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--eg-space-2);
+  margin-block-start: var(--eg-space-2);
+}
+
+.glide__arrow--disabled {
+  opacity: .4;
+}
+
+.glide--swipeable {
+  cursor: grab;
+}
+
+.glide--dragging {
+  cursor: grabbing;
+}

@@ -1,0 +1,126 @@
+/* The categories module (mod_eventgallery_categories): a plain nested list. Until 7.0.0 the
+   layout carried these rules in an inline <style>. */
+ul.eventgallery-categories-module {
+  margin-left: 0;
+}
+
+ul.eventgallery-categories-module,
+ul.eventgallery-categories-module ul {
+  list-style: none;
+}
+
+/* The subcategories of a category above its events (the maintainer's answers 53 to 55): a nav
+   with the small eyebrow heading "Subcategories" and a clear space below it, so the events which
+   follow read as another kind of thing. The heading takes the font of the text, not the one a
+   template gives an h2. */
+.eg-subcategories {
+  margin: 0 0 var(--eg-space-5);
+}
+
+/* the eyebrow headings of the two sections, "Subcategories" and "Galleries" (the heading of the
+   events of a category with subcategories, categories/default; the maintainer's answer 55) */
+.eg-subcategories__title,
+.eg-events-title {
+  margin: 0 0 var(--eg-space-2);
+  font-family: inherit;
+}
+
+/* the text layout (snippets/categories/textlinks): the subcategories as eg-chip--link chips side
+   by side, one line on a desktop when they fit, wrapping on a phone */
+.eg-subcategories__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eg-subcategories__chips > li {
+  display: flex;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* the tiles (snippets/categories/tiles, tiles_item): small squares, clearly smaller than the cards
+   of the events below them - as many columns as --eg-subcategory-min allows (components/tile.less:
+   three on a phone, six beside the sidebar of a desktop), or the --eg-columns the breakpoint editor
+   writes on the nav, which the third term of min() keeps inside the list whatever the minimum says.
+   Not --eg-tile-min: a theme which makes the events larger leaves the subcategories small. */
+.eg-subcategories--tiles {
+  container-type: inline-size;
+}
+
+.eg-subcategories__tiles {
+  --eg-tile-ratio: 1;
+  display: grid;
+  grid-template-columns: ~"repeat(var(--eg-columns, auto-fill), minmax(min(100%, var(--eg-subcategory-min, @{eg-tile-min-subcategories}), (100% - (var(--eg-columns, 1) - 1) * var(--eg-gap)) / var(--eg-columns, 1)), 1fr))";
+  gap: var(--eg-space-4) var(--eg-gap);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eg-subcategory {
+  min-width: 0;
+  margin: 0;
+}
+
+/* one link: the square picture, then the name and the number below it, centred as in 6.x (the
+   maintainer's answers 28 and 54); the colours of the page */
+.eg-subcategory__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--eg-tile-radius);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.eg-subcategory__cover {
+  align-self: stretch;
+  margin: 0 0 var(--eg-space-2);
+}
+
+.eg-subcategory__name {
+  max-width: 100%;
+  font-size: var(--eg-text-sm);
+  font-weight: var(--eg-weight-bold);
+  line-height: var(--eg-leading-tight);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  .eg-line-clamp(2);
+}
+
+.eg-subcategory__count {
+  margin-top: .125rem;
+  font-size: var(--eg-text-xs);
+  line-height: var(--eg-leading-tight);
+  color: var(--eg-text-muted);
+}
+
+/* under the pointer and the keyboard focus the picture grows a little within its square and the
+   name is underlined - no gradient over the picture, unlike the covers of the events; instant for a
+   visitor who asked for less motion (the durations of tile.less are 0 then) */
+.eg-subcategory__link:focus-visible .eg-tile__media img {
+  transform: scale(1.03);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eg-subcategory__link:hover .eg-tile__media img {
+    transform: scale(1.03);
+  }
+
+  .eg-subcategory__link:hover .eg-subcategory__name {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+}

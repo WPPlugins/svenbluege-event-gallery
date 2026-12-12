@@ -1,0 +1,1 @@
+{if !empty($data->sender->name)}{$data->sender->name} shared an image with you{else}Someone shared an image with you{/if}{if !empty($data->image->eventname)}: {$data->image->eventname}{/if}

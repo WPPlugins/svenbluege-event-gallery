@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form name="eventaccess" addfieldpath="/components/com_eventgallery/src/Field">
+    <fieldset name="eventaccess">
+        <!--
+            The field is declared so the form validates it, but the template renders the input by
+            hand. Joomla's `password` field would apply the password rules of com_users, which ask
+            for at least twelve characters - event passwords are handed out by the photographer and
+            are usually much shorter than that.
+        -->
+        <field name="password"
+               type="text"
+               label="COM_EVENTGALLERY_PASSWORD_FORM_PASSWORD_LABEL"
+               class="eg-input"
+               filter="raw"
+               maxlength="250"
+               required="true"
+                />
+        <field name="captcha" type="captcha" validate="captcha"
+               label="COM_EVENTGALLERY_MESSAGES_CAPTCHA_LABEL"
+               class=""
+               description="COM_EVENTGALLERY_MESSAGES_CAPTCHA_DESC" >
+        </field>
+    </fieldset>
+</form>

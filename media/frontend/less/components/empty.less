@@ -1,0 +1,64 @@
+/*
+ * eg-empty: an empty state - the empty cart, no orders, an empty category - with an icon, a
+ * title, a sentence and the way out. eg-table: a small table of records (the orders of a
+ * buyer).
+ */
+.eg-empty {
+  text-align: center;
+  padding: var(--eg-space-7) var(--eg-space-4);
+  border: 1px dashed var(--eg-border-strong);
+  border-radius: var(--eg-radius-md);
+  color: var(--eg-text-muted);
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.eg-empty__icon {
+  color: var(--eg-text-muted);
+  margin-bottom: var(--eg-space-3);
+}
+
+.eg-empty__title {
+  color: var(--eg-text);
+  font-size: var(--eg-text-lg);
+  font-weight: var(--eg-weight-bold);
+  margin: 0 0 var(--eg-space-1);
+}
+
+.eg-empty__text {
+  margin: 0 0 var(--eg-space-4);
+  font-size: var(--eg-text-sm);
+}
+
+/* more than one way out, side by side, one below the other when narrow */
+.eg-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--eg-space-2);
+}
+
+.eg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--eg-text-sm);
+}
+
+.eg-table th,
+.eg-table td {
+  text-align: start;
+  padding: var(--eg-space-2) var(--eg-space-3);
+  border-bottom: 1px solid var(--eg-border);
+  vertical-align: top;
+}
+
+.eg-table th {
+  font-weight: var(--eg-weight-medium);
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-xs);
+}
+
+.eg-table--numbers td:last-child,
+.eg-table--numbers th:last-child {
+  text-align: end;
+}

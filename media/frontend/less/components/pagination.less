@@ -1,0 +1,110 @@
+/*
+ * eg-pagination: the paging of the event and events pages and of the ajax layout. A row with
+ * the list of pages (__prev, __number, __gap, __next; the current page carries
+ * aria-current="page") and the counter (__info). In a narrow container the numbers go and only
+ * previous, next and the counter stay - in a list which has previous and next. The page bar of
+ * the ajax layout holds only numbers (a window of ten), so it keeps them and wraps.
+ *
+ * --top: the toolbar above the images of an event - which images the page shows (__range,
+ * "1–24 of 143") at the start, the page sizes (__sizes: the label "Per page", __sizes-label, and
+ * an eg-segmented) at the end, on one line; below a 30rem container the label goes (the group
+ * keeps its name) and the segments get a little narrower, and a container too narrow for both
+ * puts the sizes below the range instead of scrolling sideways.
+ */
+.eg-pagination {
+  container-type: inline-size;
+  margin-top: var(--eg-space-4);
+}
+
+.eg-pagination__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2) var(--eg-space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eg-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.eg-pagination__list > li {
+  margin: 0;
+  padding: 0;
+}
+
+.eg-pagination__link {
+  min-width: var(--eg-control-height-sm);
+}
+
+.eg-pagination__link[aria-current="page"],
+.eg-pagination__link.active {
+  background: var(--eg-accent);
+  color: var(--eg-on-accent);
+  border-color: var(--eg-accent);
+}
+
+.eg-pagination__gap {
+  color: var(--eg-text-muted);
+  padding: 0 var(--eg-space-1);
+}
+
+.eg-pagination__info {
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-pagination--top {
+  margin: 0 0 var(--eg-space-3);
+}
+
+.eg-pagination__range {
+  margin: 0;
+  font-size: var(--eg-text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--eg-leading-tight);
+  color: var(--eg-text-muted);
+  white-space: nowrap;
+}
+
+.eg-pagination__sizes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eg-space-2);
+  margin-inline-start: auto;
+}
+
+.eg-pagination__sizes-label {
+  font-size: var(--eg-text-sm);
+  color: var(--eg-text-muted);
+  white-space: nowrap;
+}
+
+@container (max-width: 24rem) {
+  .eg-pagination__list:has(.eg-pagination__prev, .eg-pagination__next) {
+    flex: 1 1 100%;
+    justify-content: space-between;
+
+    .eg-pagination__number,
+    .eg-pagination__gap {
+      display: none;
+    }
+  }
+}
+
+@container (max-width: 30rem) {
+  .eg-pagination__sizes-label {
+    display: none;
+  }
+
+  .eg-pagination__sizes {
+    --eg-segmented-item-min: 2.25rem;
+    --eg-segmented-item-pad: var(--eg-space-2);
+  }
+}

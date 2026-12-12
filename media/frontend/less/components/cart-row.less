@@ -1,0 +1,264 @@
+/*
+ * eg-cart-row: one line item of the cart page, the review, the confirmation and the order
+ * page: the thumbnail, the content (title, description, the quantity and the format) and the
+ * price in a grid which stacks in a narrow container, the select taking the row (SHOP-9);
+ * __actions holds the quiet buttons of the cart page. A format with scale prices adds __unit
+ * below the total (the price per item, the price of the format struck through as __was, a
+ * success badge naming the tier) and __scale across the row (where the cart stands, *All tiers*
+ * and the tiles behind it). eg-summary is the totals block; --success is the scale discount.
+ */
+.eg-cart-row {
+  container-type: inline-size;
+}
+
+.eg-cart-row__grid {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: var(--eg-space-4);
+  padding: var(--eg-space-4);
+  align-items: start;
+}
+
+/* the thumbnail beside the details and the controls below them (the cart page) */
+.eg-cart-row__grid:has(> .eg-cart-row__controls) > .eg-cart-row__thumb {
+  grid-row: span 2;
+}
+
+.eg-cart-row__thumb .eg-tile {
+  --eg-tile-ratio: 3 / 2;
+}
+
+/* the lightbox link the server renders fills the tile, and the image the link */
+.eg-cart-row__thumb .eg-tile__link {
+  display: block;
+  height: 100%;
+}
+
+.eg-cart-row__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eg-cart-row__desc {
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+  margin: 0 0 var(--eg-space-3);
+}
+
+.eg-cart-row__desc > span,
+.eg-cart-row__desc > p {
+  display: block;
+  margin: 0;
+}
+
+.eg-cart-row__content > :last-child {
+  margin-bottom: 0;
+}
+
+/* the quantity and the format below the details, beside the thumbnail */
+.eg-cart-row__controls {
+  grid-column: 2 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2) var(--eg-space-3);
+  align-items: center;
+}
+
+.eg-cart-row__controls .eg-select-wrap {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/* the quantity input beside the select keeps the width of a number */
+.eg-cart-row__controls .eg-input {
+  flex: 0 0 auto;
+  width: 5rem;
+}
+
+.eg-cart-row__price {
+  text-align: end;
+}
+
+/* the total of the row: an amount never breaks between the number and its currency */
+.eg-cart-row__total {
+  font-size: var(--eg-text-lg);
+  font-weight: var(--eg-weight-bold);
+  display: block;
+  white-space: nowrap;
+}
+
+.eg-cart-row__each {
+  font-size: var(--eg-text-xs);
+  color: var(--eg-text-muted);
+  display: block;
+}
+
+/* the price per item of a format with scale prices: the price, the price of the format struck
+   through and the badge of the tier, wrapping at the end of the price column */
+.eg-cart-row__unit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .125rem var(--eg-space-1);
+  max-width: 14rem;
+  margin-inline-start: auto;
+  margin-top: var(--eg-space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.eg-cart-row__was {
+  color: var(--eg-text-muted);
+}
+
+/* where the cart stands with the scale prices of the format, across the row below it */
+.eg-cart-row__scale {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: var(--eg-space-2);
+  padding-top: var(--eg-space-3);
+  border-top: 1px solid var(--eg-border);
+}
+
+/* *All tiers*: a link which opens the tiles below it; for a finger a control of 44 px like the
+   other controls of the row (until the review of #1894 it stayed 24 px high, UX-7) */
+.eg-cart-row__tiers {
+  justify-self: start;
+
+  @media (pointer: coarse) {
+    min-height: var(--eg-control-height);
+  }
+}
+
+.eg-cart-row__actions {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-1);
+  margin-top: calc(-1 * var(--eg-space-2));
+}
+
+.eg-cart-row__actions .eg-btn {
+  padding-inline: var(--eg-space-2);
+}
+
+.eg-cart-row__comment {
+  grid-column: 2 / -1;
+}
+
+.eg-cart-row__comment textarea {
+  min-height: 4rem;
+}
+
+.eg-cart-row__note {
+  grid-column: 2 / -1;
+  margin: 0;
+  padding: var(--eg-space-2) var(--eg-space-3);
+  border-inline-start: 3px solid var(--eg-border-strong);
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+}
+
+/* a row or the summary while its change is on the way to the server */
+.eg-cart-row.is-updating,
+.eg-summary.is-updating {
+  opacity: .55;
+  pointer-events: none;
+  transition: opacity var(--eg-duration) var(--eg-ease);
+}
+
+@container (max-width: 36rem) {
+  .eg-cart-row__grid {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .eg-cart-row__price {
+    grid-column: 1 / -1;
+    text-align: start;
+    display: flex;
+    gap: var(--eg-space-3);
+    align-items: baseline;
+    border-top: 1px solid var(--eg-border);
+    padding-top: var(--eg-space-3);
+    flex-wrap: wrap;
+  }
+
+  .eg-cart-row__unit {
+    justify-content: flex-start;
+    max-width: none;
+    margin: 0;
+  }
+
+  .eg-cart-row__actions,
+  .eg-cart-row__comment,
+  .eg-cart-row__note,
+  .eg-cart-row__scale {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  /* the quantity and the format across the row below the thumbnail, the select taking its own
+     line, then the price and the actions (SHOP-9: a select beside the thumbnail cut its option) */
+  .eg-cart-row__grid:has(> .eg-cart-row__controls) > .eg-cart-row__thumb {
+    grid-row: auto;
+  }
+
+  .eg-cart-row__controls {
+    grid-column: 1 / -1;
+  }
+
+  .eg-cart-row__price,
+  .eg-cart-row__actions,
+  .eg-cart-row__comment,
+  .eg-cart-row__note,
+  .eg-cart-row__scale {
+    order: 1;
+  }
+
+  .eg-cart-row__controls .eg-select-wrap {
+    flex-basis: 100%;
+  }
+}
+
+.eg-summary {
+  display: grid;
+  gap: var(--eg-space-2);
+  max-width: 24rem;
+  margin-inline-start: auto;
+}
+
+.eg-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--eg-space-4);
+}
+
+/* the amount at the end of a line of the summary stays on one line; the words before it wrap */
+.eg-summary__row > :where(:last-child) {
+  white-space: nowrap;
+}
+
+.eg-summary__row--total {
+  font-size: var(--eg-text-xl);
+  font-weight: var(--eg-weight-bold);
+  border-top: 1px solid var(--eg-border);
+  padding-top: var(--eg-space-2);
+}
+
+.eg-summary__row--muted {
+  color: var(--eg-text-muted);
+}
+
+/* the scale discount: a saving */
+.eg-summary__row--success {
+  color: var(--eg-success);
+  font-weight: var(--eg-weight-medium);
+}
+
+.eg-summary__note {
+  font-size: var(--eg-text-xs);
+  color: var(--eg-text-muted);
+  text-align: end;
+}

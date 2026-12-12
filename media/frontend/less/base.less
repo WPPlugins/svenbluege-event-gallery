@@ -1,0 +1,149 @@
+/*
+ * The base of the design system: what every component relies on
+ * (documentation_internal/concepts/frontend-design.md, "Components").
+ *
+ * - the focus style: one rule for every control of the system, from the tokens;
+ *   a control over a photo draws it white with a dark halo in its own file
+ * - [hidden] always hides: a component's display would otherwise beat the attribute
+ *   (the one !important of the system)
+ * - eg-sr-only for text which only a screen reader gets
+ * - eg-icon, the box of an inline SVG icon; the glyphs come from the sprite
+ * - a few text helpers the components share
+ */
+
+/* the font of the template unless a theme sets one (--eg-font), on the root of every output of
+   Event Gallery: the containers of the option "Colour scheme", MediaLoader::COLOR_SCHEME_CONTAINERS
+   (MediaLoaderTest keeps the two lists alike). :where() keeps it at zero specificity, so a rule of
+   the template for an element inside wins. Until the review of #1894 the rule named .eg-root,
+   which nothing printed, and --eg-font reached the titles only. */
+:where(.eventgallery, .eventgallery-module, .eventgallery-minicart-module, .eventgallery-categories-module,
+.mod-eventgallery-tagssimilar, .plg-eventgallery-event, .plg-eventgallery-list, .eg-plg-locked,
+.eventgallery-figure-wrapper, .eg-tile--inline, .eventgallery-buy-bar, .eventgallery-minicart-dock,
+#eventgallery-overlay, .pswp) {
+  font-family: var(--eg-font, inherit);
+}
+
+:where(.eg-btn, .eg-link, .eg-input, .eg-select, .eg-textarea, .eg-check, .eg-radio,
+.eg-tabs__tab, .eg-chip__remove, .eg-chip--link, .eg-pagination__link, .eg-segmented__item, .eg-minicart__remove, .eg-dialog__close,
+.eg-share__target, .eg-bar__toggle, .eg-subcategory__link, .eg-module-event__link, .eg-plg-locked):focus-visible {
+  outline: var(--eg-focus-width) solid var(--eg-focus-color);
+  outline-offset: var(--eg-focus-offset);
+}
+
+:where([class^="eg-"], [class*=" eg-"])[hidden] {
+  display: none !important;
+}
+
+.eg-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eg-icon {
+  width: var(--eg-icon-size);
+  height: var(--eg-icon-size);
+  flex: none;
+  vertical-align: -.3em;
+  fill: none;
+  stroke: currentColor;
+}
+
+.eg-icon--sm {
+  --eg-icon-size: 1rem;
+}
+
+.eg-icon--lg {
+  --eg-icon-size: 1.5rem;
+}
+
+.eg-icon--xl {
+  --eg-icon-size: 2.25rem;
+}
+
+.eg-icon--spin {
+  animation: eg-spin 1s linear infinite;
+}
+
+/* a glyph which points along the reading direction (the arrows and chevrons of the paging
+   and of a way back) is mirrored on a right-to-left page */
+:where([dir="rtl"]) .eg-icon--rtl-flip {
+  transform: scaleX(-1);
+}
+
+@keyframes eg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eg-muted {
+  color: var(--eg-text-muted);
+}
+
+/* the title of a dialog or an empty state; the headings inside cards */
+.eg-title {
+  font-family: var(--eg-font-display, var(--eg-font, inherit));
+  font-size: var(--eg-text-display);
+  font-weight: var(--eg-weight-bold);
+  line-height: var(--eg-leading-tight);
+  margin: 0;
+}
+
+.eg-heading {
+  font-family: var(--eg-font-display, var(--eg-font, inherit));
+  font-size: var(--eg-text-lg);
+  font-weight: var(--eg-weight-bold);
+  line-height: var(--eg-leading-tight);
+  margin: 0;
+}
+
+/* the head of a page: the title and one sentence below it */
+.eg-page-head {
+  margin-bottom: var(--eg-space-6);
+}
+
+.eg-page-head .eg-title {
+  margin: 0 0 var(--eg-space-2);
+}
+
+.eg-page-head p {
+  margin: 0;
+}
+
+/* a text cut after a number of lines with an ellipsis (the titles and the texts of the tiles and
+   the cards; the full text is in the lightbox or on the page the card leads to) */
+.eg-line-clamp(@lines) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: @lines;
+  overflow: hidden;
+}
+
+/* the eyebrow line: a short line of small capitals in the muted colour right above a heading -
+   on an event page the date and the number of images above the name of the event */
+.eg-eyebrow {
+  margin: 0 0 var(--eg-space-1);
+  font-size: var(--eg-text-xs);
+  font-weight: var(--eg-weight-bold);
+  line-height: var(--eg-leading-tight);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--eg-text-muted);
+}
+
+/* the head of an event page (snippets/event/inc/header): the eyebrow line and the name, which
+   follow each other at once whatever margins the template gives a heading */
+.eg-event-head {
+  margin: 0 0 var(--eg-space-4);
+}
+
+.eg-event-head > .displayname {
+  margin: 0;
+}

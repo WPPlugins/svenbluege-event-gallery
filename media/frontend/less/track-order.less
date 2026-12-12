@@ -1,0 +1,35 @@
+/*
+ * The tracking page (trackorder/default.php): the form which finds an order and the sign-in
+ * of a registered buyer as two eg-cards, side by side when there is room for two columns
+ * of 22rem, one below the other otherwise.
+ */
+.eventgallery-track-my-order {
+    display: grid;
+    grid-template-columns: ~"repeat(auto-fit, minmax(min(100%, 22rem), 1fr))";
+    gap: var(--eg-space-5);
+    align-items: start;
+}
+
+.eg-trackorder__desc {
+    margin: 0 0 var(--eg-space-4);
+    font-size: var(--eg-text-sm);
+}
+
+.eg-trackorder__action {
+    margin: 0;
+}
+
+/* the links of the login page: reset, remind, register */
+.eg-trackorder__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--eg-space-2) var(--eg-space-4);
+    margin: var(--eg-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--eg-text-sm);
+}
+
+.eg-trackorder__links li {
+    margin: 0;
+}

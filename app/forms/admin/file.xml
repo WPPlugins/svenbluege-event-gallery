@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One image of an event: the image form (tmpl/file/default.php) renders one card per fieldset -
+    Texts and Details on the left, Publishing and Format Set on the right. The inline editor of the
+    image list (tmpl/file/edit_modal.php) renders title, caption, format set, "Show in the image list"
+    and the position of the fieldset quickedit, which only it shows.
+    See documentation_internal/concepts/image-screens.md.
+-->
+<form name="file" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fieldset name="texts" label="COM_EVENTGALLERY_FILE_CARD_TEXTS">
+        <field name="title"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_FILE_TITLE"
+               description="COM_EVENTGALLERY_FILE_TITLE_DESCRIPTION"
+               required="false"
+               validate=""
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+                />
+
+        <field name="caption"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_FILE_CAPTION"
+               description="COM_EVENTGALLERY_FILE_CAPTION_DESCRIPTION"
+               required="false"
+               validate=""
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+                />
+    </fieldset>
+
+    <fieldset name="details" label="COM_EVENTGALLERY_FILE_CARD_DETAILS">
+        <field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL"
+               readonly="true" class="readonly"/>
+
+        <!-- a text field with the hint of the format; FileModel::useCalendarForCreationDate() makes
+             it Joomla's calendar for an image whose date it can convert without loss -->
+        <field name="creation_date"
+               type="text"
+               label="COM_EVENTGALLERY_FILE_CREATION_DATE"
+               description="COM_EVENTGALLERY_FILE_CREATION_DATE_DESCRIPTION"
+               hint="COM_EVENTGALLERY_FILE_CREATION_DATE_PLACEHOLDER"
+               inputmode="numeric"
+               required="false"
+               validate=""
+        />
+
+        <field name="url"
+               type="text"
+               label="COM_EVENTGALLERY_FILE_URL"
+               description="COM_EVENTGALLERY_FILE_URL_DESCRIPTION"
+               required="false"
+               validate=""
+                />
+    </fieldset>
+
+    <fieldset name="publishing" label="COM_EVENTGALLERY_FILE_CARD_PUBLISHING">
+        <field name="published" type="radio" default="0" label="JPUBLISHED" description="COM_EVENTGALLERY_FILE_PUBLISHED_DESCRIPTION"
+               layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="ismainimage" type="radio" default="0" label="COM_EVENTGALLERY_FILE_MAINIMAGE" description="COM_EVENTGALLERY_FILE_MAINIMAGE_DESCRIPTION"
+               layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <!-- "Show in the image list" is the column ismainimageonly inverted: Yes stores 0 -->
+        <field name="ismainimageonly" type="radio" default="0" label="COM_EVENTGALLERY_FILE_SHOW_IN_LIST" description="COM_EVENTGALLERY_FILE_SHOW_IN_LIST_DESCRIPTION"
+               layout="joomla.form.field.radio.switcher">
+            <option value="1">JNO</option>
+            <option value="0">JYES</option>
+        </field>
+    </fieldset>
+
+    <!-- the card is called like the one of the event form; the field keeps the label Format Set -->
+    <fieldset name="selling" label="COM_EVENTGALLERY_EVENT_CARD_SELLING">
+        <field name="imagetypesetid"
+               type="imagetypeset"
+               label="COM_EVENTGALLERY_FILE_IMAGETYPESET"
+               description="COM_EVENTGALLERY_FILE_IMAGETYPESET_DESCRIPTION"
+               required="false"
+               validate=""
+               showforfile="true"
+               keepcurrent="true"
+        />
+    </fieldset>
+
+    <fieldset name="quickedit">
+        <field name="position"
+               type="number"
+               label="COM_EVENTGALLERY_FILE_POSITION"
+               description="COM_EVENTGALLERY_FILE_POSITION_DESCRIPTION"
+               min="1"
+               step="1"
+               filter="integer"
+               required="false"
+               validate=""
+        />
+    </fieldset>
+</form>

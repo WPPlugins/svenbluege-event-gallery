@@ -1,0 +1,54 @@
+/*
+ * The access pages: the password page of an event (password/default.php) and the event
+ * access page (eventaccess/default.php, the form; eventaccess/choose.php, the list of the
+ * events a shared password opens). Both print the same design: a heading, the words above
+ * the form, and one eg-card with the form; the card and the words keep the width of a form,
+ * not of the page.
+ */
+.eg-access-card {
+    max-width: 34rem;
+}
+
+.event-password .password-label {
+    margin: 0 0 var(--eg-space-2);
+}
+
+.event-password .password-hint {
+    margin: 0;
+    font-size: var(--eg-text-sm);
+}
+
+.eg-eventaccess-instructions,
+.eg-eventaccess-description {
+    max-width: 34rem;
+    margin-bottom: var(--eg-space-5);
+}
+
+/* The events a shared password opens: one button per event, the same width and the text on
+   the left, so the list reads as a choice and not as buttons which happen to stand one
+   below the other. */
+.eg-eventaccess-matches {
+    display: flex;
+    flex-direction: column;
+    gap: var(--eg-space-3);
+    max-width: 34rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.eg-eventaccess-matches li {
+    margin: 0;
+}
+
+/* The width is the width of the entry with its padding and its border: a template which does
+   not set border-box for every element - a block theme of WordPress - would make the link
+   wider than the list by both, and a phone would scroll sideways. */
+.eg-eventaccess-matches__link {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+}

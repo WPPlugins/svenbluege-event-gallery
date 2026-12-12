@@ -1,0 +1,2 @@
+"use strict";(Array.isArray(globalThis.webpackChunkeventgallery)?globalThis.webpackChunkeventgallery:globalThis.webpackChunkeventgallery=[]).push([[75],{4585(e,n,t){t.r(n),t.d(n,{mount:()=>i});var l=t(7360);function i(){const e=window.Eventgallery=window.Eventgallery||{};if(e.lightbox)return e.lightbox;const n=new l.A;return e.lightbox=n,document.addEventListener("click",e=>n.onDocumentClick(e)),n.initPhotoSwipe(),n}}}]);
+//# sourceMappingURL=../../maps/chunks/backend-wordpress/backend-wordpress-lightbox.130b2a3911d471b04593.js.map

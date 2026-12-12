@@ -1,0 +1,285 @@
+@import "tokens.less";
+@import "base.less";
+
+/* the components of the design system, one file per block (concepts/frontend-design.md) */
+@import "components/button.less";
+@import "components/badge.less";
+@import "components/notice.less";
+@import "components/card.less";
+@import "components/field.less";
+@import "components/tabs.less";
+@import "components/dialog.less";
+@import "components/segmented.less";
+@import "components/pagination.less";
+@import "components/tile.less";
+@import "components/bar.less";
+@import "components/format.less";
+@import "components/minicart.less";
+@import "components/cart-row.less";
+@import "components/empty.less";
+
+/* the areas: what only one page or layout has */
+@import "categories.less";
+@import "events.less";
+@import "tiles-list.less";
+@import "square-list.less";
+@import "gridlist.less";
+@import "imagelist.less";
+@import "ajax.less";
+@import "singleimage.less";
+@import "mini-cart.less";
+@import "cart.less";
+@import "checkout.less";
+@import "track-order.less";
+@import "photoswipe.less";
+@import "glide.less";
+@import "figure.less";
+@import "content-plugin.less";
+@import "imagetypeselection.less";
+@import "selection.less";
+@import "share-dialog.less";
+@import "eventaccess.less";
+
+/* General Styles */
+body {
+    interpolate-size: allow-keywords;
+}
+
+img.eg-img {
+    object-fit: cover;
+}
+
+/* a thumbnail cropped to a box (File::getThumbnailTag() with crop: the event module, the similar
+   tags, the cart): drawn in the proportions of its box - a square, unless the tag hands over
+   --eg-box-ratio - so a template's "img { height: auto }" does not give it the proportions of its
+   file; inside a tile the tile draws it. Until 7.0.0 the square thumbnails of the event module
+   were 50 x 20 px for a panorama, a target too small for a finger (axe target-size).
+   An image whose file does not load is drawn as its alt text, an inline box which takes no width
+   or height: until WP9 the thumbnails of the event module and of the latest images shrank to the
+   16 px of the browser's broken-image glyph and the row closed up. As an inline block a cropped
+   thumbnail keeps its box; the thumbnails of the lists keep theirs in the box of the tile and show
+   the error state of ThumbnailErrors.js. */
+img.eg-img--crop {
+    display: inline-block;
+    aspect-ratio: var(--eg-box-ratio, 1);
+}
+
+/* a cropped thumbnail outside a tile whose file does not load, also after the one more attempt
+   (ThumbnailErrors.js; the maintainer's answer 43): the script puts the image into this span, which
+   draws the image glyph in the middle of the muted box instead of the broken-image glyph of the
+   browser. The image stays in the same cell of the grid, invisible, so the box keeps its size and
+   the link its name (the alt). */
+.eg-img-failed {
+    display: inline-grid;
+    vertical-align: top;
+    overflow: hidden;
+    border-radius: var(--eg-tile-radius);
+    background: var(--eg-surface-muted);
+    color: var(--eg-text-muted);
+}
+
+.eg-img-failed > * {
+    grid-area: 1 / 1;
+}
+
+.eg-img-failed > img {
+    opacity: 0;
+}
+
+/* the size of an icon (eg-icon), at most 60 % of a smaller box; a percentage width would let the
+   svg, which has no size of its own, take 300 x 150 px while the grid measures its content */
+.eg-img-failed__icon {
+    place-self: center;
+    max-width: 60%;
+    max-height: 60%;
+}
+
+/* an image outside a tile - the previews of the forms, the stage of the
+   ajax layout, the images of the plugin - gets the corners of a tile (until 7.0.0 an
+   inline style block of the media loader framed them) */
+.report-image .eg-img,
+.sharemail-image .eg-img,
+.cart-item .item-image img,
+.eg-plg-img,
+.bigimageContainer {
+    border-radius: var(--eg-tile-radius);
+}
+
+/* The words about an image (File::getLightBoxTitle()): the title, the caption, the EXIF data
+   and the file name as blocks, wherever they stand - the caption of the lightbox, the figure
+   of the single image page, the mini page, the stage of the ajax layout; the box around them
+   brings its own padding. The EXIF data is a description list whose terms only a screen
+   reader reads (eg-sr-only): the values stand in one line, a dot after each but the last,
+   and wrap as whole values. Until 7.0.0 the parts were spans with a side padding of their own, which
+   indented the first line of a wrapped EXIF line (SI-8). */
+.img-caption,
+.img-exif,
+.img-id {
+    font-variant: normal;
+    font-weight: var(--eg-weight-normal);
+    margin: 0;
+}
+
+.img-caption-part1 {
+    font-weight: var(--eg-weight-bold);
+    margin-block-end: var(--eg-space-2);
+}
+
+.img-exif {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--eg-space-2);
+    padding: 0;
+}
+
+.img-exif dd {
+    display: inline;
+    margin: 0;
+}
+
+.img-exif__item:not(:last-child)::after {
+    content: "·";
+    content: "·" / "";
+    margin-inline-start: var(--eg-space-2);
+}
+
+/* The default layout of the event module (mod_eventgallery_event/tmpl/default.php): square
+   thumbnails side by side in a wrapping row; until 7.0.0 the layout floated them and carried
+   this rule in an inline <style>. The slide layout centers a thumbnail narrower than the
+   module. */
+.mod-eventgallery-event .thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--eg-gap);
+}
+
+.mod-eventgallery-event .event-thumbnail {
+    display: block;
+    font-size: 0;
+    line-height: 0;
+}
+
+.mod-eventgallery-event .event-thumbnail img {
+    border-radius: var(--eg-tile-radius);
+}
+
+.mod-eventgallery-event-slide .event-thumbnail {
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* the slide layout: the script moves the thumbnails into the slides of Glide, which takes the
+   whole row, and every slide is the same centred row as the list (ElementSize counts the gap);
+   until the fix the thumbnails of a slide stood one below the other */
+.mod-eventgallery-event-slide .thumbnails {
+    justify-content: center;
+}
+
+.mod-eventgallery-event-slide .thumbnails > .glide {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.mod-eventgallery-event-slide .glide__slide {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--eg-gap);
+}
+
+/* The events module in a layout of the event module (mod_eventgallery_events/tmpl/default.php):
+   the events one below the other with clear space between them; each its name as a link with a
+   chevron, close to its images. The name takes the size and colour of the gallery, not those the
+   template gives an h4 and a link, and is underlined under the pointer and the keyboard focus, as
+   the subcategories (categories.less). Until #2015 the name was a big underlined h4 in the link
+   colour, and the images of one event ran into the name of the next. */
+.eg-module-events {
+    display: flex;
+    flex-direction: column;
+    gap: var(--eg-space-5);
+}
+
+.eg-module-event {
+    display: flex;
+    flex-direction: column;
+    gap: var(--eg-space-2);
+    min-width: 0;
+}
+
+.eg-module-event__title {
+    margin: 0;
+    font-family: inherit;
+    font-size: var(--eg-text-lg);
+    font-weight: var(--eg-weight-bold);
+    line-height: var(--eg-leading-tight);
+}
+
+.eg-module-event__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--eg-space-2);
+    border-radius: var(--eg-radius-xs);
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        color: inherit;
+        text-decoration: none;
+    }
+}
+
+.eg-module-event__name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    .eg-line-clamp(2);
+}
+
+.eg-module-event__chevron {
+    color: var(--eg-text-muted);
+    transition: transform var(--eg-duration) var(--eg-ease), color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-module-event__link:focus-visible .eg-module-event__name {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .eg-module-event__link:hover .eg-module-event__name {
+        text-decoration: underline;
+        text-underline-offset: .15em;
+    }
+
+    .eg-module-event__link:hover .eg-module-event__chevron {
+        color: inherit;
+        transform: translateX(2px);
+    }
+
+    :where([dir="rtl"]) .eg-module-event__link:hover .eg-module-event__chevron {
+        transform: scaleX(-1) translateX(2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eg-module-event__chevron {
+        transition: none;
+    }
+}
+
+.eventgallery-footer-disclaimer {
+    margin-top: var(--eg-space-5);
+}
+
+.eventgallery-upload-button {
+    margin-bottom: var(--eg-space-4);
+}
+
+/* the link back to the list an event was opened from (snippets/event/backbutton): a quiet
+   button at the left edge of the page, with the gap of the lists above the head of the event */
+.eventgallery-back-button {
+    margin: 0 0 var(--eg-space-4);
+    margin-inline-start: calc(var(--eg-space-3) * -1);
+}

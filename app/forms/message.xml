@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form to report an image (tmpl/singleimage/report.php). The fields print the controls of
+    the design system (eg-input, eg-textarea) with their autocomplete and their help linked by
+    aria-describedby; the data privacy checkbox is printed by hand. The email is optional and
+    checked only when it is given.
+-->
+<form name="message" addfieldpath="/components/com_eventgallery/src/Field">
+    <fieldset name="message">
+        <field name="email"
+               type="html5text"
+               inputtype="email"
+               autocomplete="email"
+               label="COM_EVENTGALLERY_MESSAGES_EMAIL_LABEL"
+               class="eg-input validate-email"
+               description="COM_EVENTGALLERY_MESSAGES_EMAIL_DESCRIPTION"
+               placeholder="COM_EVENTGALLERY_MESSAGES_EMAIL_PLACEHOLDER"
+               required="false"
+               validate="email"
+                />
+        <field name="message"
+               type="egtextarea"
+               label="COM_EVENTGALLERY_MESSAGES_MESSAGE_LABEL"
+               class="eg-textarea"
+               description="COM_EVENTGALLERY_MESSAGES_MESSAGE_DESCRIPTION"
+               required="true"
+               validate=""
+               rows="5"
+                />
+        <field name="accept_data_privacy" type="checkbox"
+               label="COM_EVENTGALLERY_MESSAGES_ACCEPT_DATA_PRIVACY_LABEL"
+               class="eg-check"
+               description="COM_EVENTGALLERY_MESSAGES_ACCEPT_DATA_PRIVACY_DESC" value="" required="true"
+        />
+        <field name="captcha" type="captcha" validate="captcha"
+               label="COM_EVENTGALLERY_MESSAGES_CAPTCHA_LABEL"
+               class=""
+               description="COM_EVENTGALLERY_MESSAGES_CAPTCHA_DESC" >
+        </field>
+    </fieldset>
+</form>

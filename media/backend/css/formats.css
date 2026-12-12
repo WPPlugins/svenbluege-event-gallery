@@ -1,0 +1,856 @@
+/* ------------------------------------------------------------------------------------------
+ * The three lists of the format family: format sets, formats and format groups
+ * (admin/tmpl/imagetypesets, imagetypes and imagetypegroups/default.php): what only they have.
+ * The building blocks of every small list are in lists.css. Atum's variables only, so the dark
+ * mode of the backend follows. See documentation_internal/concepts/format-screens.md, "The screens".
+ * ------------------------------------------------------------------------------------------ */
+
+/* from md the columns have room: the name of a set or group should not break after each word
+   (a table cell ignores min-width, its width is the least the automatic layout gives it) */
+@media (min-width: 768px) {
+	.eg-formatsets th.eg-list-name,
+	.eg-formatgroups th.eg-list-name {
+		width: 13rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Group header rows of the format list: the group as a link, its internal name, the count and
+ * "New format in this group"; the formats without a group in an amber block
+ * ------------------------------------------------------------------------------------------ */
+
+/* the header cell stays a table cell - flex on it would drop its colspan -, its title wraps inside */
+.eg-formats-group > th {
+	padding-top: 1.25rem;
+	font-weight: normal;
+	background-color: var(--tertiary-bg);
+}
+
+.eg-formats-group__title {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25rem .75rem;
+	margin-right: 1rem;
+}
+
+.eg-formats-group__title > a {
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.eg-formats-group__title .eg-list-code {
+	display: inline;
+}
+
+.eg-formats-group__count {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-formats-group__new {
+	float: right;
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+	font-size: .875rem;
+}
+
+.eg-formats-group__empty {
+	padding-left: 3rem;
+}
+
+.eg-formats-group--orphans > th {
+	border-top: 1px solid var(--warning-border-subtle);
+	border-bottom: 1px solid var(--warning-border-subtle);
+	color: var(--warning-text-emphasis);
+	background-color: var(--warning-bg-subtle);
+}
+
+.eg-formats-group--orphans > th > [class^="icon-"] {
+	margin-right: .5rem;
+}
+
+.eg-formats-group__hint {
+	display: block;
+	font-size: .875rem;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Cells of the format list
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-formatlist-size {
+	font-size: .875rem;
+	white-space: nowrap;
+}
+
+/* the price is .eg-list-price of lists.css; the notes of quantity prices need the room */
+.eg-formatlist-price {
+	min-width: 11rem;
+}
+
+.eg-formatlist-sets {
+	font-size: .875rem;
+}
+
+.eg-formats-fallback-star {
+	margin-left: .2rem;
+	font-size: .75rem;
+	color: var(--body-color);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Cells of the set list and the group list
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-formatset-formats,
+.eg-formatset-usage,
+.eg-formatgroups-description,
+.eg-formatgroups-formats {
+	font-size: .875rem;
+}
+
+.eg-formatset-formats > span,
+.eg-formatset-usage > span {
+	display: block;
+}
+
+.eg-formatset-usage {
+	width: 11rem;
+}
+
+.eg-formatset-tab > strong {
+	font-weight: 500;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The format set page (admin/tmpl/imagetypeset/default.php): the editor of
+ * media/backend/js/FormatSetEditor.js - one block per tab with its formats, the formats without
+ * a group in an amber block, "Add formats" -, "How buyers see it", the default set and "Used by".
+ * The frame and the cards are in forms.css.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-formatset-empty {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25rem .5rem;
+}
+
+.eg-formatset-empty__add {
+	padding: 0;
+	border: 0;
+	vertical-align: baseline;
+}
+
+.eg-formatset-block {
+	margin-bottom: 1rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	overflow: hidden;
+}
+
+.eg-formatset-block__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .25rem .75rem;
+	padding: .5rem .75rem;
+	background-color: var(--tertiary-bg);
+}
+
+.eg-formatset-block__title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.eg-formatset-block__meta {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-formatset-block__hint {
+	flex-basis: 100%;
+	font-size: .875rem;
+}
+
+.eg-formatset-block--orphans {
+	border-color: var(--warning-border-subtle);
+}
+
+.eg-formatset-block--orphans .eg-formatset-block__header {
+	color: var(--warning-text-emphasis);
+	background-color: var(--warning-bg-subtle);
+}
+
+.eg-formatset-block--orphans .eg-formatset-block__meta {
+	color: inherit;
+}
+
+.eg-formatset-rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* a row on a phone: name and price, then the fallback and the remove button; from md the arrows
+   in front and everything on one line */
+.eg-formatset-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"name price"
+		"fallback remove";
+	gap: .25rem .75rem;
+	align-items: center;
+	padding: .5rem .75rem;
+	border-top: 1px solid var(--border-color);
+}
+
+/* reordering is a desktop task: below md there are no arrows */
+.eg-formatset-arrows {
+	display: none;
+}
+
+.eg-formatset-row > .eg-formatset-arrows {
+	grid-area: arrows;
+}
+
+.eg-formatset-row__name {
+	grid-area: name;
+	display: flex;
+	flex-direction: column;
+	gap: .125rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.eg-formatset-row__price {
+	grid-area: price;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.eg-formatset-row__amount {
+	white-space: nowrap;
+}
+
+.eg-formatset-row__fallback {
+	grid-area: fallback;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 .75rem;
+}
+
+.eg-formatset-remove {
+	grid-area: remove;
+	justify-self: end;
+	color: var(--secondary-color);
+}
+
+.eg-formatset-fallback {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	min-height: 2rem;
+	margin: 0;
+	cursor: pointer;
+}
+
+.eg-formatset-fallback .form-check-input {
+	float: none;
+	margin: 0;
+}
+
+.eg-formatset-fallback:has(.form-check-input:disabled) {
+	color: var(--secondary-color);
+	cursor: default;
+}
+
+.eg-formatset-row__publish-first {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-formatset-row__publish-first.eg-list-warning {
+	display: inline;
+	color: var(--warning-text-emphasis);
+}
+
+/* an arrow at the end of its list stays focusable, but looks and acts disabled */
+.eg-formatset-arrows .eg-list-action[aria-disabled="true"] {
+	color: var(--secondary-color);
+	opacity: .45;
+	cursor: default;
+}
+
+@media (min-width: 768px) {
+	.eg-formatset-arrows {
+		display: inline-flex;
+		flex-shrink: 0;
+		min-width: 4rem;
+	}
+
+	.eg-formatset-row {
+		grid-template-columns: auto minmax(0, 1fr) 8.5rem 12rem auto;
+		grid-template-areas: "arrows name price fallback remove";
+		padding-left: .5rem;
+	}
+
+	.eg-formatset-block__header {
+		padding-left: .5rem;
+	}
+}
+
+/* "Add formats": the formats which are not in the set, grouped like the format list */
+/* Atum gives every details element a padding and a large margin; the summary brings its own */
+.eg-formatset-add {
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+}
+
+.eg-formatset-add > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .25rem .5rem;
+	min-height: 2.75rem;
+	padding: .5rem .75rem;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.eg-formatset-add > summary > .icon-plus {
+	color: var(--success-text-emphasis, var(--success));
+}
+
+.eg-formatset-add__body {
+	padding: 0 .75rem .75rem;
+}
+
+.eg-formatset-add__group {
+	margin: .5rem 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.eg-formatset-add__group > legend {
+	float: none;
+	width: auto;
+	margin: 0 0 .25rem;
+	padding: 0;
+	font-size: .8125rem;
+	font-weight: 700;
+	letter-spacing: .02em;
+	text-transform: uppercase;
+	color: var(--secondary-color);
+}
+
+.eg-formatset-add__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.eg-formatset-add__row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: .25rem .75rem;
+	align-items: center;
+	padding: .375rem 0;
+	border-top: 1px solid var(--border-color);
+}
+
+/* the name and the price are the parts of a row of the set, without its grid areas */
+.eg-formatset-add__row > * {
+	grid-area: auto;
+}
+
+.eg-formatset-add__row > .form-check-input {
+	float: none;
+	margin: 0;
+}
+
+.eg-formatset-add__label {
+	margin: 0;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.eg-formatset-add__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem 1rem;
+	margin-top: .5rem;
+	padding-top: .75rem;
+	border-top: 1px solid var(--border-color);
+}
+
+.eg-formatset-add__hint {
+	flex: 1 1 16rem;
+}
+
+.eg-formatset-hint {
+	margin-top: .25rem;
+}
+
+/* "How buyers see it" */
+.eg-formatset-preview {
+	display: flex;
+	flex-direction: column;
+	gap: .75rem;
+	font-size: .875rem;
+}
+
+.eg-formatset-preview > p,
+.eg-formatset-preview > ol {
+	margin: 0;
+}
+
+.eg-formatset-preview__status {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+}
+
+.eg-formatset-preview__status:empty {
+	display: none;
+}
+
+.eg-formatset-preview__tabs {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.eg-formatset-preview__tabs > li {
+	display: flex;
+	align-items: flex-start;
+	gap: .625rem;
+}
+
+.eg-formatset-preview__number {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 1.375rem;
+	height: 1.375rem;
+	border-radius: 50%;
+	font-size: .75rem;
+	font-weight: 700;
+	color: var(--body-bg);
+	background-color: var(--body-color);
+}
+
+.eg-formatset-preview__text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* the default set: a dark star and a sentence, or the button which makes this one the default */
+.eg-formatset-default {
+	margin-bottom: 1rem;
+}
+
+.eg-formatset-default__line {
+	display: flex;
+	align-items: flex-start;
+	gap: .5rem;
+	margin: 0;
+}
+
+.eg-formatset-default__line > .eg-list-default {
+	width: auto;
+	height: auto;
+	margin-top: .2rem;
+}
+
+.eg-formatset-default__button {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.eg-formatset-default__button > .icon-star {
+	color: var(--secondary-color);
+}
+
+/* "Used by" */
+.eg-formatset-usedby {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+}
+
+.eg-formatset-usedby__events {
+	display: flex;
+	flex-direction: column;
+	gap: .375rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-wrap: anywhere;
+}
+
+.eg-formatset-usedby__more {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.eg-formatset-usedby__more > summary {
+	color: var(--link-color);
+	cursor: pointer;
+}
+
+.eg-formatset-usedby__more > .eg-formatset-usedby__events {
+	padding-top: .375rem;
+}
+
+/* under a coarse pointer every target is 44 px */
+@media (pointer: coarse) {
+	.eg-formatset-fallback,
+	.eg-formatset-add__label,
+	.eg-formatset-usedby a,
+	.eg-formatset-usedby summary {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The format page (admin/tmpl/imagetype/default.php): the quantity price editor
+ * (media/backend/vue/scalepriceeditor), "Used in sets" and "How buyers see it"
+ * ------------------------------------------------------------------------------------------ */
+
+.scale-price-editor {
+	display: block;
+}
+
+.eg-scaleprice {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .75rem;
+}
+
+.eg-scaleprice__table {
+	width: 100%;
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+.eg-scaleprice__table th {
+	font-size: .875rem;
+	white-space: nowrap;
+}
+
+.eg-scaleprice__table td {
+	vertical-align: middle;
+}
+
+.eg-scaleprice__quantity {
+	width: 7rem;
+}
+
+.eg-scaleprice__quantity .form-control,
+.eg-scaleprice__price .form-control {
+	text-align: end;
+}
+
+.eg-scaleprice__price {
+	width: 11rem;
+}
+
+.eg-scaleprice__base .eg-scaleprice__quantity,
+.eg-scaleprice__base .eg-scaleprice__price {
+	padding-inline-end: 1.25rem;
+	text-align: end;
+}
+
+.eg-scaleprice__base td {
+	color: var(--body-color);
+	background-color: var(--secondary-bg-subtle, var(--body-bg));
+}
+
+.eg-scaleprice__range,
+.eg-scaleprice__package {
+	white-space: nowrap;
+}
+
+.eg-scaleprice__action {
+	width: 1%;
+	text-align: end;
+}
+
+/* the inputs are named by the column on a wide screen and by their label on a phone */
+.eg-scaleprice__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* a quiet icon button which names its row (concepts/backend-design.md, "Row buttons") */
+.eg-scaleprice__remove {
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	color: var(--body-color);
+	text-decoration: none;
+}
+
+.eg-scaleprice__remove:hover,
+.eg-scaleprice__remove:focus-visible {
+	color: var(--danger-text-emphasis);
+}
+
+/* something to fix: amber, an icon and words, never the colour alone */
+.eg-scaleprice__input--fix {
+	border-color: var(--warning-border-subtle);
+	background-color: var(--warning-bg-subtle);
+}
+
+.eg-scaleprice__messages td {
+	padding-top: 0;
+}
+
+.eg-scaleprice__message {
+	display: flex;
+	gap: .375rem;
+	margin: 0;
+	font-size: .875rem;
+	color: var(--warning-text-emphasis);
+}
+
+.eg-scaleprice__message [class^="icon-"] {
+	flex: none;
+	margin-top: .2rem;
+}
+
+.eg-scaleprice__add {
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+}
+
+/* a phone: every row is a small block, the inputs side by side with their labels above them */
+@media (max-width: 575.98px) {
+	.eg-scaleprice__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.eg-scaleprice__table tbody tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+		gap: .25rem .5rem;
+		padding: .5rem 0;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.eg-scaleprice__table tbody tr.eg-scaleprice__messages {
+		display: block;
+		padding-top: 0;
+	}
+
+	.eg-scaleprice__table tbody td {
+		display: block;
+		width: auto;
+		padding: 0;
+		border: 0;
+		text-align: start;
+	}
+
+	.eg-scaleprice__table .eg-scaleprice__range,
+	.eg-scaleprice__table .eg-scaleprice__saving,
+	.eg-scaleprice__table .eg-scaleprice__package {
+		font-size: .875rem;
+		color: var(--body-color);
+		white-space: normal;
+	}
+
+	.eg-scaleprice__table .eg-scaleprice__quantity {
+		grid-area: 1 / 1;
+	}
+
+	.eg-scaleprice__table .eg-scaleprice__price {
+		grid-area: 1 / 2;
+	}
+
+	.eg-scaleprice__table .eg-scaleprice__action {
+		grid-area: 1 / 3;
+		align-self: end;
+	}
+
+	.eg-scaleprice__table .eg-scaleprice__range {
+		grid-area: 2 / 1;
+	}
+
+	.eg-scaleprice__table .eg-scaleprice__saving {
+		grid-area: 2 / 2 / 3 / 4;
+	}
+
+	.eg-scaleprice__table .eg-scaleprice__package {
+		grid-area: 3 / 1 / 4 / 4;
+	}
+
+	.eg-scaleprice__base td:empty {
+		display: none;
+	}
+
+	.eg-scaleprice__label {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip: auto;
+		font-size: .875rem;
+		white-space: normal;
+	}
+}
+
+/* "Used in sets": the sets as links, a star and the words where the format is the fallback */
+.eg-format-sets__list,
+.eg-formatgroup-formats__list {
+	display: flex;
+	flex-direction: column;
+	gap: .375rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-wrap: anywhere;
+}
+
+.eg-format-sets__fallback {
+	display: inline-flex;
+	align-items: center;
+	gap: .25rem;
+	margin-inline-start: .25rem;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+/* "How buyers see it" of the format page and the format group page */
+.eg-format-preview,
+.eg-formatgroup-preview {
+	display: flex;
+	flex-direction: column;
+	gap: .25rem;
+	font-size: .875rem;
+}
+
+.eg-format-preview > p,
+.eg-formatgroup-preview > p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.eg-format-preview__caption {
+	color: var(--secondary-color);
+}
+
+.eg-format-preview__caption:not(:first-of-type) {
+	margin-top: .5rem;
+}
+
+.eg-format-preview [data-eg-preview-footnote] {
+	margin-top: .75rem;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The format group page (admin/tmpl/imagetypegroup/default.php)
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-formatgroup-formats {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .75rem;
+}
+
+.eg-formatgroup-formats > p {
+	margin: 0;
+}
+
+/* the name wraps, its price (and an Unpublished badge) stay on its first line at the end, so the
+   prices form a column */
+.eg-formatgroup-formats__list > li {
+	display: flex;
+	align-items: baseline;
+	gap: .25rem .5rem;
+}
+
+.eg-formatgroup-formats__list > li > a {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.eg-formatgroup-formats__list > li > :not(a) {
+	white-space: nowrap;
+}
+
+.eg-formatgroup-formats__new {
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+}
+
+/* the tabs of the format dialog as text, this group's tab marked by its border and weight */
+.eg-formatgroup-preview__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .375rem;
+	margin: .25rem 0;
+	padding: 0;
+	list-style: none;
+}
+
+.eg-formatgroup-preview__tab {
+	padding: .125rem .5rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	overflow-wrap: anywhere;
+}
+
+.eg-formatgroup-preview__tab--current {
+	border-color: currentColor;
+	box-shadow: inset 0 -2px 0 currentColor;
+}
+
+@media (pointer: coarse) {
+	.eg-format-sets__list a,
+	.eg-formatgroup-formats__list a,
+	.eg-formatgroup-formats__new {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	.eg-scaleprice__remove {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+}

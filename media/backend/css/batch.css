@@ -1,0 +1,271 @@
+/**
+ * The batch run panel of the Sync Database, Thumbnail Generator and Clear Cache
+ * screens.
+ *
+ * The back end has no LESS sources and none of the --eg-* tokens of the frontend -
+ * those belong to the pages of the site. Colours here come from the variables of
+ * the administrator template, so the panel follows its light and dark mode: Atum's
+ * unprefixed variable first (`--border-color`; Atum builds Bootstrap 5 without the
+ * `bs-` prefix), then `--bs-*` and a fixed value for the upload page of the site,
+ * which loads this file too. Everything which stock Bootstrap already does - the card, the
+ * list group, the badges, the progress bar, the alert - is left to it; this file
+ * only lays out what Bootstrap has no component for.
+ */
+
+.eg-batch__intro:not(:empty) {
+    margin-bottom: 1rem;
+}
+
+/* the phases of a run, as a row of numbered steps */
+.eg-batch__phases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.eg-batch__phase {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 14rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color, var(--bs-border-color, #dee2e6));
+    border-radius: var(--border-radius, var(--bs-border-radius, 0.375rem));
+    background-color: var(--tertiary-bg, var(--bs-tertiary-bg, #f8f9fa));
+    color: var(--secondary-color, var(--bs-secondary-color, #6c757d));
+}
+
+.eg-batch__phase--active {
+    border-color: var(--primary, var(--bs-primary, #0d6efd));
+    color: var(--body-color, var(--bs-body-color, #212529));
+}
+
+.eg-batch__phase-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-weight: 700;
+}
+
+.eg-batch__phase-label {
+    flex: 1 1 auto;
+}
+
+/*
+ * The buttons of a run: separate actions side by side with a gap, not a
+ * Bootstrap `btn-group`, which is for one set of choices.
+ */
+.eg-batch__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.eg-batch__progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.eg-batch__progress .progress {
+    flex: 1 1 auto;
+}
+
+/*
+ * The bar above the list: select all/none, search, filter and order.
+ *
+ * It wraps rather than scrolls, so a narrow administrator window puts the search
+ * field under the buttons instead of pushing the order out of reach.
+ */
+.eg-batch__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.eg-batch__search {
+    flex: 1 1 12rem;
+    min-width: 8rem;
+    max-width: 24rem;
+}
+
+.eg-batch__select {
+    flex: 0 1 auto;
+    width: auto;
+}
+
+/*
+ * `<slot name="items">` of BatchRun.vue renders next to `.card-body`, not inside
+ * it, because a `list-group-flush` in a card is meant to reach both edges - that
+ * is what Bootstrap takes its side borders off for. The rows bring their own
+ * `--list-group-item-padding-x`, which is the same 1rem as the card's
+ * `--card-spacer-x`, so they already line up with the buttons above them.
+ * Everything else the slot holds - the bar, the group headings, the "nothing to
+ * do" and "no match" messages - is ordinary card content and was sitting flush
+ * against the card edge, a few pixels to the left of everything else.
+ *
+ * Atum names its Bootstrap variables without the `bs-` prefix; the `--bs-` name
+ * is the fallback for a template which does not.
+ */
+.eg-batch__items > :not(.list-group) {
+    padding-left: var(--card-spacer-x, var(--bs-card-spacer-x, 1rem));
+    padding-right: var(--card-spacer-x, var(--bs-card-spacer-x, 1rem));
+}
+
+/*
+ * The list: as many columns as the window offers.
+ *
+ * A row is one event with a checkbox, a name and a badge, and on a 1440px admin
+ * screen two thirds of its line were empty while a site with a few hundred events
+ * scrolled for pages. Bootstrap's `list-group` is itself a flex column, so the
+ * grid is declared on that same element.
+ *
+ * `min(100%, 24rem)` keeps a track from ever being wider than the list itself;
+ * plain `minmax(24rem, 1fr)` makes the list scroll sideways as soon as the panel
+ * is narrower than 24rem. Below about 700px that leaves exactly one column, which
+ * is the layout this list had all along.
+ *
+ * `auto-fit` rather than `auto-fill`: Clear Cache has four groups with a single
+ * row each, and auto-fit lets those keep the full width instead of sitting in a
+ * third of it, while the group of image folders still fills every track.
+ *
+ * No column gap on purpose - the rows bring 1rem of padding on each side, which
+ * is space enough between two columns, and the row separators stay one unbroken
+ * line across the list.
+ */
+.eg-batch__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+/* a track has to be allowed to be narrower than the longest folder name in it */
+.eg-batch__list > .eg-batch__item {
+    min-width: 0;
+}
+
+/* a folder name has no spaces to break at */
+.eg-batch__item .form-check-label {
+    overflow-wrap: anywhere;
+}
+
+/*
+ * An error is a sentence, not a word: the row which carries one takes the whole
+ * width instead of being squeezed into a third of it.
+ */
+.eg-batch__list > .eg-batch__item:has(.eg-batch__item-message) {
+    grid-column: 1 / -1;
+}
+
+/*
+ * `list-group-flush` takes the bottom border off the last child, which in a grid
+ * is the last cell of the last line and not the bottom of the list.
+ */
+.eg-batch__list > .eg-batch__item:last-child {
+    border-bottom-width: var(--list-group-border-width, var(--bs-list-group-border-width, 1px));
+}
+
+/* one row per event, file or cache entry */
+.eg-batch__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+/*
+ * How far the run has got with a row, as a wash which fills it from the left.
+ *
+ * The row is its own progress bar: there is no extra element, only the custom
+ * property BatchItem.vue writes into the style attribute, so a list of several
+ * hundred rows stays a list of several hundred rows. `--eg-batch-progress` is
+ * set by this component on itself - it is not one of the frontend's --eg-*
+ * design tokens, which are not loaded in the backend at all.
+ *
+ * The first declaration is what a browser without color-mix() keeps.
+ */
+.eg-batch__item[style*="--eg-batch-progress"] {
+    --eg-batch-fill: rgba(69, 125, 84, 0.13);
+    --eg-batch-fill: color-mix(in srgb, var(--success, #457d54) 13%, transparent);
+
+    background-image: linear-gradient(
+        to right,
+        var(--eg-batch-fill) var(--eg-batch-progress, 0%),
+        transparent var(--eg-batch-progress, 0%)
+    );
+    transition: background-image 0.2s linear;
+}
+
+/* a row which did not work is not a row which got there */
+.eg-batch__item[data-eg-batch-status="failed"] {
+    --eg-batch-fill: rgba(197, 40, 39, 0.13);
+    --eg-batch-fill: color-mix(in srgb, var(--danger, #c52827) 13%, transparent);
+}
+
+/*
+ * A row which found work for the owner - an event whose thumbnails are missing
+ * after a search - is washed in the colour of its badge across its whole width:
+ * what is missing has to be seen from across the room, not read off a second line.
+ */
+.eg-batch__item[data-eg-batch-status="warning"] {
+    --eg-batch-fill: rgba(255, 193, 7, 0.18);
+    --eg-batch-fill: color-mix(in srgb, var(--warning, #ffc107) 18%, transparent);
+
+    background-image: linear-gradient(to right, var(--eg-batch-fill), var(--eg-batch-fill));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eg-batch__item[style*="--eg-batch-progress"] {
+        transition: none;
+    }
+}
+
+.eg-batch__item-check {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+}
+
+.eg-batch__item-status {
+    flex: 0 0 auto;
+}
+
+.eg-batch__item-message {
+    flex: 1 1 100%;
+    color: var(--danger-text-emphasis, var(--bs-danger-text-emphasis, #842029));
+}
+
+.eg-batch__items[aria-busy="true"] .form-check-label {
+    color: var(--secondary-color, var(--bs-secondary-color, #6c757d));
+}
+
+/* the running state turns the icon of a row, unless that is unwelcome */
+.eg-batch__item[data-eg-batch-status="running"] .icon-refresh {
+    animation: eg-batch-spin 1.2s linear infinite;
+}
+
+@keyframes eg-batch-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eg-batch__item[data-eg-batch-status="running"] .icon-refresh {
+        animation: none;
+    }
+}
+
+/* "Tick at least one event first." - only after a click on a start button */
+.eg-batch__hint {
+    margin: .5rem 0 0;
+}

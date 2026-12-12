@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form of a watermark: one fieldset per card of tmpl/watermark/default.php. The numbers carry
+    their unit and say how addWatermark() uses them. See
+    documentation_internal/concepts/watermarks.md, "The form".
+-->
+<form name="watermark" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fieldset name="basics" label="COM_EVENTGALLERY_WATERMARK_CARD_BASICS">
+        <field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL" readonly="true"/>
+
+        <field name="name"
+               type="text"
+               label="COM_EVENTGALLERY_WATERMARK_NAME"
+               description="COM_EVENTGALLERY_WATERMARK_NAME_DESCRIPTION"
+               required="true"
+                />
+        <field name="description"
+               type="text"
+               label="COM_EVENTGALLERY_WATERMARK_DESCRIPTION"
+               description="COM_EVENTGALLERY_WATERMARK_DESCRIPTION_DESCRIPTION"
+                />
+        <field name="image"
+               type="media"
+               label="COM_EVENTGALLERY_WATERMARK_IMAGE"
+               description="COM_EVENTGALLERY_WATERMARK_IMAGE_DESCRIPTION"
+               preview="true"
+               directory=""
+               required="true"
+                />
+    </fieldset>
+
+    <fieldset name="placement" label="COM_EVENTGALLERY_WATERMARK_CARD_PLACEMENT">
+        <field name="image_position"
+               type="list"
+               label="COM_EVENTGALLERY_WATERMARK_POSITION"
+               description="COM_EVENTGALLERY_WATERMARK_POSITION_DESCRIPTION"
+               default="br"
+                >
+                <option value="tl">COM_EVENTGALLERY_WATERMARK_POSITION_TL</option>
+                <option value="tc">COM_EVENTGALLERY_WATERMARK_POSITION_TC</option>
+                <option value="tr">COM_EVENTGALLERY_WATERMARK_POSITION_TR</option>
+                <option value="ml">COM_EVENTGALLERY_WATERMARK_POSITION_ML</option>
+                <option value="mc">COM_EVENTGALLERY_WATERMARK_POSITION_MC</option>
+                <option value="mr">COM_EVENTGALLERY_WATERMARK_POSITION_MR</option>
+                <option value="bl">COM_EVENTGALLERY_WATERMARK_POSITION_BL</option>
+                <option value="bc">COM_EVENTGALLERY_WATERMARK_POSITION_BC</option>
+                <option value="br">COM_EVENTGALLERY_WATERMARK_POSITION_BR</option>
+        </field>
+        <field name="image_mode"
+               type="list"
+               label="COM_EVENTGALLERY_WATERMARK_MODE"
+               description="COM_EVENTGALLERY_WATERMARK_MODE_DESCRIPTION"
+               default="prop"
+                >
+                <option value="prop">COM_EVENTGALLERY_WATERMARK_MODE_PROPORTIONAL</option>
+                <option value="fit">COM_EVENTGALLERY_WATERMARK_MODE_FIT</option>
+                <option value="fill">COM_EVENTGALLERY_WATERMARK_MODE_FILL</option>
+        </field>
+        <field name="image_mode_prop" type="amount" suffix="%" min="1" max="100" step="1" default="20" filter="integer"
+               showon="image_mode:prop"
+               label="COM_EVENTGALLERY_WATERMARK_MODE_PROP"
+               description="COM_EVENTGALLERY_WATERMARK_MODE_PROP_DESCRIPTION"/>
+        <field name="image_margin_horizontal" type="amount" suffix="%" min="0" max="100" step="1" default="0" filter="integer"
+               showon="image_mode:prop,fit"
+               label="COM_EVENTGALLERY_WATERMARK_MARGIN_HORIZONTAL"
+               description="COM_EVENTGALLERY_WATERMARK_MARGIN_HORIZONTAL_DESCRIPTION"/>
+        <field name="image_margin_vertical" type="amount" suffix="%" min="0" max="100" step="1" default="0" filter="integer"
+               showon="image_mode:prop,fit"
+               label="COM_EVENTGALLERY_WATERMARK_MARGIN_VERTICAL"
+               description="COM_EVENTGALLERY_WATERMARK_MARGIN_VERTICAL_DESCRIPTION"/>
+        <field name="image_opacity" type="amount" suffix="%" min="0" max="100" step="1" default="50" filter="integer"
+               label="COM_EVENTGALLERY_WATERMARK_OPACITY"
+               description="COM_EVENTGALLERY_WATERMARK_OPACITY_DESCRIPTION"/>
+        <field name="image_thumbthresholdsize" type="amount" suffix="px" min="0" step="1" default="0" filter="integer"
+               label="COM_EVENTGALLERY_WATERMARK_THUMBTHRESHOLDSIZE"
+               description="COM_EVENTGALLERY_WATERMARK_THUMBTHRESHOLDSIZE_DESCRIPTION"/>
+    </fieldset>
+
+    <fieldset name="publishing" label="COM_EVENTGALLERY_WATERMARK_CARD_PUBLISHING">
+        <field name="published" type="radio" default="0" layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_WATERMARK_PUBLISHED"
+               description="COM_EVENTGALLERY_WATERMARK_PUBLISHED_DESCRIPTION">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+    </fieldset>
+</form>

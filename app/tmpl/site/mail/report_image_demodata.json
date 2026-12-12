@@ -1,0 +1,14 @@
+{
+    "sitename": "My Photo Site",
+    "report": {
+        "email": "anna@example.com",
+        "message": "I am in this picture and did not agree to it being published.\nPlease take it down.",
+        "folder": "summer-party",
+        "file": "IMG_2345.jpg",
+        "title": "Sunset at the beach",
+        "eventname": "Summer Party 2024",
+        "cid": "eg_reported_image",
+        "link": "https://www.example.com/index.php?option=com_eventgallery&view=singleimage&folder=summer-party&file=IMG_2345.jpg",
+        "backendlink": "https://www.example.com/administrator/index.php?option=com_eventgallery&view=messages"
+    }
+}

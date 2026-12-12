@@ -1,0 +1,168 @@
+/*
+ * The checkout and the order pages. The change page (payment, shipping, the address)
+ * prints eg-cards with eg-card--choice cards for the methods and eg-fields for the
+ * address; the review, the confirmation, the order page and the tracking print the data of
+ * the buyer in an eg-card, the line items as eg-cart-row cards, the status of an order as
+ * a row of labelled values and the totals as an eg-summary. What is left here is the page:
+ * the distance of the sections, the details of the chosen method, the grids of the choice
+ * and of the data, the consent and the links of the review.
+ */
+.eventgallery-change-page .eg-checkout-section,
+.eventgallery-checkout .eg-review-section,
+.eventgallery-checkout .eg-order-status-card {
+  margin-bottom: var(--eg-space-5);
+}
+
+.eventgallery-change-page fieldset,
+.eventgallery-review-page fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.eventgallery-change-page legend {
+  padding: 0;
+  float: none;
+  width: auto;
+}
+
+/* the methods: one choice card each, the details of the chosen one below its card */
+.eg-method-list {
+  display: grid;
+  gap: var(--eg-space-3);
+}
+
+.eg-method__details {
+  display: none;
+  padding-block: var(--eg-space-2) 0;
+  padding-inline: var(--eg-space-4);
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-method.is-selected .eg-method__details {
+  display: block;
+}
+
+/* the choice between one and two addresses: two cards side by side when there is room */
+.eg-choice-grid {
+  display: grid;
+  gap: var(--eg-space-3);
+}
+
+@container (min-width: 28rem) {
+  .eg-choice-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* the invitation to log in: one line of an eg-notice, the buttons below the sentence when narrow */
+.eg-checkout-login {
+  flex-wrap: wrap;
+  margin-bottom: var(--eg-space-5);
+}
+
+.eg-checkout-login .eg-notice__body {
+  flex: 1 1 16rem;
+}
+
+.eg-checkout-login__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+}
+
+/* the data of the buyer, the addresses and the payment: columns when there is room */
+.eg-review-grid,
+.address-and-payment-information {
+  display: grid;
+  gap: var(--eg-space-4);
+  grid-template-columns: ~"repeat(auto-fit, minmax(14rem, 1fr))";
+}
+
+.eg-review-grid p,
+.address-and-payment-information p {
+  margin: 0;
+}
+
+.eg-review-grid + .address-and-payment-information {
+  margin-top: var(--eg-space-5);
+}
+
+.eg-review-heading {
+  margin: 0 0 var(--eg-space-2);
+  font-size: var(--eg-text-md);
+  font-weight: var(--eg-weight-bold);
+}
+
+.eg-review-edit {
+  margin-top: var(--eg-space-3);
+}
+
+.eg-review-methods {
+  margin-top: var(--eg-space-5);
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+}
+
+/* the status of an order: the number, the date and the statuses as labelled values */
+.eg-order-status {
+  display: grid;
+  gap: var(--eg-space-4);
+  grid-template-columns: ~"repeat(auto-fit, minmax(9rem, 1fr))";
+  margin: 0;
+}
+
+.eg-order-status__label {
+  font-size: var(--eg-text-xs);
+  color: var(--eg-text-muted);
+}
+
+.eg-order-status__value {
+  margin: 0;
+  font-weight: var(--eg-weight-medium);
+}
+
+/* the line items and the totals of the review and the order pages */
+.eventgallery-checkout .cart-items {
+  display: grid;
+  gap: var(--eg-space-4);
+}
+
+.eventgallery-checkout .cart-summary {
+  margin-top: var(--eg-space-5);
+}
+
+.eg-cart-row__qty {
+  font-weight: var(--eg-weight-bold);
+}
+
+/* the consent and the links below the summary of the review */
+.eventgallery-review-page .eg-review-consent {
+  display: grid;
+  gap: var(--eg-space-3);
+  margin: var(--eg-space-5) 0;
+}
+
+.eg-review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2) var(--eg-space-4);
+  list-style: none;
+  margin: 0 0 var(--eg-space-4);
+  padding: 0;
+}
+
+.eventgallery-checkout-disclaimer-content {
+  max-width: 37.5rem;
+}
+
+/* the order page: the way back above and below */
+.eventgallery-order__nav {
+  margin: var(--eg-space-4) 0;
+}
+
+.eventgallery-orders .eg-table {
+  margin-top: var(--eg-space-4);
+}

@@ -1,0 +1,351 @@
+/*
+ * eg-tile: the one thumbnail block of every layout, module and the content plugin, and the
+ * columns of the lists it stands in.
+ *
+ * A tile has a __media box with the aspect ratio of the layout, the image filling it; a
+ * __caption strip at the bottom on the scrim gradient; __controls, the corner chips which are
+ * real buttons (__control); the __select tick of the buy mode; is-selected draws a ring the
+ * photo cannot hide; --video a play glyph; --error an icon and a text instead of an empty box.
+ *
+ * .eg-grid-columns(): repeat(auto-fill, minmax(min(100%, --eg-tile-min), 1fr)), mixed into the
+ * wrapper of every list of columns; the breakpoint editor sets --eg-columns and --eg-tile-min: 0
+ * on the list, which replaces auto-fill. Until the review of #1894 this file also drew an
+ * eg-grid with its modifiers, an eg-gallery, a duration chip, a caption on hover and a loading
+ * skeleton which no template printed.
+ */
+
+/* The smallest width of a tile per kind of list - the squares and the plain thumbnails of the
+   grid, the tiles with their text, the cards of the events and the categories -, in units of
+   the container of the list. They are the fallbacks of --eg-tile-min, which no stylesheet of
+   Event Gallery sets: a theme which sets it (on :root for every list, on a wrapper or a module
+   suffix for one) wins over them, and so does the breakpoint editor, which writes it on the
+   wrapper. Until the fix every list wrapper declared the property itself and shadowed the value
+   of a theme.
+   The numbers give, in the column of a page (the gap of 8 px): on a phone (a list of 330 to
+   400 px) two squares or plain thumbnails and one tile or card in a row, the maintainer's
+   "Größer auf dem Phone" (until then three squares and two tiles or cards); on a tablet (736 px)
+   four squares and three tiles or cards; beside the sidebar of a desktop (986 px) four squares,
+   four tiles and three cards, as before. A module in a sidebar (284 px) shows two squares and
+   one tile; its cards keep their smaller minimum and stand two in a row (events.less). */
+@eg-tile-min-squares: ~"clamp(8.5rem, 22cqi, 16rem)";
+@eg-tile-min-tiles: ~"clamp(12.5rem, 22cqi, 16rem)";
+@eg-tile-min-cards: ~"clamp(12.5rem, 26cqi, 20rem)";
+@eg-tile-min-cards-module: ~"clamp(8rem, 26cqi, 20rem)";
+
+/* The smallest width of a tile of the subcategories (categories.less), the fallback of their own
+   token --eg-subcategory-min: they stay clearly smaller than the cards of the events below them
+   whatever --eg-tile-min says - three in a row on a phone (a list of 330 to 400 px), six on a
+   tablet and beside the sidebar of a desktop (986 px; less than half an event card), two in a
+   sidebar of 284 px, at most 12rem on a wide page, where more of them stand in a row (the
+   maintainer's answer 54, "Kleine Quadrate"). */
+@eg-tile-min-subcategories: ~"clamp(6rem, 15cqi, 12rem)";
+
+/* the columns of a list: as many as --eg-tile-min (or the minimum of the kind of list) allows,
+   or the --eg-columns the breakpoint editor writes on the list wrapper (CSSRenderer); the lists
+   of the areas (tiles-list, gridlist, square-list, events, categories) mix this in */
+.eg-grid-columns(@min: @eg-tile-min-tiles) {
+  display: grid;
+  grid-template-columns: ~"repeat(var(--eg-columns, auto-fill), minmax(min(100%, var(--eg-tile-min, @{min})), 1fr))";
+}
+
+.eg-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--eg-tile-radius);
+  background: var(--eg-surface-muted);
+}
+
+/* a tile in a line of text (the image tag of the content plugin) */
+.eg-tile--inline {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+/* --eg-tile-ratio is not a token: every list sets it on its own tiles (the squares 1, a list which
+   keeps the proportions of its images the ratio of the image or auto), so a value of a theme on
+   :root or on a wrapper would reach none of them; a tile no list sizes keeps its image's proportions */
+.eg-tile__media {
+  display: block;
+  aspect-ratio: var(--eg-tile-ratio, auto);
+  width: 100%;
+  margin: 0;
+  /* clipped, so the automatic minimum size of the box does not let a tall image stretch it past the ratio */
+  overflow: hidden;
+}
+
+.eg-tile__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--eg-duration-slow) var(--eg-ease), opacity var(--eg-duration-slow) var(--eg-ease);
+}
+
+.eg-tile__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.eg-tile__link:focus-visible {
+  outline: none;
+}
+
+.eg-tile:has(.eg-tile__link:focus-visible) {
+  outline: var(--eg-focus-width) solid var(--eg-focus-color);
+  outline-offset: var(--eg-focus-offset);
+}
+
+.eg-tile__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--eg-space-5) var(--eg-space-3) var(--eg-space-2);
+  background: var(--eg-scrim-gradient);
+  color: var(--eg-on-photo);
+  font-size: var(--eg-text-sm);
+  line-height: var(--eg-leading-tight);
+  pointer-events: none;
+  margin: 0;
+}
+
+.eg-tile__caption-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: var(--eg-weight-medium);
+}
+
+.eg-tile__caption-text {
+  display: block;
+  font-size: .85em;
+  opacity: .85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eg-tile__controls {
+  position: absolute;
+  top: var(--eg-space-2);
+  inset-inline-end: var(--eg-space-2);
+  display: flex;
+  gap: var(--eg-space-1);
+  z-index: 2;
+}
+
+/* A control over a photo - a corner control of a tile, a chip of the stage of the ajax layout
+   (ajax.less): the icon in the colour over photos on the scrim, at full opacity on every
+   device, so white on it stays 6.2:1 over a white photo (A11Y-5); 44 px under a coarse
+   pointer; the focus ring white with a dark halo, which shows on a dark and a bright photo. */
+.eg-photo-chip() {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--eg-radius-sm);
+  background: var(--eg-scrim);
+  color: var(--eg-on-photo);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--eg-duration) var(--eg-ease), opacity var(--eg-duration) var(--eg-ease);
+
+  &:hover {
+    background: rgb(0 0 0 / .85);
+    color: var(--eg-on-photo);
+  }
+
+  &:focus-visible {
+    outline: var(--eg-focus-width) solid var(--eg-on-photo);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--eg-scrim);
+  }
+
+  @media (pointer: coarse) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.eg-tile__control {
+  .eg-photo-chip();
+  position: relative;
+}
+
+.eg-tile__control .eg-badge,
+.eg-tile__select .eg-badge {
+  position: absolute;
+  top: -.375rem;
+  inset-inline-end: -.375rem;
+  box-shadow: 0 0 0 2px var(--eg-on-photo);
+}
+
+.eg-tile__select {
+  position: absolute;
+  top: var(--eg-space-2);
+  inset-inline-start: var(--eg-space-2);
+  display: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 2px solid var(--eg-on-photo);
+  border-radius: 50%;
+  background: rgb(255 255 255 / .9);
+  color: transparent;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgb(0 0 0 / .35);
+  z-index: 3;
+  transition: background-color var(--eg-duration) var(--eg-ease), color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-tile__select:hover {
+  color: #5b6067;
+}
+
+/* selected: dark with the white tick and the white border in both schemes (--eg-selection-on-photo);
+   until the review of #1894 it took the accent, which the dark scheme makes light, and a selected
+   tick looked like an unselected one */
+.eg-tile__select[aria-checked="true"],
+.eg-tile__select.is-selected {
+  background: var(--eg-selection-on-photo);
+  color: var(--eg-on-photo);
+}
+
+.eg-tile__select:focus-visible {
+  outline: var(--eg-focus-width) solid var(--eg-on-photo);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--eg-scrim);
+}
+
+.eg-tile.is-selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 3px var(--eg-selection-on-photo), inset 0 0 0 5px rgb(255 255 255 / .85);
+}
+
+.eg-tile--video .eg-tile__play,
+.eg-minipage__figure--video .eg-tile__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--eg-on-photo);
+  pointer-events: none;
+}
+
+.eg-tile--video .eg-tile__play .eg-icon,
+.eg-minipage__figure--video .eg-tile__play .eg-icon {
+  width: 3rem;
+  height: 3rem;
+  background: var(--eg-scrim);
+  border-radius: 50%;
+  padding: .75rem;
+  box-sizing: border-box;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eg-tile__controls {
+    opacity: 0;
+    transition: opacity var(--eg-duration) var(--eg-ease);
+  }
+
+  .eg-tile:hover .eg-tile__controls,
+  .eg-tile:focus-within .eg-tile__controls,
+  .eventgallery-buy-mode .eg-tile__controls {
+    opacity: 1;
+  }
+
+  .eg-tile:hover .eg-tile__media img {
+    transform: scale(1.03);
+  }
+}
+
+/* the tick of 2rem a finger hits in a target of 44 px (--eg-control-height): the ::before reaches
+   past the padding box (the 2 px of the border inside it) on every side, so a tap just beside the
+   tick selects; a tap on the photo still opens the lightbox. Until the review of #1894 a tap 6 px
+   beside the tick opened the lightbox. */
+@media (pointer: coarse) {
+  .eg-tile__select {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .eg-tile__select::before {
+    content: "";
+    position: absolute;
+    inset: calc((2rem - var(--eg-control-height)) / 2 - 2px);
+  }
+}
+
+.eventgallery-buy-mode .eg-tile__select {
+  display: grid;
+}
+
+.eventgallery-buy-mode .eg-tile__control--share,
+.eventgallery-buy-mode .eg-tile__control--download {
+  display: none;
+}
+
+/* A tile with corner controls or the tick is a container (eg-tile), so the controls know how
+   wide it is. A tile narrower than 120 px has no room for its corner controls - two of 2.25rem
+   (2.75rem under a coarse pointer) with their distances, beside the tick in buy mode -, so they
+   go: the slider of a content tag on a phone, a phone's image list (a tile is often 80 to 100 px
+   wide there), the simple thumbnails of a tag (50 px by default). Share and Buy stay in the
+   lightbox, the tick and "Choose format" of the buy bar in buy mode. The controls stay in the
+   markup, because the lightbox reads its addresses from them. Until 7.0.0 the controls covered
+   most of such a tile and took most taps, or the tick covered half of the cart control, a target
+   of 14 x 44 px (axe target-size).
+   A tile as wide as its image is no container (it would be 0 px wide): the thumbnail of the grid
+   gets its width from the proportions of its image which the template prints (gridlist.less; the
+   column stands in for a thumbnail without them), content-plugin.less leaves the tile of an image
+   tag alone. :where() keeps the rule below the one of a list. */
+.eg-tile:where(:has(> .eg-tile__controls, > .eg-tile__select)) {
+  container: eg-tile / inline-size;
+}
+
+@container eg-tile (width < 120px) {
+  .eg-tile__controls {
+    display: none;
+  }
+}
+
+/* the error state of a thumbnail which did not load (ThumbnailErrors.js): the image keeps
+   its box, so the layout around it stays, and the note stands over it on the muted surface */
+.eg-tile--error .eg-tile__media {
+  position: relative;
+}
+
+.eg-tile--error .eg-tile__media img {
+  visibility: hidden;
+}
+
+.eg-tile__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--eg-space-1);
+  padding: var(--eg-space-3);
+  box-sizing: border-box;
+  background: var(--eg-surface-muted);
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-xs);
+  line-height: var(--eg-leading-tight);
+  text-align: center;
+  overflow: hidden;
+}
+
+.eg-tile__error .eg-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}

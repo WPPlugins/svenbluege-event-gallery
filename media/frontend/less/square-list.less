@@ -1,0 +1,40 @@
+/*
+ * Event - Squares: a grid of square tiles, as many columns as --eg-tile-min allows or the
+ * columns the breakpoint editor writes on the wrapper, the eg-tile cropped to the square by
+ * its aspect ratio box (no script needed for the shape). As a slider the slides are the
+ * same grid. The corners are those of every tile, --eg-tile-radius; a theme which wants
+ * square corners for the squares only sets the token on .eventgallery-square-list.
+ */
+.eventgallery-square-list {
+	container-type: inline-size;
+}
+
+.eventgallery-square-list .eventgallery-squares {
+	.eg-grid-columns(@eg-tile-min-squares);
+	gap: 2px;
+}
+
+.eventgallery-square-list .eventgallery-square {
+	position: relative;
+	min-width: 0;
+	margin: 0;
+}
+
+.eventgallery-square-list .eg-tile {
+	--eg-tile-ratio: 1;
+}
+
+.eventgallery-square-list .eg-tile__media img {
+	width: 100%;
+	height: 100%;
+}
+
+.eventgallery-square-list .eventgallery-squares > .glide {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.eventgallery-square-list .glide__slide {
+	.eg-grid-columns(@eg-tile-min-squares);
+	gap: 2px;
+}

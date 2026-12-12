@@ -1,0 +1,269 @@
+/*
+ * eg-format: a format of the format dialogs - the name and the price in the head, the
+ * description, the scale prices, a hint, and the quantity (an eg-qty) in the foot.
+ * is-unavailable marks a format which not every image of a selection offers, with the
+ * images it misses in __unavailable. eg-formats is the list of one group (a tabpanel of
+ * eg-tabs) with the description of the group and the VAT note. eg-scale are the scale prices
+ * of a format (imageset/scaleprice/*): the tiers as tiles (__tiers, __tier), the packages as
+ * rows (__packs, __pack), where the cart stands (__progress with __status and the __bar) and
+ * what counts (__note); behind *All tiers* of a cart row as well.
+ */
+.eg-formats {
+  display: grid;
+  gap: var(--eg-space-3);
+}
+
+.eg-formats__desc {
+  margin: 0;
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-formats__note {
+  margin: 0;
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-xs);
+}
+
+.eg-format {
+  display: grid;
+  gap: var(--eg-space-2);
+  padding: var(--eg-space-3) var(--eg-space-4);
+  border: 1px solid var(--eg-border);
+  border-radius: var(--eg-radius-md);
+  background: var(--eg-surface);
+  color: var(--eg-text);
+}
+
+.eg-format.is-unavailable {
+  background: var(--eg-surface-muted);
+  border-style: dashed;
+  color: var(--eg-text-muted);
+}
+
+.eg-format__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--eg-space-3);
+  align-items: baseline;
+}
+
+.eg-format__title {
+  font-weight: var(--eg-weight-bold);
+}
+
+.eg-format__price {
+  font-weight: var(--eg-weight-bold);
+  font-size: var(--eg-text-lg);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "per item" or "single" below the price of a format with scale prices */
+.eg-format__price-note {
+  display: block;
+  text-align: end;
+  font-size: var(--eg-text-xs);
+  font-weight: var(--eg-weight-medium);
+  color: var(--eg-text-muted);
+}
+
+.eg-format__desc {
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-format__hint {
+  font-size: var(--eg-text-sm);
+  font-weight: var(--eg-weight-medium);
+}
+
+.eg-format__unavailable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--eg-space-1);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-format__unavailable-thumb {
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+  border-radius: var(--eg-radius-xs);
+}
+
+.eg-format__unavailable-more {
+  font-weight: var(--eg-weight-bold);
+}
+
+.eg-format__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--eg-space-3);
+}
+
+/*
+ * The scale prices (the maintainer's answer 48, variant A). The tier which applies and the
+ * packages the cart uses carry aria-current="true": a 2 px ink frame (the second pixel an inset
+ * shadow, so nothing moves) on the muted surface, the range in the text colour. The numbers keep
+ * their width (tabular figures), the saving is the success colour.
+ */
+.eg-scale {
+  display: grid;
+  gap: var(--eg-space-2);
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+
+.eg-scale__tiers,
+.eg-scale__packs {
+  display: grid;
+  gap: .375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* as many tiles in a row as fit, at least 4.5rem each: four on a phone */
+.eg-scale__tiers {
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+}
+
+.eg-scale__tier,
+.eg-scale__pack {
+  --eg-scale-range-color: var(--eg-text-muted);
+  --eg-scale-range-weight: var(--eg-weight-normal);
+  border: 1px solid var(--eg-border);
+  border-radius: var(--eg-radius-sm);
+  background: var(--eg-surface);
+  line-height: var(--eg-leading-tight);
+}
+
+.eg-scale__tier[aria-current="true"],
+.eg-scale__pack[aria-current="true"] {
+  --eg-scale-range-color: var(--eg-text);
+  --eg-scale-range-weight: var(--eg-weight-bold);
+  border-color: var(--eg-accent);
+  box-shadow: inset 0 0 0 1px var(--eg-accent);
+  background: var(--eg-surface-muted);
+}
+
+/* the range, the price and the saving; an empty saving keeps its line, so the tiles of a row
+   stay as high as each other */
+.eg-scale__tier {
+  display: grid;
+  grid-template-rows: auto auto minmax(1.25em, auto);
+  justify-items: center;
+  gap: .125rem;
+  padding: .375rem var(--eg-space-1);
+  text-align: center;
+}
+
+.eg-scale__qty {
+  font-size: var(--eg-text-xs);
+  font-weight: var(--eg-scale-range-weight);
+  color: var(--eg-scale-range-color);
+}
+
+.eg-scale__price {
+  font-size: var(--eg-text-sm);
+  font-weight: var(--eg-weight-bold);
+}
+
+.eg-scale__saving {
+  font-size: var(--eg-text-xs);
+  font-weight: var(--eg-weight-bold);
+  color: var(--eg-success);
+  white-space: nowrap;
+}
+
+/* the price of the packages of the cart keeps its currency beside it */
+.eg-scale__total {
+  white-space: nowrap;
+}
+
+.eg-scale__pack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .125rem var(--eg-space-3);
+  padding: .4375rem var(--eg-space-3);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-scale__pack-name {
+  white-space: nowrap;
+}
+
+.eg-scale__pack-unit {
+  font-size: var(--eg-text-xs);
+  color: var(--eg-text-muted);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.eg-scale__further,
+.eg-scale__status {
+  margin: 0;
+  font-size: var(--eg-text-sm);
+}
+
+.eg-scale__further,
+.eg-scale__count,
+.eg-scale__note {
+  color: var(--eg-text-muted);
+}
+
+.eg-scale__progress {
+  display: grid;
+  gap: var(--eg-space-1);
+}
+
+/* the way from the tier to the next one; the sentence above says it, the bar only shows it */
+.eg-scale__bar {
+  display: block;
+  height: .375rem;
+  border-radius: var(--eg-radius-pill);
+  background: var(--eg-border);
+  overflow: hidden;
+}
+
+.eg-scale__fill {
+  display: block;
+  width: var(--eg-scale-progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--eg-accent);
+}
+
+.eg-scale__note {
+  margin: 0;
+  font-size: var(--eg-text-xs);
+}
+
+/* a narrow format (a phone): the price of a tile one step smaller, so "10.00 EUR" stays on one
+   line in a quarter of the row, and every package the name above its price per item */
+@container (max-width: 22rem) {
+  .eg-scale__price {
+    font-size: var(--eg-text-xs);
+  }
+
+  .eg-scale__pack {
+    display: grid;
+  }
+
+  .eg-scale__pack-unit {
+    text-align: start;
+  }
+}
+
+/* the room of the progress while the cart has none of the format (imageset/scaleprice/progress): the
+   sentence and the bar of one item, invisible, so the formats below stay where they are when the
+   first item goes into the cart (the maintainer's answer 78) */
+.eg-scale__progress--empty {
+  visibility: hidden;
+}

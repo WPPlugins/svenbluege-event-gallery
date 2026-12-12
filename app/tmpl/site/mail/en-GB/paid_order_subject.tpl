@@ -1,0 +1,1 @@
+We received the payment for your order {$data->order->documentnumber}

@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form of a promotion (tmpl/promotion/default.php): one fieldset per card. Main column: the
+    basics, the discount rules, the condition rules, the codes. Right column: publishing and the
+    validity, how it combines with other promotions, the limits of the whole promotion. See
+    documentation_internal/concepts/promotions.md, "The form".
+-->
+<form name="promotion">
+    <fieldset name="basics" label="COM_EVENTGALLERY_PROMOTION_CARD_BASICS"
+              addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+        <field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL"
+               readonly="true" class="readonly"
+               description="JGLOBAL_FIELD_ID_DESC"/>
+
+        <field name="name"
+               type="text"
+               label="COM_EVENTGALLERY_PROMOTION_NAME"
+               description="COM_EVENTGALLERY_PROMOTION_NAME_DESCRIPTION"
+               placeholder="COM_EVENTGALLERY_PROMOTION_NAME_PLACEHOLDER"
+               required="true"
+        />
+
+        <field name="displayname"
+               type="localizabletext"
+               label="COM_EVENTGALLERY_PROMOTION_DISPLAYNAME"
+               description="COM_EVENTGALLERY_PROMOTION_DISPLAYNAME_DESCRIPTION"
+               placeholder="COM_EVENTGALLERY_PROMOTION_DISPLAYNAME_PLACEHOLDER"
+               required="true"
+        />
+
+        <field name="description"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_PROMOTION_DESCRIPTION"
+               description="COM_EVENTGALLERY_PROMOTION_DESCRIPTION_DESCRIPTION"
+        />
+    </fieldset>
+
+    <fieldset name="codes" label="COM_EVENTGALLERY_PROMOTION_FIELDSET_CODES_LABEL"
+              description="COM_EVENTGALLERY_PROMOTION_FIELDSET_CODES_DESC">
+
+        <field name="codes"
+               type="subform"
+               multiple="true"
+               layout="joomla.form.field.subform.repeatable"
+               buttons="add,remove"
+               label="COM_EVENTGALLERY_PROMOTION_CODES"
+               description="COM_EVENTGALLERY_PROMOTION_CODES_DESCRIPTION">
+            <form>
+                <field name="code"
+                       type="text"
+                       label="COM_EVENTGALLERY_PROMOTION_CODE"
+                       hint="COM_EVENTGALLERY_PROMOTION_CODE_PLACEHOLDER"/>
+
+                <field name="published" type="list" default="1"
+                       label="COM_EVENTGALLERY_PROMOTION_CODE_PUBLISHED">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+                <field name="maxredemptions"
+                       type="number"
+                       min="0"
+                       step="1"
+                       default="0"
+                       label="COM_EVENTGALLERY_PROMOTION_CODE_MAXREDEMPTIONS"/>
+
+                <field name="maxredemptionsperuser"
+                       type="number"
+                       min="0"
+                       step="1"
+                       default="0"
+                       label="COM_EVENTGALLERY_PROMOTION_CODE_MAXREDEMPTIONSPERUSER"/>
+
+                <field name="redemptioncount"
+                       type="number"
+                       min="0"
+                       step="1"
+                       default="0"
+                       label="COM_EVENTGALLERY_PROMOTION_CODE_REDEMPTIONCOUNT"/>
+            </form>
+        </field>
+
+        <field name="codes_bulk"
+               type="textarea"
+               rows="8"
+               label="COM_EVENTGALLERY_PROMOTION_CODES_BULK"
+               description="COM_EVENTGALLERY_PROMOTION_CODES_BULK_DESCRIPTION"
+        />
+
+        <field name="codes_bulk_maxredemptions"
+               type="number"
+               min="0"
+               step="1"
+               default="1"
+               label="COM_EVENTGALLERY_PROMOTION_CODES_BULK_MAXREDEMPTIONS"
+               description="COM_EVENTGALLERY_PROMOTION_CODES_BULK_MAXREDEMPTIONS_DESCRIPTION"
+        />
+    </fieldset>
+
+    <fieldset name="discounts" label="COM_EVENTGALLERY_PROMOTION_FIELDSET_DISCOUNTS_LABEL"
+              description="COM_EVENTGALLERY_PROMOTION_FIELDSET_DISCOUNTS_DESC">
+
+        <field name="discountrules"
+               type="subform"
+               multiple="true"
+               layout="joomla.form.field.subform.repeatable"
+               buttons="add,remove"
+               label="COM_EVENTGALLERY_PROMOTION_DISCOUNTRULES"
+               description="COM_EVENTGALLERY_PROMOTION_DISCOUNTRULES_DESCRIPTION">
+            <form>
+                <field name="type"
+                       type="list"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_TYPE"
+                       default="cart.percent">
+                    <option value="cart.percent">COM_EVENTGALLERY_PROMOTION_DISCOUNT_CART_PERCENT</option>
+                    <option value="cart.fixed">COM_EVENTGALLERY_PROMOTION_DISCOUNT_CART_FIXED</option>
+                    <option value="imagetype.percent">COM_EVENTGALLERY_PROMOTION_DISCOUNT_IMAGETYPE_PERCENT</option>
+                    <option value="imagetype.fixed">COM_EVENTGALLERY_PROMOTION_DISCOUNT_IMAGETYPE_FIXED</option>
+                    <option value="shipping.free">COM_EVENTGALLERY_PROMOTION_DISCOUNT_FREE_SHIPPING</option>
+                </field>
+
+                <field name="percent"
+                       type="number"
+                       step="0.01"
+                       min="0"
+                       max="100"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_PERCENT"
+                       showon="type:cart.percent,imagetype.percent"/>
+
+                <field name="amount"
+                       type="number"
+                       step="0.01"
+                       min="0"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_AMOUNT"
+                       showon="type:cart.fixed,imagetype.fixed"/>
+
+                <field name="maxdiscount"
+                       type="number"
+                       step="0.01"
+                       min="0"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_MAXDISCOUNT"
+                       showon="type:cart.percent,imagetype.percent"/>
+
+                <field name="imagetypeid"
+                       type="sql"
+                       multiple="true"
+                       query="SELECT id, name FROM #__eventgallery_imagetype ORDER BY name"
+                       key_field="id"
+                       value_field="name"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_IMAGETYPE"
+                       showon="type:imagetype.percent,imagetype.fixed"/>
+
+                <field name="imagetypegroupid"
+                       type="sql"
+                       multiple="true"
+                       query="SELECT id, name FROM #__eventgallery_imagetypegroup ORDER BY name"
+                       key_field="id"
+                       value_field="name"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_IMAGETYPEGROUP"
+                       showon="type:imagetype.percent,imagetype.fixed"/>
+            </form>
+        </field>
+    </fieldset>
+
+    <fieldset name="conditions" label="COM_EVENTGALLERY_PROMOTION_FIELDSET_CONDITIONS_LABEL"
+              description="COM_EVENTGALLERY_PROMOTION_FIELDSET_CONDITIONS_DESC">
+
+        <field name="conditionoperator"
+               type="list"
+               default="AND"
+               label="COM_EVENTGALLERY_PROMOTION_CONDITIONOPERATOR"
+               description="COM_EVENTGALLERY_PROMOTION_CONDITIONOPERATOR_DESCRIPTION">
+            <option value="AND">COM_EVENTGALLERY_PROMOTION_CONDITIONOPERATOR_AND</option>
+            <option value="OR">COM_EVENTGALLERY_PROMOTION_CONDITIONOPERATOR_OR</option>
+        </field>
+
+        <field name="conditionrules"
+               type="subform"
+               multiple="true"
+               layout="joomla.form.field.subform.repeatable"
+               buttons="add,remove"
+               label="COM_EVENTGALLERY_PROMOTION_CONDITIONRULES"
+               description="COM_EVENTGALLERY_PROMOTION_CONDITIONRULES_DESCRIPTION">
+            <form>
+                <field name="type"
+                       type="list"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_TYPE"
+                       default="cart.subtotal">
+                    <option value="cart.subtotal">COM_EVENTGALLERY_PROMOTION_CONDITION_CART_SUBTOTAL</option>
+                    <option value="cart.itemcount">COM_EVENTGALLERY_PROMOTION_CONDITION_CART_ITEMCOUNT</option>
+                    <option value="cart.lineitemcount">COM_EVENTGALLERY_PROMOTION_CONDITION_CART_LINEITEMCOUNT</option>
+                    <option value="cart.containsimagetype">COM_EVENTGALLERY_PROMOTION_CONDITION_CONTAINS_IMAGETYPE</option>
+                    <option value="cart.imagetype.quantity">COM_EVENTGALLERY_PROMOTION_CONDITION_IMAGETYPE_QUANTITY</option>
+                    <option value="cart.imagetype.subtotal">COM_EVENTGALLERY_PROMOTION_CONDITION_IMAGETYPE_SUBTOTAL</option>
+                    <option value="cart.imagetypegroup.quantity">COM_EVENTGALLERY_PROMOTION_CONDITION_IMAGETYPEGROUP_QUANTITY</option>
+                    <option value="cart.baskettype">COM_EVENTGALLERY_PROMOTION_CONDITION_BASKETTYPE</option>
+                    <option value="cart.folder">COM_EVENTGALLERY_PROMOTION_CONDITION_FOLDER</option>
+                    <option value="customer.usergroup">COM_EVENTGALLERY_PROMOTION_CONDITION_USERGROUP</option>
+                </field>
+
+                <field name="imagetypeid"
+                       type="sql"
+                       multiple="true"
+                       query="SELECT id, name FROM #__eventgallery_imagetype ORDER BY name"
+                       key_field="id"
+                       value_field="name"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_IMAGETYPE"
+                       showon="type:cart.containsimagetype,cart.imagetype.quantity,cart.imagetype.subtotal"/>
+
+                <field name="imagetypegroupid"
+                       type="sql"
+                       multiple="true"
+                       query="SELECT id, name FROM #__eventgallery_imagetypegroup ORDER BY name"
+                       key_field="id"
+                       value_field="name"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_IMAGETYPEGROUP"
+                       showon="type:cart.imagetypegroup.quantity"/>
+
+                <field name="baskettype"
+                       type="list"
+                       multiple="true"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_BASKETTYPE"
+                       showon="type:cart.baskettype">
+                    <option value="DIGITAL">COM_EVENTGALLERY_PROMOTION_BASKETTYPE_DIGITAL</option>
+                    <option value="PHYSICAL">COM_EVENTGALLERY_PROMOTION_BASKETTYPE_PHYSICAL</option>
+                    <option value="MIXED">COM_EVENTGALLERY_PROMOTION_BASKETTYPE_MIXED</option>
+                </field>
+
+                <field name="folder"
+                       type="text"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_FOLDER"
+                       description="COM_EVENTGALLERY_PROMOTION_RULE_FOLDER_DESCRIPTION"
+                       showon="type:cart.folder"/>
+
+                <field name="mode"
+                       type="list"
+                       default="contains"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_FOLDERMODE"
+                       showon="type:cart.folder">
+                    <option value="contains">COM_EVENTGALLERY_PROMOTION_RULE_FOLDERMODE_CONTAINS</option>
+                    <option value="only">COM_EVENTGALLERY_PROMOTION_RULE_FOLDERMODE_ONLY</option>
+                </field>
+
+                <field name="usergroupid"
+                       type="usergrouplist"
+                       multiple="true"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_USERGROUP"
+                       showon="type:customer.usergroup"/>
+
+                <field name="operator"
+                       type="list"
+                       default="&gt;="
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_OPERATOR"
+                       showon="type:cart.subtotal,cart.itemcount,cart.lineitemcount,cart.imagetype.quantity,cart.imagetype.subtotal,cart.imagetypegroup.quantity">
+                    <option value="&gt;=">COM_EVENTGALLERY_PROMOTION_OPERATOR_GTE</option>
+                    <option value="&gt;">COM_EVENTGALLERY_PROMOTION_OPERATOR_GT</option>
+                    <option value="&lt;=">COM_EVENTGALLERY_PROMOTION_OPERATOR_LTE</option>
+                    <option value="&lt;">COM_EVENTGALLERY_PROMOTION_OPERATOR_LT</option>
+                    <option value="==">COM_EVENTGALLERY_PROMOTION_OPERATOR_EQ</option>
+                    <option value="!=">COM_EVENTGALLERY_PROMOTION_OPERATOR_NEQ</option>
+                </field>
+
+                <field name="value"
+                       type="number"
+                       step="0.01"
+                       label="COM_EVENTGALLERY_PROMOTION_RULE_VALUE"
+                       showon="type:cart.subtotal,cart.itemcount,cart.lineitemcount,cart.imagetype.quantity,cart.imagetype.subtotal,cart.imagetypegroup.quantity"/>
+            </form>
+        </field>
+    </fieldset>
+
+    <fieldset name="publishing" label="COM_EVENTGALLERY_PROMOTION_CARD_PUBLISHING">
+        <field name="published" type="radio" default="0"
+               label="JPUBLISHED"
+               description="COM_EVENTGALLERY_PROMOTION_PUBLISHED_DESCRIPTION"
+               layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="validfrom"
+               type="calendar"
+               translateformat="true"
+               showtime="true"
+               filter="user_utc"
+               label="COM_EVENTGALLERY_PROMOTION_VALIDFROM"
+               description="COM_EVENTGALLERY_PROMOTION_VALIDFROM_DESCRIPTION"
+        />
+
+        <field name="validto"
+               type="calendar"
+               translateformat="true"
+               showtime="true"
+               filter="user_utc"
+               label="COM_EVENTGALLERY_PROMOTION_VALIDTO"
+               description="COM_EVENTGALLERY_PROMOTION_VALIDTO_DESCRIPTION"
+        />
+    </fieldset>
+
+    <fieldset name="combining" label="COM_EVENTGALLERY_PROMOTION_CARD_COMBINING">
+        <field name="exclusive" type="radio" default="0"
+               label="COM_EVENTGALLERY_PROMOTION_EXCLUSIVE"
+               description="COM_EVENTGALLERY_PROMOTION_EXCLUSIVE_DESCRIPTION"
+               layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="priority"
+               type="number"
+               step="1"
+               default="0"
+               label="COM_EVENTGALLERY_PROMOTION_PRIORITY"
+               description="COM_EVENTGALLERY_PROMOTION_PRIORITY_DESCRIPTION"
+        />
+    </fieldset>
+
+    <fieldset name="limits" label="COM_EVENTGALLERY_PROMOTION_FIELDSET_LIMITS_LABEL"
+              description="COM_EVENTGALLERY_PROMOTION_FIELDSET_LIMITS_DESC">
+        <field name="maxredemptions"
+               type="number"
+               min="0"
+               step="1"
+               default="0"
+               label="COM_EVENTGALLERY_PROMOTION_MAXREDEMPTIONS"
+               description="COM_EVENTGALLERY_PROMOTION_MAXREDEMPTIONS_DESCRIPTION"
+        />
+
+        <field name="maxredemptionsperuser"
+               type="number"
+               min="0"
+               step="1"
+               default="0"
+               label="COM_EVENTGALLERY_PROMOTION_MAXREDEMPTIONSPERUSER"
+               description="COM_EVENTGALLERY_PROMOTION_MAXREDEMPTIONSPERUSER_DESCRIPTION"
+        />
+
+        <field name="redemptioncount"
+               type="number"
+               min="0"
+               step="1"
+               default="0"
+               label="COM_EVENTGALLERY_PROMOTION_REDEMPTIONCOUNT"
+               description="COM_EVENTGALLERY_PROMOTION_REDEMPTIONCOUNT_DESCRIPTION"
+        />
+    </fieldset>
+</form>

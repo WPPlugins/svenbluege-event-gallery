@@ -1,0 +1,146 @@
+/* The simple thumbnails of an event tag of the content plugin (plugins/content/eventgallery/tmpl/event.php,
+   {eventgallery event='...' mode=thumbnails}): eg-tiles of one width in a wrapping row, the images cropped to
+   one aspect ratio or in their own. The width and the ratio of a tag come as custom properties on its
+   element, --eg-plg-thumb-width (50px without one) and --eg-plg-thumb-ratio (none for the own
+   aspect ratio). Until 7.0 every tag wrote these rules into an inline <style> block of its own, and
+   the tiles floated: thumbnails of different heights snagged on each other and left holes, and a
+   width above the column made the page scroll sideways on a phone. */
+/* A tag of the images of an event takes the place of its paragraph (Eventgallery::replaceTag()), so
+   it leaves the space below itself which the paragraph left: 1rem, the bottom margin of a paragraph
+   in Cassiopeia and Bootstrap. Without it the text after the tag touched the thumbnails. */
+.plg-eventgallery-event,
+.plg-eventgallery-list {
+    margin-block-end: var(--eg-space-4);
+}
+
+.plg-eventgallery-event {
+    .thumbnails {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--eg-gap);
+    }
+
+    /* a slider: the script moves the tiles into the slides of Glide, which takes the whole row,
+       and every slide is the same wrapping row (ElementSize counts the gap) */
+    .thumbnails > .glide {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .glide__slide {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--eg-gap);
+    }
+
+    /* never wider than the column; like every tile with controls a container, which hides them
+       below 120 px (components/tile.less): at the default width of 50 px the share control covered
+       half of the image and took most taps */
+    .eg-tile {
+        --eg-tile-ratio: var(--eg-plg-thumb-ratio, auto);
+        flex: none;
+        width: min(var(--eg-plg-thumb-width, 50px), 100%);
+    }
+
+    .eg-tile__media img {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* The image of an image tag (plugins/content/eventgallery/tmpl/image.php): one img in every mode,
+   in the width of the tag (its width attribute, or --eg-plg-thumb-width on the tile of a linked
+   image) and never wider than the column; the height follows from the width and height attributes,
+   so the box is there before the file arrives. A cropped image is a square in every mode. Until
+   7.0.0 a linked image had no box until its file arrived (the media of the inline tile was as wide
+   as its content, the image as wide as the media), every linked image was cut to 3:2 by the ratio
+   of the tile, and a cropped image without a link kept its own proportions. */
+.eg-plg-img {
+    max-width: 100%;
+    height: auto;
+}
+
+.eg-plg-img--square {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* the tile of a linked image is as wide as the tag says, or as its image: no container (its hidden
+   controls would make it one, components/tile.less, and a container without a width of its own is
+   0 px wide) */
+.eg-tile--inline {
+    width: var(--eg-plg-thumb-width, auto);
+    container-type: normal;
+}
+
+.eg-tile--inline .eg-tile__media {
+    aspect-ratio: auto;
+}
+
+.eg-tile--inline .eg-tile__media img {
+    height: auto;
+}
+
+/* The locked placeholder of a tag whose event is protected (plugins/content/eventgallery/tmpl/locked.php):
+   in place of the images of an event tag and of the image of an image tag, the same for every
+   visitor (the maintainer's answer 67). One link to the page of the event - the lock, "Protected
+   gallery" in the bold weight and the sentence below it in the muted small text - in a dashed
+   frame on the muted surface, the look of an empty state (components/empty.less) in the size of a
+   line: it stays in the paragraph of its tag, never wider than the column, and its words wrap. The
+   focus ring is the one of the system (base.less). Where the platform has no page of an event yet
+   (the WordPress plugin before its event pages) the placeholder is a span with the lock and the
+   two words, and nothing answers the pointer: only the link does. */
+.eg-plg-locked {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--eg-space-3);
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: var(--eg-space-3) var(--eg-space-4);
+    border: 1px dashed var(--eg-border-strong);
+    border-radius: var(--eg-radius-md);
+    background: var(--eg-surface-muted);
+    color: var(--eg-text);
+    line-height: var(--eg-leading-tight);
+    text-decoration: none;
+    vertical-align: middle;
+    transition: border-color var(--eg-duration) var(--eg-ease);
+}
+
+a.eg-plg-locked {
+    &:hover,
+    &:focus-visible {
+        border-color: var(--eg-accent);
+        color: var(--eg-text);
+        text-decoration: none;
+    }
+
+    &:hover .eg-plg-locked__title,
+    &:focus-visible .eg-plg-locked__title {
+        text-decoration: underline;
+    }
+}
+
+.eg-plg-locked__icon {
+    color: var(--eg-text-muted);
+}
+
+.eg-plg-locked__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--eg-space-1);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.eg-plg-locked__title {
+    color: var(--eg-text);
+    font-weight: var(--eg-weight-bold);
+}
+
+.eg-plg-locked__note {
+    color: var(--eg-text-muted);
+    font-size: var(--eg-text-sm);
+}

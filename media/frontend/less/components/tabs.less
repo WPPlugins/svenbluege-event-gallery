@@ -1,0 +1,62 @@
+/*
+ * eg-tabs: a tablist (role="tablist") of eg-tabs__tab buttons (role="tab", aria-selected),
+ * 44 px high, scrolling sideways when the container is narrow.
+ */
+.eg-tabs {
+  display: flex;
+  gap: var(--eg-space-4);
+  border-bottom: 1px solid var(--eg-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eg-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--eg-control-height);
+  padding: 0 var(--eg-space-1);
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-weight: var(--eg-weight-medium);
+  color: var(--eg-text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--eg-duration) var(--eg-ease), border-color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-tabs__tab:hover {
+  color: var(--eg-text);
+}
+
+.eg-tabs__tab[aria-selected="true"],
+.eg-tabs__tab.active {
+  color: var(--eg-text);
+  border-bottom-color: var(--eg-accent);
+}
+
+.eg-tabs__tab .eg-badge {
+  margin-inline-start: var(--eg-space-2);
+}
+
+/* the tabs at the top of a scrolling dialog body stay in view while the panel scrolls;
+   the padding of the body (--eg-dialog-pad) is taken over so nothing shows above them.
+   Only when the tabs are the first element of the body do they pull themselves into its
+   top padding; below a notice of the dialog for several images they start below it. */
+.eg-tabs--sticky {
+  position: sticky;
+  top: calc(-1 * var(--eg-dialog-pad, 0px));
+  z-index: 1;
+  margin-bottom: var(--eg-space-4);
+  padding-top: var(--eg-dialog-pad, 0px);
+  background: var(--eg-surface-raised);
+}
+
+.eg-tabs--sticky:first-child {
+  margin-top: calc(-1 * var(--eg-dialog-pad, 0px));
+}

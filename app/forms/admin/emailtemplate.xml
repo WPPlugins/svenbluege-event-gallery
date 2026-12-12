@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form of an email template (tmpl/emailtemplate/default.php): one fieldset per card - which mail
+    and language the template is for; its content; whether it is sent. See
+    documentation_internal/concepts/mails.md, "The back end".
+-->
+<form name="emailtemplate" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fieldset name="basics" label="COM_EVENTGALLERY_EMAILTEMPLATE_CARD_BASICS">
+        <field name="id"
+               type="hidden"
+               default="0"
+               label="JGLOBAL_FIELD_ID_LABEL"
+               readonly="true"
+        />
+        <field name="key"
+               type="emailtemplatekeys"
+               inputtype="select"
+               label="COM_EVENTGALLERY_EMAILTEMPLATE_KEY"
+               description="COM_EVENTGALLERY_EMAILTEMPLATE_KEY_DESCRIPTION"
+               required="true"
+        />
+        <field name="language" type="language" client="site" default="*" label="COM_EVENTGALLERY_EMAILTEMPLATE_LANGUAGE" description="COM_EVENTGALLERY_EMAILTEMPLATE_LANGUAGE_DESCRIPTION">
+            <option value="*">JALL</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="content" label="COM_EVENTGALLERY_EMAILTEMPLATE_CARD_CONTENT">
+        <field name="subject"
+               type="textarea"
+               label="COM_EVENTGALLERY_EMAILTEMPLATE_SUBJECT"
+               description="COM_EVENTGALLERY_EMAILTEMPLATE_SUBJECT_DESCRIPTION"
+               required="false"
+               filter="\Joomla\CMS\Component\ComponentHelper::filterText"
+               rows="3"
+               cols="160"
+        />
+        <field name="body"
+               type="textarea"
+               label="COM_EVENTGALLERY_EMAILTEMPLATE_BODY"
+               description="COM_EVENTGALLERY_EMAILTEMPLATE_BODY_DESCRIPTION"
+               required="false"
+               filter="\Joomla\CMS\Component\ComponentHelper::filterText"
+               buttons="true"
+               rows="20"
+               cols="160"
+        />
+        <!-- fileFilter picks the files of the folder; "filter" filters the value and let every
+             file of images/ into the list, index.html and pictures included. No "Do not use"
+             option: removing every file from the fancy select sends none, and
+             EmailtemplateModel::save() stores that as no attachment. -->
+        <field name="attachments"
+               type="filelist"
+               label="COM_EVENTGALLERY_EMAILTEMPLATE_ATTACHMENT"
+               description="COM_EVENTGALLERY_EMAILTEMPLATE_ATTACHMENT_DESCRIPTION"
+               directory="images"
+               fileFilter="\.pdf$"
+               multiple="true"
+               hide_default="true"
+               hide_none="true"
+               layout="joomla.form.field.list-fancy-select"
+        />
+    </fieldset>
+
+    <fieldset name="publishing" label="COM_EVENTGALLERY_EMAILTEMPLATE_CARD_PUBLISHING">
+        <field name="published" type="radio" default="0" label="COM_EVENTGALLERY_EMAILTEMPLATE_PUBLISHED" description="COM_EVENTGALLERY_EMAILTEMPLATE_PUBLISHED_DESCRIPTION"
+               layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+</form>

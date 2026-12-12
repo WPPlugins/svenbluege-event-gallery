@@ -1,0 +1,176 @@
+/*
+ * The page Design (admin/tmpl/design/default.php, backend/vue/designeditor): the panel of the
+ * presets, sliders and tokens beside the frame of the sample page, the actions below.
+ */
+.eg-design-app {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    grid-template-areas: "panel preview" "footer footer";
+    gap: 1rem 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 62rem) {
+    .eg-design-app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "panel" "preview" "footer";
+    }
+}
+
+.eg-design-app__panel {
+    grid-area: panel;
+    display: grid;
+    gap: 1rem;
+}
+
+.eg-design-app__section {
+    background: var(--body-bg, #fff);
+    border: 1px solid var(--border-color, #dfe3e7);
+    border-radius: .5rem;
+    padding: 1rem;
+}
+
+.eg-design-app__heading {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 .5rem;
+}
+
+.eg-design-app__expert > summary {
+    cursor: pointer;
+}
+
+.eg-design-app__presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: .5rem;
+}
+
+.eg-design-app__preset {
+    display: grid;
+    gap: .375rem;
+    padding: .5rem;
+    font-size: .8125rem;
+    font-weight: 600;
+    text-align: start;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--border-color, #dfe3e7);
+    border-radius: .375rem;
+}
+
+.eg-design-app__preset[aria-pressed="true"] {
+    border-color: var(--btn-primary-bg, #2a69b8);
+    box-shadow: inset 0 0 0 1px var(--btn-primary-bg, #2a69b8);
+}
+
+.eg-design-app__swatch {
+    display: flex;
+    height: 1.5rem;
+    border-radius: .25rem;
+    overflow: hidden;
+    border: 1px solid var(--border-color, #dfe3e7);
+}
+
+.eg-design-app__swatch > span {
+    flex: 1;
+}
+
+.eg-design-app__slider + .eg-design-app__slider {
+    margin-top: .75rem;
+}
+
+.eg-design-app__value {
+    font-weight: 400;
+    opacity: .75;
+}
+
+.eg-design-app__inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.eg-design-app__group {
+    font-size: .875rem;
+    font-weight: 600;
+    margin: 1rem 0 .5rem;
+}
+
+.eg-design-app__token {
+    display: grid;
+    gap: .25rem;
+    margin-bottom: .75rem;
+}
+
+.eg-design-app__token-head {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    min-width: 0;
+}
+
+.eg-design-app__text {
+    width: 7.5rem;
+}
+
+.eg-design-app__preview {
+    grid-area: preview;
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    gap: .5rem;
+}
+
+.eg-design-app__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.eg-design-app__frame {
+    border: 1px solid var(--border-color, #dfe3e7);
+    border-radius: .5rem;
+    overflow: hidden;
+}
+
+.eg-design-app__frame iframe {
+    display: block;
+    width: 100%;
+    height: min(80vh, 60rem);
+    border: 0;
+}
+
+.eg-design-app__frame--phone {
+    width: 390px;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.eg-design-app__footer {
+    grid-area: footer;
+    display: grid;
+    gap: .75rem;
+}
+
+.eg-design-app__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .5rem;
+}
+
+.eg-design-app__status {
+    margin-inline-end: auto;
+}
+
+.eg-design-app__dialog {
+    width: min(36rem, calc(100% - 2rem));
+    border: 1px solid var(--border-color, #dfe3e7);
+    border-radius: .5rem;
+    padding: 1.25rem;
+}

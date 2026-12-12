@@ -1,0 +1,101 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "eventgallery/event",
+    "title": "Event Gallery: Event",
+    "category": "media",
+    "icon": "format-gallery",
+    "description": "The images of one of your events, its name or its text - or the page of the event, with all its images and its password form.",
+    "keywords": ["gallery", "photos", "album", "event"],
+    "textdomain": "svenbluege-event-gallery",
+    "attributes": {
+        "event": {
+            "type": "string",
+            "default": ""
+        },
+        "attr": {
+            "type": "string",
+            "enum": ["images", "displayname", "text"],
+            "default": "images"
+        },
+        "type": {
+            "type": "string",
+            "enum": ["full", "intro"],
+            "default": "full"
+        },
+        "mode": {
+            "type": "string",
+            "enum": ["thumbnails", "imagelist", "grid", "tiles", "square", "ajaxpaging", "hidden", "page"],
+            "default": "thumbnails"
+        },
+        "linkmode": {
+            "type": "string",
+            "enum": ["lightbox", "link"],
+            "default": "lightbox"
+        },
+        "max_images": {
+            "type": "integer",
+            "default": 5
+        },
+        "offset": {
+            "type": "integer",
+            "default": 0
+        },
+        "thumb_width": {
+            "type": "integer",
+            "default": 50
+        },
+        "image_ratio": {
+            "type": "string",
+            "default": "1:1"
+        },
+        "row_height": {
+            "type": "integer"
+        },
+        "first_image_rows": {
+            "type": "integer",
+            "default": 1
+        },
+        "use_slider": {
+            "type": "boolean",
+            "default": false
+        },
+        "slider_rows": {
+            "type": "integer",
+            "default": 1
+        },
+        "slider_autoplay": {
+            "type": "integer",
+            "default": 0
+        },
+        "use_cart": {
+            "type": "boolean",
+            "default": false
+        },
+        "event_layout": {
+            "type": "string",
+            "enum": ["", "imagelist", "grid", "tiles", "square", "pageable", "ajaxpaging"],
+            "default": ""
+        },
+        "use_event_paging": {
+            "type": "string",
+            "enum": ["", "0", "1"],
+            "default": ""
+        },
+        "max_images_per_page": {
+            "type": "integer"
+        },
+        "event_image_list_thumbnail_height": {
+            "type": "integer"
+        },
+        "event_image_list_thumbnail_first_item_height": {
+            "type": "integer"
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "html": false
+    },
+    "editorScript": "eventgallery-blocks",
+    "editorStyle": "eventgallery"
+}

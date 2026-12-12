@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The search tools of the event list (admin/tmpl/events/default.php) and of the event picker
+    (modal.php). EventsModel reads the filters as filter.* and the list options as list.*; the
+    values of the sort select are the columns of EventsModel::SORT_COLUMNS.
+    See documentation_internal/concepts/event-screens.md.
+-->
+<form addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fields name="filter">
+        <field
+            name="search"
+            type="text"
+            inputmode="search"
+            label="COM_EVENTGALLERY_EVENTS_SEARCH_LABEL"
+            description="COM_EVENTGALLERY_EVENTS_SEARCH_DESC"
+            hint="JSEARCH_FILTER"
+        />
+        <field
+            name="published"
+            type="list"
+            label="JSTATUS"
+            onchange="this.form.submit();"
+            >
+            <option value="">JOPTION_SELECT_PUBLISHED</option>
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+            <option value="scheduled">COM_EVENTGALLERY_EVENTS_FILTER_SCHEDULED</option>
+            <option value="expired">COM_EVENTGALLERY_EVENTS_FILTER_EXPIRED</option>
+        </field>
+        <field
+            name="type"
+            type="eventsfilter"
+            kind="source"
+            label="COM_EVENTGALLERY_EVENTS_SOURCE_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_EVENTS_FILTER_SOURCE</option>
+        </field>
+        <field
+            name="category"
+            type="category"
+            extension="com_eventgallery"
+            published="0,1"
+            label="JCATEGORY"
+            onchange="this.form.submit();"
+            >
+            <option value="">JOPTION_SELECT_CATEGORY</option>
+        </field>
+        <field
+            name="tag"
+            type="eventsfilter"
+            kind="tag"
+            label="JTAG"
+            onchange="this.form.submit();"
+            >
+            <option value="">JOPTION_SELECT_TAG</option>
+        </field>
+        <field
+            name="cartable"
+            type="list"
+            label="COM_EVENTGALLERY_EVENTS_IN_SHOP"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_EVENTS_FILTER_SHOP</option>
+            <option value="1">COM_EVENTGALLERY_EVENTS_IN_SHOP</option>
+            <option value="0">COM_EVENTGALLERY_EVENTS_NOT_IN_SHOP</option>
+        </field>
+        <field
+            name="imagetypeset"
+            type="eventsfilter"
+            kind="formatset"
+            label="COM_EVENTGALLERY_EVENTS_IMAGETYPESET"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_EVENTS_FILTER_FORMATSET</option>
+            <option value="none">COM_EVENTGALLERY_EVENTS_FILTER_FORMATSET_NONE</option>
+        </field>
+        <field
+            name="account"
+            type="eventsfilter"
+            kind="account"
+            label="COM_EVENTGALLERY_EVENTS_FILTER_ACCOUNT_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_EVENTS_FILTER_ACCOUNT</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            onchange="this.form.submit();"
+            default="f.ordering DESC"
+            validate="options"
+            >
+            <option value="">JGLOBAL_SORT_BY</option>
+            <option value="f.ordering ASC">JGRID_HEADING_ORDERING_ASC</option>
+            <option value="f.ordering DESC">JGRID_HEADING_ORDERING_DESC</option>
+            <option value="f.date ASC">JDATE_ASC</option>
+            <option value="f.date DESC">JDATE_DESC</option>
+            <option value="f.folder ASC">COM_EVENTGALLERY_EVENTS_SORT_FOLDER_ASC</option>
+            <option value="f.folder DESC">COM_EVENTGALLERY_EVENTS_SORT_FOLDER_DESC</option>
+            <option value="category_title ASC">JCATEGORY_ASC</option>
+            <option value="category_title DESC">JCATEGORY_DESC</option>
+            <option value="f.hits ASC">JGLOBAL_HITS_ASC</option>
+            <option value="f.hits DESC">JGLOBAL_HITS_DESC</option>
+            <option value="f.cartable ASC">COM_EVENTGALLERY_EVENTS_SORT_SHOP_ASC</option>
+            <option value="f.cartable DESC">COM_EVENTGALLERY_EVENTS_SORT_SHOP_DESC</option>
+            <option value="f.published ASC">JSTATUS_ASC</option>
+            <option value="f.published DESC">JSTATUS_DESC</option>
+            <option value="f.id ASC">JGRID_HEADING_ID_ASC</option>
+            <option value="f.id DESC">JGRID_HEADING_ID_DESC</option>
+        </field>
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="20"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

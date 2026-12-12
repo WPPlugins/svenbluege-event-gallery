@@ -1,0 +1,233 @@
+// The stylesheet of the screens of Event Gallery in the dashboard of WordPress (N9 of the
+// WordPress edition; architecture/frontend.md, "Bundles"): the shared templates of the backend
+// carry the classes of Bootstrap and of Atum, Joomla's backend template, and the stylesheets of
+// the backend (eventgallery.css, lists.css, forms.css, events.css) read the variables of Atum. WordPress has
+// neither. So this sheet brings
+//
+// - Bootstrap 5, compiled from the sources of the package: all its components and the default
+//   utilities, but not its root and reboot (their rules for the elements would restyle the
+//   dashboard). The build cuts the sheet to the classes the screens print, so a component is
+//   in the file only when a template uses it (webpack.backend-sheet.js);
+// - the variables of Bootstrap and of Atum, in the colours of the dashboard of WordPress, without
+//   the prefix `bs-`, as Atum names them;
+// - the classes of Joomla's markup (a control group, the switcher of a radio field, the state of a
+//   row, the picker of a media field) and the icon classes `icon-*`, drawn with the Dashicons
+//   WordPress ships;
+// - the stylesheets of the backend of the component, with the batch run panel of the tools;
+//
+// everything below the wrapper of a screen, `.eventgallery-admin`: nothing of it reaches another
+// page of the dashboard, and the plugin loads it on its own page only (Admin\Screens). The build
+// stops for a rule outside the wrapper, and for a class of a template which no rule styles.
+
+$prefix: "";
+$enable-dark-mode: false;
+$enable-rounded: true;
+$enable-shadows: false;
+
+// the colours of the dashboard of WordPress
+$primary: #2271b1;
+$secondary: #50575e;
+$success: #00a32a;
+$info: #72aee6;
+$warning: #dba617;
+$danger: #d63638;
+$body-color: #1d2327;
+$body-bg: #fff;
+$link-color: #2271b1;
+$font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+$font-size-base: .8125rem;
+$border-radius: 4px;
+$border-radius-sm: 3px;
+$border-radius-lg: 6px;
+// Bootstrap mixes these two from $primary, and Sass writes a mix as rgb() in percent: the "%" in
+// the SVG icons stops the minifier (postcss-svgo). These are the same colours as hex.
+$form-switch-focus-color: #91b8d8;
+$accordion-icon-active-color: #0e2d47;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+.eventgallery-admin {
+  // the variables of Bootstrap's :root, on the wrapper
+  @each $color, $value in $theme-colors {
+    --#{$prefix}#{$color}: #{$value};
+  }
+  @each $color, $value in $theme-colors-rgb {
+    --#{$prefix}#{$color}-rgb: #{$value};
+  }
+  @each $color, $value in $theme-colors-text {
+    --#{$prefix}#{$color}-text-emphasis: #{$value};
+  }
+  @each $color, $value in $theme-colors-bg-subtle {
+    --#{$prefix}#{$color}-bg-subtle: #{$value};
+  }
+  @each $color, $value in $theme-colors-border-subtle {
+    --#{$prefix}#{$color}-border-subtle: #{$value};
+  }
+  --#{$prefix}white-rgb: #{to-rgb($white)};
+  --#{$prefix}black-rgb: #{to-rgb($black)};
+  --#{$prefix}body-font-family: #{inspect($font-family-base)};
+  --#{$prefix}body-font-size: #{$font-size-base};
+  --#{$prefix}body-font-weight: #{$font-weight-base};
+  --#{$prefix}body-line-height: #{$line-height-base};
+  --#{$prefix}body-color: #{$body-color};
+  --#{$prefix}body-color-rgb: #{to-rgb($body-color)};
+  --#{$prefix}body-bg: #{$body-bg};
+  --#{$prefix}body-bg-rgb: #{to-rgb($body-bg)};
+  --#{$prefix}emphasis-color: #{$body-emphasis-color};
+  --#{$prefix}emphasis-color-rgb: #{to-rgb($body-emphasis-color)};
+  --#{$prefix}secondary-color: #{$body-secondary-color};
+  --#{$prefix}secondary-color-rgb: #{to-rgb($body-secondary-color)};
+  --#{$prefix}secondary-bg: #{$body-secondary-bg};
+  --#{$prefix}secondary-bg-rgb: #{to-rgb($body-secondary-bg)};
+  --#{$prefix}tertiary-color: #{$body-tertiary-color};
+  --#{$prefix}tertiary-color-rgb: #{to-rgb($body-tertiary-color)};
+  --#{$prefix}tertiary-bg: #{$body-tertiary-bg};
+  --#{$prefix}tertiary-bg-rgb: #{to-rgb($body-tertiary-bg)};
+  --#{$prefix}heading-color: #{$headings-color};
+  --#{$prefix}link-color: #{$link-color};
+  --#{$prefix}link-color-rgb: #{to-rgb($link-color)};
+  --#{$prefix}link-decoration: #{$link-decoration};
+  --#{$prefix}link-hover-color: #{$link-hover-color};
+  --#{$prefix}link-hover-color-rgb: #{to-rgb($link-hover-color)};
+  --#{$prefix}border-width: #{$border-width};
+  --#{$prefix}border-style: #{$border-style};
+  --#{$prefix}border-color: #{$border-color};
+  --#{$prefix}border-color-translucent: #{$border-color-translucent};
+  --#{$prefix}border-radius: #{$border-radius};
+  --#{$prefix}border-radius-sm: #{$border-radius-sm};
+  --#{$prefix}border-radius-lg: #{$border-radius-lg};
+  --#{$prefix}border-radius-xl: #{$border-radius-xl};
+  --#{$prefix}border-radius-xxl: #{$border-radius-xxl};
+  --#{$prefix}border-radius-pill: #{$border-radius-pill};
+  --#{$prefix}box-shadow: #{$box-shadow};
+  --#{$prefix}box-shadow-sm: #{$box-shadow-sm};
+  --#{$prefix}box-shadow-lg: #{$box-shadow-lg};
+  --#{$prefix}box-shadow-inset: #{$box-shadow-inset};
+  --#{$prefix}focus-ring-width: #{$focus-ring-width};
+  --#{$prefix}focus-ring-opacity: #{$focus-ring-opacity};
+  --#{$prefix}focus-ring-color: #{$focus-ring-color};
+  --#{$prefix}form-valid-color: #{$form-valid-color};
+  --#{$prefix}form-valid-border-color: #{$form-valid-border-color};
+  --#{$prefix}form-invalid-color: #{$form-invalid-color};
+  --#{$prefix}form-invalid-border-color: #{$form-invalid-border-color};
+  // and the two of Atum the stylesheets of the backend read beside them
+  --focus: #{$primary};
+  --form-control-border: #{$input-border-width} solid #{$input-border-color};
+
+  color: var(--body-color);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+
+  // every component of Bootstrap and its default utilities; the type, the reboot and the root
+  // are left out: their rules are for elements and for the page, and the dashboard has its own
+  @import "bootstrap/scss/images";
+  @import "bootstrap/scss/containers";
+  @import "bootstrap/scss/grid";
+  @import "bootstrap/scss/tables";
+  @import "bootstrap/scss/forms";
+  @import "bootstrap/scss/buttons";
+  @import "bootstrap/scss/transitions";
+  @import "bootstrap/scss/dropdown";
+  @import "bootstrap/scss/button-group";
+  @import "bootstrap/scss/nav";
+  @import "bootstrap/scss/navbar";
+  @import "bootstrap/scss/card";
+  @import "bootstrap/scss/accordion";
+  @import "bootstrap/scss/breadcrumb";
+  @import "bootstrap/scss/pagination";
+  @import "bootstrap/scss/badge";
+  @import "bootstrap/scss/alert";
+  @import "bootstrap/scss/progress";
+  @import "bootstrap/scss/list-group";
+  @import "bootstrap/scss/close";
+  @import "bootstrap/scss/toasts";
+  @import "bootstrap/scss/modal";
+  @import "bootstrap/scss/tooltip";
+  @import "bootstrap/scss/popover";
+  @import "bootstrap/scss/carousel";
+  @import "bootstrap/scss/spinners";
+  @import "bootstrap/scss/offcanvas";
+  @import "bootstrap/scss/placeholders";
+  @import "bootstrap/scss/helpers";
+  @import "bootstrap/scss/utilities/api";
+
+  // a success as text (the contrast of the accent in the design editor): the green of the
+  // dashboard has 3.3:1 on white, so the text takes the darker green WordPress writes text in
+  .text-success {
+    color: #007017 !important;
+  }
+
+  // the badge of an info (Digital of the sales statistics): white on the light blue of the
+  // dashboard has 2.4:1, so its text takes the colour of the text of the dashboard (6.7:1), as
+  // Bootstrap's text-bg-info writes it
+  .badge.bg-info {
+    color: $body-color;
+  }
+
+  // WordPress styles its own .card (wp-admin/css/common.css): at most 520 px wide, with a padding,
+  // a margin and a shadow. The cards of the screens are Bootstrap's, as wide as their place.
+  .card {
+    min-width: 0;
+    max-width: none;
+    margin-top: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  // the classes of type of Bootstrap's reboot which the panel of the tools and the card of the
+  // upload print: the reboot stays out (its rules for the elements would restyle the dashboard),
+  // its classes are these
+  .small {
+    font-size: $small-font-size;
+  }
+  .h4 {
+    margin-top: 0;
+    margin-bottom: $headings-margin-bottom;
+    font-weight: $headings-font-weight;
+    line-height: $headings-line-height;
+    @include font-size($h4-font-size);
+  }
+  .h5 {
+    margin-top: 0;
+    margin-bottom: $headings-margin-bottom;
+    font-weight: $headings-font-weight;
+    line-height: $headings-line-height;
+    @include font-size($h5-font-size);
+  }
+
+  @import "joomla-markup";
+  @import "icons";
+  @import "../../backend/css/eventgallery";
+  @import "../../backend/css/lists";
+  @import "../../backend/css/forms";
+  // the tiles of the system check are those of the order page, its cards those of the sales statistics
+  @import "../../backend/css/orders";
+  @import "../../backend/css/salesstatistics";
+  @import "../../backend/css/systemcheck";
+  // the event list (5-S15): its rows, its toggles, its badges, its batch dialog
+  @import "../../backend/css/events";
+  // the image list, the inline editor and the image form (5-S17)
+  @import "../../backend/css/files";
+  // the batch run panel of Sync Database, the Thumbnail Creator and Clear Cache
+  @import "../../backend/css/batch";
+  // the upload screen: the source tabs, the drop zone and the queue, whose rows are batch rows
+  @import "../../backend/css/upload";
+  // the page Design of the paid plugin: the panel of the editor beside the frame of the sample page
+  @import "../../backend/css/design";
+  // the options (5-S14): the pictures of the layouts and the breakpoint editors of the tab Layouts
+  @import "../../backend/css/layout-preview";
+  @import "../../backend/css/breakpoint-editor";
+  // the format list and the format page (6-S5): the blocks of the groups, the quantity price
+  // editor, the sets and "How buyers see it"
+  @import "../../backend/css/formats";
+  // the page of the email templates (6-S14): "Which mail is sent" and the list grouped by mail;
+  // the form of a template (6-S15): the preview and the references below it
+  @import "../../backend/css/emailtemplate";
+  // the form of a promotion (6-S24): the rows of its rules and codes, the Summary
+  @import "../../backend/css/promotion";
+}

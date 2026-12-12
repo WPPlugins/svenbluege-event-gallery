@@ -1,0 +1,133 @@
+/*
+ * The image lists (Event - Imagelist, the pageable list, Events - Imagelist, the image list
+ * of the event module and of an event tag): justified rows of whole images which fill the
+ * width. EventgalleryImageList.js lays the rows out from the options of the list (the height
+ * of a row, the rows of the first image, the last row) and writes the box of every
+ * item as custom properties; this stylesheet draws the rows until the script has run and
+ * where no script runs, and turns the boxes of the script into sizes. No image of a list is
+ * ever cropped (object-fit: contain, and both draw every tile in the proportions of its
+ * image).
+ *
+ * First paint and no script: the list (eg-rows) is a wrapping flex row and a container.
+ * Every tile carries the proportions of its image as --eg-ratio (the template prints it), the
+ * list the height of a row as --eg-row-height (the option); on a narrow container a row is at
+ * most a share of the width (--eg-row-share, the option "Height of a row on a narrow list"; at
+ * least 5rem), the rule the script follows too. A tile's basis is its width at four fifths of the row height and
+ * it grows in proportion to its ratio, so every tile of a row is stretched by the same factor
+ * and the row keeps one height. The filler at the end takes the free space of the last row,
+ * unless the list fills its last row (data-dofilllastrow="true": the modules, the content
+ * plugin).
+ *
+ * Laid out (eg-rows--laid-out): every item has the width and the height the script gave it
+ * (--eg-item-width, --eg-item-height); the lines of the flex row are the rows. When the first
+ * image spans several rows, it reaches down past its first line by a negative margin
+ * (--eg-item-overhang) and the first item of each row beside it starts after it
+ * (--eg-item-indent, a logical margin, so a right-to-left page mirrors it).
+ *
+ * The caption of a tile is the one of the component (components/tile.less); on a device
+ * with a pointer it shows on hover and focus. The image list of events keeps the name of the
+ * event on the scrim at all times: it is the only label of the event. A cover narrower than
+ * 6.5rem shows the name alone (at the end of this file).
+ */
+.eventgallery-imagelist {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--eg-gap);
+    margin: 0;
+    padding: 0;
+}
+
+.eventgallery-imagelist .thumbnail-container {
+    --eg-row: ~"min(var(--eg-row-height, 16rem), max(5rem, var(--eg-row-share, 50cqi)))";
+    flex: ~"calc(var(--eg-ratio, 1.5) * 100) 1 calc(var(--eg-ratio, 1.5) * var(--eg-row) * .8)";
+    min-width: 0;
+    max-width: 100%;
+    position: relative;
+}
+
+.eventgallery-imagelist:not([data-dofilllastrow="true"])::after {
+    content: "";
+    flex: 100000 1 0%;
+}
+
+.eventgallery-imagelist .eg-tile {
+    --eg-tile-ratio: var(--eg-ratio, 1.5);
+}
+
+.eventgallery-imagelist .eg-tile__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* the rows of the script */
+.eventgallery-imagelist.eg-rows--laid-out {
+    align-items: flex-start;
+}
+
+.eventgallery-imagelist.eg-rows--laid-out::after {
+    content: none;
+}
+
+.eventgallery-imagelist.eg-rows--laid-out > .thumbnail-container {
+    flex: none;
+    width: var(--eg-item-width);
+    height: var(--eg-item-height);
+    max-width: none;
+    margin-inline-start: var(--eg-item-indent, 0);
+    margin-block-end: var(--eg-item-overhang, 0);
+}
+
+.eventgallery-imagelist.eg-rows--laid-out > .thumbnail-container > .eg-tile,
+.eventgallery-imagelist.eg-rows--laid-out .eg-tile__link,
+.eventgallery-imagelist.eg-rows--laid-out .eg-tile__media {
+    height: 100%;
+}
+
+.eventgallery-imagelist.eg-rows--laid-out .eg-tile__media {
+    aspect-ratio: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .eventgallery-imagelist:not(.eventgallery-events-imagelist) .eg-tile__caption {
+        opacity: 0;
+        transition: opacity var(--eg-duration) var(--eg-ease);
+    }
+
+    .eventgallery-imagelist:not(.eventgallery-events-imagelist) .eg-tile:hover .eg-tile__caption,
+    .eventgallery-imagelist:not(.eventgallery-events-imagelist) .eg-tile:focus-within .eg-tile__caption {
+        opacity: 1;
+    }
+}
+
+/* A cover of the image list of events is a container: a portrait cover on a phone is 67 px wide,
+   too narrow for the name in two lines and the data of the event in one beside it ("new s3...",
+   "2 ima..."). Below 6.5rem the cover shows the name alone, in as many lines as it takes and
+   hyphenated in the language of the page (a word longer than the cover breaks anywhere); the data
+   of the event is on its page. A name taller than the cover keeps its start: the caption is never
+   taller than the cover, and what does not fit is cut at its end. 6.x wrapped the name as well. */
+.eventgallery-events-imagelist .eg-tile {
+    container: eg-tile / inline-size;
+}
+
+@container eg-tile (width < 6.5rem) {
+    .eventgallery-events-imagelist .eg-tile__caption {
+        box-sizing: border-box;
+        max-height: 100%;
+        overflow: hidden;
+        padding-inline: var(--eg-space-2);
+    }
+
+    .eventgallery-events-imagelist .eg-tile__caption-text {
+        display: none;
+    }
+
+    .eventgallery-events-imagelist .eg-tile__caption-title {
+        display: block;
+        -webkit-line-clamp: none;
+        overflow: visible;
+        hyphens: auto;
+        overflow-wrap: anywhere;
+    }
+}

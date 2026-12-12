@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fields name="filter">
+        <field
+            name="search"
+            type="text"
+            inputmode="search"
+            label="COM_EVENTGALLERY_ORDERS_SEARCH_LABEL"
+            description="COM_EVENTGALLERY_ORDERS_SEARCH_DESC"
+            hint="JSEARCH_FILTER"
+        />
+        <field
+            name="orderstatus"
+            type="orderstatusfilter"
+            statustype="order"
+            label="COM_EVENTGALLERY_ORDER_ORDERSTATUS"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_ORDERS_FILTER_ORDERSTATUS</option>
+        </field>
+        <field
+            name="paymentstatus"
+            type="orderstatusfilter"
+            statustype="payment"
+            label="COM_EVENTGALLERY_ORDER_PAYMENTSTATUS"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_ORDERS_FILTER_PAYMENTSTATUS</option>
+        </field>
+        <field
+            name="shippingstatus"
+            type="orderstatusfilter"
+            statustype="shipping"
+            label="COM_EVENTGALLERY_ORDER_SHIPPINGSTATUS"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_ORDERS_FILTER_SHIPPINGSTATUS</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            onchange="this.form.submit();"
+            default="documentno DESC"
+            validate="options"
+            >
+            <option value="">JGLOBAL_SORT_BY</option>
+            <option value="documentno ASC">COM_EVENTGALLERY_ORDERS_SORT_DOCUMENTNO_ASC</option>
+            <option value="documentno DESC">COM_EVENTGALLERY_ORDERS_SORT_DOCUMENTNO_DESC</option>
+            <option value="total ASC">COM_EVENTGALLERY_ORDERS_SORT_TOTAL_ASC</option>
+            <option value="total DESC">COM_EVENTGALLERY_ORDERS_SORT_TOTAL_DESC</option>
+            <option value="orderstatusid ASC">COM_EVENTGALLERY_ORDERS_SORT_ORDERSTATUS_ASC</option>
+            <option value="orderstatusid DESC">COM_EVENTGALLERY_ORDERS_SORT_ORDERSTATUS_DESC</option>
+            <option value="paymentstatusid ASC">COM_EVENTGALLERY_ORDERS_SORT_PAYMENTSTATUS_ASC</option>
+            <option value="paymentstatusid DESC">COM_EVENTGALLERY_ORDERS_SORT_PAYMENTSTATUS_DESC</option>
+            <option value="shippingstatusid ASC">COM_EVENTGALLERY_ORDERS_SORT_SHIPPINGSTATUS_ASC</option>
+            <option value="shippingstatusid DESC">COM_EVENTGALLERY_ORDERS_SORT_SHIPPINGSTATUS_DESC</option>
+        </field>
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="25"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

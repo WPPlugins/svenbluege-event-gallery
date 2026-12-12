@@ -1,0 +1,282 @@
+/*
+ * eg-dialog: the frame of a native <dialog> - the format dialogs and the share dialog
+ * (#eventgallery-overlay keeps its id as the script hook). The header holds the title, a
+ * note and the close button, only the body scrolls, the footer sticks to the bottom with
+ * the buttons at its end. Below 576 px the dialog is a bottom sheet: full width, rounded at
+ * the top, as high as it needs up to the viewport. A dialog narrower than 36rem keeps three
+ * lines of the note at most, a phone held sideways (a viewport of 520 px or less) gets a small
+ * preview and no note, so the list keeps its room. The sides
+ * are logical (the close button at the end of the header, the actions at the end of the
+ * footer), so a right-to-left page mirrors the frame. A dialog with tabs keeps the height of
+ * its tallest panel for every tab (utils/TabStrip.ts writes --eg-dialog-min), never more than
+ * the viewport allows, so the tabs stay where they are; on a phone held sideways the cart line
+ * and the buttons of the footer share one row. eg-dialog--panel is the panel of a bar at the
+ * bottom of the viewport (the mini cart): the sheet on a phone, from 576 px a panel at the end
+ * of the content above the bars, which neither darkens nor locks the page (see the end).
+ */
+body:has(.eg-dialog[open]:not(.eg-dialog--panel)) {
+  overflow: hidden;
+}
+
+.eg-dialog {
+  --eg-dialog-pad: var(--eg-space-4);
+  --eg-dialog-max-height: ~"calc(100dvh - 2 * var(--eg-space-4))";
+  width: ~"min(54rem, calc(100vw - 2 * var(--eg-space-4)))";
+  max-width: none;
+  max-height: var(--eg-dialog-max-height);
+  min-height: ~"min(var(--eg-dialog-min, 0px), var(--eg-dialog-max-height))";
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: var(--eg-radius-lg);
+  background: var(--eg-surface-raised);
+  color: var(--eg-text);
+  box-shadow: var(--eg-shadow-lg);
+  overscroll-behavior: contain;
+  overflow: hidden;
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: dialog;
+}
+
+.eg-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* the format list of the dialog for several images is gone once the images are in the cart */
+.eg-dialog:has(.eg-dialog__body[hidden]) {
+  min-height: 0;
+}
+
+.eg-dialog::backdrop {
+  background: var(--eg-backdrop);
+  overscroll-behavior: contain;
+}
+
+/* the content of the dialog arrives after the frame: the spinner while it loads */
+.eg-dialog__loading {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  color: var(--eg-text-muted);
+}
+
+.eg-dialog__header {
+  display: flex;
+  gap: var(--eg-space-3);
+  align-items: flex-start;
+  padding: var(--eg-space-4) var(--eg-space-5);
+  border-bottom: 1px solid var(--eg-border);
+  flex: none;
+}
+
+.eg-dialog__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eg-dialog__header .eg-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eg-dialog__note {
+  margin: .25rem 0 0;
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+}
+
+.eg-dialog__close {
+  margin-block: calc(-1 * var(--eg-space-2)) 0;
+  margin-inline: 0 calc(-1 * var(--eg-space-2));
+  flex: none;
+}
+
+.eg-dialog__preview {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: var(--eg-radius-sm);
+  flex: none;
+}
+
+/* a strip of the first thumbnails of a selection, above the title */
+.eg-dialog__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-1);
+  margin-bottom: var(--eg-space-2);
+}
+
+.eg-dialog__strip-image {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: var(--eg-radius-sm);
+}
+
+.eg-dialog__strip-more {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--eg-radius-sm);
+  background: var(--eg-surface-muted);
+  color: var(--eg-text-muted);
+  font-size: var(--eg-text-sm);
+  font-weight: var(--eg-weight-bold);
+}
+
+.eg-dialog__body {
+  padding: var(--eg-dialog-pad) var(--eg-space-5);
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.eg-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+  justify-content: flex-end;
+  align-items: center;
+  padding: var(--eg-space-3) var(--eg-space-5);
+  padding-bottom: ~"calc(var(--eg-space-3) + env(safe-area-inset-bottom))";
+  border-top: 1px solid var(--eg-border);
+  background: var(--eg-surface-raised);
+  flex: none;
+}
+
+.eg-dialog__footer .eg-notice {
+  flex: 1 1 100%;
+}
+
+/* a group of buttons the script swaps for another */
+.eg-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+@container dialog (max-width: 36rem) {
+  .eg-dialog__actions {
+    flex: 1 1 100%;
+    margin-inline-start: 0;
+  }
+
+  .eg-dialog__header,
+  .eg-dialog__body,
+  .eg-dialog__footer {
+    padding-inline: var(--eg-space-4);
+  }
+
+  .eg-dialog__preview {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .eg-dialog__header .eg-title {
+    font-size: var(--eg-text-xl);
+  }
+
+  /* the description of the format set stays (the site owner writes it for the buyer, and in the
+     dialog of several images the default sentence says that the quantity is per image), three
+     lines at most; until the review of #1894 it was hidden on every phone held upright */
+  .eg-dialog__note {
+    .eg-line-clamp(3);
+  }
+
+  .eg-dialog__footer .eg-btn {
+    flex: 1 1 8rem;
+  }
+}
+
+/* a phone: a bottom sheet */
+@media (width < @eg-bp-sm) {
+  body:has(.eg-dialog--panel[open]) {
+    overflow: hidden;
+  }
+
+  .eg-dialog {
+    --eg-dialog-max-height: 92dvh;
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--eg-radius-lg) var(--eg-radius-lg) 0 0;
+  }
+
+  .eg-dialog::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: .25rem;
+    border-radius: 2px;
+    background: var(--eg-border-strong);
+    margin: var(--eg-space-2) auto calc(-1 * var(--eg-space-1));
+    flex: none;
+  }
+}
+
+/* a phone held sideways: the list keeps its room */
+@media (max-height: @eg-bp-short) {
+  .eg-dialog {
+    --eg-dialog-pad: var(--eg-space-2);
+    --eg-dialog-max-height: 100dvh;
+    margin: 0 auto;
+    border-radius: 0;
+  }
+
+  .eg-dialog__header {
+    padding-block: var(--eg-space-2);
+  }
+
+  .eg-dialog__preview {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .eg-dialog__note,
+  .eg-dialog__strip {
+    display: none;
+  }
+
+  .eg-dialog__footer {
+    padding-block: var(--eg-space-2);
+  }
+
+  /* the cart line beside the buttons, not above them: the list keeps two more lines */
+  .eg-dialog__footer .eg-notice {
+    flex: 1 1 12rem;
+    padding-block: var(--eg-space-2);
+  }
+}
+
+/*
+ * The panel of the bars at the bottom (the mini cart) from 576 px: above the cart button, which
+ * stands at the start of either bar - its start is the start of the content of the bars
+ * (--eg-content-max, their padding and the safe area of a phone held sideways), so the panel opens
+ * where the finger or the pointer is (the maintainer's answer 78; until then at the end of the
+ * content, 1,100 px from the button at 1440 px) -, directly above them (--eg-buy-bar-height and
+ * --eg-cart-bar-height, which their scripts publish), as high as the window allows; without a
+ * backdrop to see, so it reads as the bar's own panel - a click beside it closes it all the same.
+ * After the rules of a phone held sideways, whose dialog takes the whole height.
+ */
+@media (width >= @eg-bp-sm) {
+  .eg-dialog--panel {
+    --eg-dialog-max-height: ~"calc(100dvh - var(--eg-buy-bar-height, 0px) - var(--eg-cart-bar-height, 0px) - 2 * var(--eg-space-4))";
+    width: ~"min(24rem, calc(100% - 2 * var(--eg-space-4)))";
+    margin: 0;
+    inset: auto;
+    inset-block-end: ~"calc(var(--eg-buy-bar-height, 0px) + var(--eg-cart-bar-height, 0px) + var(--eg-space-2))";
+    inset-inline-start: ~"max(calc(var(--eg-space-4) + env(safe-area-inset-left)), calc((100% - var(--eg-content-max)) / 2))";
+    border-radius: var(--eg-radius-lg);
+  }
+
+  .eg-dialog--panel::backdrop {
+    background: transparent;
+  }
+}

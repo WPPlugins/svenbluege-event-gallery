@@ -1,0 +1,100 @@
+// The icon classes of Joomla's icon font which the shared templates and the toolbar carry
+// (`icon-publish`, `icon-star`, ...), drawn with the Dashicons WordPress ships with its dashboard:
+// the plugin brings no font of its own. Nested below .eventgallery-admin by backend.scss.
+//
+// The map holds every icon name the backend of the component prints: the classes of the
+// templates (admin/tmpl), of the fields and views (admin/src), the kinds of button of the toolbar
+// (BackendView::BUTTONS), the icon of a toolbar definition and the icons of the state of an
+// event. A screen which comes to the plugin later needs no icon work. The cut of the sheet
+// (webpack.backend-sheet.js) keeps the icons which a carried screen prints.
+//
+// Where the Dashicons have no icon of the same meaning, the nearest one stands: `cogs` is
+// the gear of the settings, `expired` the hourglass, `tools` and `wrench` the wrench, `eye-slash` the
+// crossed eye, `exclamation` and `exclamation-triangle` the warning triangle, `batch` the form.
+
+$eg-dashicons: (
+  // states
+  "publish": "\f147",
+  "unpublish": "\f153",
+  "pending": "\f469",
+  "expired": "\f18c",
+  "check": "\f147",
+  "warning": "\f534",
+  "exclamation": "\f534",
+  "exclamation-triangle": "\f534",
+  "info-circle": "\f348",
+  "question-circle": "\f223",
+  "lock": "\f160",
+  // buttons and actions
+  "new": "\f132",
+  "plus": "\f132",
+  "minus": "\f460",
+  "edit": "\f464",
+  "delete": "\f182",
+  "trash": "\f182",
+  "apply": "\f147",
+  "save": "\f147",
+  "save-copy": "\f105",
+  "copy": "\f105",
+  // the fixes of the system check: the database version, the registration of the package
+  "database": "\f17e",
+  "box-add": "\f480",
+  "cancel": "\f335",
+  "times": "\f335",
+  "remove": "\f335",
+  "refresh": "\f463",
+  "upload": "\f317",
+  "download": "\f316",
+  // Resend Order Mail of the order page: the envelope
+  "mail": "\f465",
+  "ellipsis-h": "\f11c",
+  "batch": "\f314",
+  "options": "\f111",
+  // the title of the page Design: the palette
+  "brush": "\f309",
+  // direction
+  "chevron-up": "\f343",
+  "chevron-down": "\f347",
+  "arrow-left": "\f341",
+  // the pager and the sorting headings of a list
+  "angle-left": "\f341",
+  "angle-right": "\f345",
+  "angle-double-left": "\f518",
+  "angle-double-right": "\f519",
+  "caret-up": "\f142",
+  "caret-down": "\f140",
+  "search": "\f179",
+  // things
+  "star": "\f155",
+  "star-empty": "\f154",
+  "eye": "\f177",
+  "eye-slash": "\f530",
+  "image": "\f128",
+  "images": "\f233",
+  "file": "\f498",
+  "chart": "\f185",
+  "cart": "\f174",
+  "cogs": "\f108",
+  "tools": "\f107",
+  "wrench": "\f107",
+);
+
+@each $name, $glyph in $eg-dashicons {
+  .icon-#{$name} {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    font-size: inherit;
+    line-height: 1;
+    vertical-align: text-bottom;
+
+    &::before {
+      font-family: dashicons;
+      font-size: 1.25em;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1;
+      content: $glyph;
+    }
+  }
+}

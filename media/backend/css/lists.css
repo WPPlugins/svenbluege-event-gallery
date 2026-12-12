@@ -1,0 +1,487 @@
+/* ------------------------------------------------------------------------------------------
+ * The lists of the backend: intro, alerts, the table with the name cell as the row header,
+ * badges and notes, the default star and the arrows as quiet icon buttons, the collapsed "How ...
+ * works". Built with the lists of the format family, used by every small list (format sets,
+ * formats, format groups, payment and shipping methods, surcharges, ...) and by the event list and
+ * the image list, whose own files keep only what is theirs. Atum's variables only, so the dark
+ * mode of the backend follows. See documentation_internal/concepts/backend-design.md,
+ * "Small lists".
+ * ------------------------------------------------------------------------------------------ */
+
+
+.eg-list-intro {
+	max-width: 60rem;
+	color: var(--secondary-color);
+}
+
+/* the shop-off warning and the no-default hint: an icon and a text which wraps next to it */
+.eg-list-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: .75rem;
+}
+
+.eg-list-alert > [class^="icon-"] {
+	flex-shrink: 0;
+	margin-top: .2rem;
+}
+
+/* the buttons of an empty state (the event list, the image list): side by side, wrapping */
+.eg-list-empty__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem 1rem;
+}
+
+/* A link of an alert takes the text colour of the alert and an underline, so it has the contrast of
+   that text (at least 4.5:1) on every kind of alert. Atum does this for info, warning, success
+   and danger only; alert-primary of Atum and every alert of the WordPress sheet keep the link
+   colour, which has less than 4.5:1 on the light blue of alert-primary. --eg-alert-link-color is
+   the one token of this colour on both platforms. */
+.alert {
+	--eg-alert-link-color: currentColor;
+}
+
+.alert a:not(.btn),
+.alert .btn-link {
+	color: var(--eg-alert-link-color);
+	text-decoration: underline;
+}
+
+/* a button of an alert keeps its own colour */
+.alert .eg-list-empty__actions .btn:not(.btn-link) {
+	color: var(--btn-color);
+	text-decoration: none;
+}
+
+.eg-list-table td,
+.eg-list-table th {
+	vertical-align: top;
+}
+
+/* Published and Default keep their words for screen readers but show only an icon on a phone,
+   so the name cell, which carries the core values there, gets the width */
+.eg-list-heading-icon {
+	display: none;
+}
+
+@media (max-width: 767.98px) {
+	.eg-list-heading {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.eg-list-heading-icon {
+		display: inline-block;
+	}
+}
+
+/* the row header holds more than the name; the th rule of Atum would make all of it bold */
+.eg-list-table th.eg-list-name {
+	font-weight: normal;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.eg-list-name__line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .25rem .5rem;
+}
+
+.eg-list-name__link {
+	font-weight: 500;
+}
+
+.eg-list-badges {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .25rem;
+	margin-top: .25rem;
+}
+
+/* a long badge - the user groups of an event, the own set of an image - wraps instead of pushing a
+   phone sideways */
+.eg-list-badges > .badge {
+	white-space: normal;
+	text-align: start;
+}
+
+/* notes below a name or in a cell: one per line, quieter than the name */
+.eg-list-muted {
+	display: block;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-list-muted-inline {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-list-code {
+	display: block;
+	font-size: .8125rem;
+	color: var(--secondary-color);
+	overflow-wrap: anywhere;
+}
+
+/* something a site owner should fix: amber words, never the colour alone */
+.eg-list-warning {
+	display: block;
+	font-size: .875rem;
+	font-weight: 500;
+	color: var(--warning-text-emphasis);
+}
+
+.eg-badge-warning {
+	border: 1px solid var(--warning-border-subtle);
+	color: var(--warning-text-emphasis);
+	background-color: var(--warning-bg-subtle);
+}
+
+/* a fact about the row in a word - the carts a method fits, "Preselected" - quieter than a state */
+.eg-badge-neutral {
+	border: 1px solid var(--border-color);
+	font-weight: 500;
+	color: var(--body-color);
+	background-color: var(--body-bg);
+}
+
+/* a small picture of the row - the preview of a watermark - on a neutral grey, as the lists of
+   images show their thumbnails */
+.eg-list-thumb {
+	display: block;
+	width: 4rem;
+	height: 3rem;
+	object-fit: cover;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--tertiary-bg);
+}
+
+/* a price and the VAT below it */
+.eg-list-price {
+	font-variant-numeric: tabular-nums;
+}
+
+.eg-list-price__amount {
+	display: block;
+	white-space: nowrap;
+}
+
+.eg-list-id {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-list-footnote {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Ordering (md): the handle, which drags a row of the image list and of the event list
+ * (RowDrag.js); the arrows next to it are below
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-list-handle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.25rem;
+	height: 2rem;
+	vertical-align: middle;
+	color: var(--secondary-color);
+	cursor: grab;
+}
+
+.eg-list-row--dragging > * {
+	background-color: var(--tertiary-bg);
+}
+
+.eg-list-row--dragging {
+	outline: 2px dashed var(--link-color);
+	outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The default star and the arrows: quiet icon buttons, the same in every list which has them
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-list-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius);
+	vertical-align: middle;
+	color: var(--link-color);
+	background-color: transparent;
+	text-decoration: none;
+}
+
+.eg-list-action:hover,
+.eg-list-action:focus-visible {
+	color: var(--link-color);
+	background-color: var(--tertiary-bg);
+}
+
+/* the empty place of an arrow at an end of the list (snippet list/arrows) */
+.eg-list-action--placeholder:hover {
+	background-color: transparent;
+}
+
+/* the default is a dark star; a set which can become the default shows the same star grey,
+   Joomla's icon font has no empty one */
+.eg-list-default {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	color: var(--body-color);
+}
+
+/* the star of the current default where "no default" is a valid state: a button which removes it,
+   dark like the static star of the other lists */
+.eg-list-action--current {
+	color: var(--body-color);
+}
+
+.eg-list-action[data-eg-make-default] {
+	color: var(--secondary-color);
+	opacity: .7;
+}
+
+.eg-list-action[data-eg-make-default]:hover,
+.eg-list-action[data-eg-make-default]:focus-visible {
+	color: var(--link-color);
+	opacity: 1;
+}
+
+/* under a coarse pointer every target is 44 px (the guideline of the backend design) */
+@media (pointer: coarse) {
+	.eg-list-action,
+	.eg-list-default {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * "How ... works" above a list: a disclosure card (eventgallery.css), remembered by
+ * DetailsMemory.js, as wide as the table and the alerts around it; the lines inside keep a
+ * readable length
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-list-help .card-body p,
+.eg-list-help .card-body ol {
+	max-width: 50rem;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The image reports (admin/tmpl/messages/default.php): the thumbnail next to "event / file" and
+ * its links; message and sender in their columns from md, under the image below md. See
+ * documentation_internal/concepts/image-reports.md.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-reports__image {
+	display: flex;
+	align-items: flex-start;
+	gap: .75rem;
+	min-width: 0;
+}
+
+.eg-reports__image > .eg-list-thumb {
+	flex-shrink: 0;
+}
+
+.eg-reports__about,
+.eg-reports__phone {
+	display: flex;
+	flex-direction: column;
+	gap: .125rem;
+	min-width: 0;
+}
+
+/* the links of the cell (event, file) stand one below the other: each a target of 24 px (WCAG
+   2.5.8), also where the host sets a small font (the dashboard of WordPress) */
+.eg-reports__about > a {
+	min-height: 1.5rem;
+}
+
+.eg-reports__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .125rem .75rem;
+	font-size: .875rem;
+}
+
+.eg-reports__phone {
+	margin-top: .25rem;
+	font-size: .875rem;
+}
+
+.eg-reports__action {
+	margin-top: .25rem;
+}
+
+/* from md the image and the sender keep a width in which a file name and an address rarely break;
+   the message takes the rest */
+@media (min-width: 768px) {
+	.eg-reports th.eg-list-name {
+		width: 35%;
+		min-width: 18rem;
+	}
+
+	.eg-reports td.eg-reports__sender {
+		min-width: 13rem;
+	}
+}
+
+/* message, date and sender one per line, in their cells and under the image */
+.eg-reports__message,
+.eg-reports__date,
+.eg-reports__email {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The download log (admin/tmpl/downloadlog/default.php): image, when, type, who and browser
+ * build on the image reports above; the full user agent is small and breaks anywhere. See
+ * documentation_internal/concepts/download-log.md.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-downloadlog__agent {
+	display: block;
+	font-size: .75rem;
+	overflow-wrap: anywhere;
+}
+
+/* a table cell ignores min-width, and a long user agent would take the width of a percentage;
+   a fixed width keeps event and file on their lines, the browser takes the rest */
+@media (min-width: 768px) {
+	.eg-downloadlog th.eg-list-name {
+		width: 20rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The promotions (admin/tmpl/promotions/default.php): the codes side by side, one line per
+ * discount rule and per condition; codes, discount, validity and redemptions under the name
+ * below md. See documentation_internal/concepts/promotions.md, "The list".
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-promotions__codes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .125rem .5rem;
+}
+
+.eg-promotions__codes code {
+	overflow-wrap: anywhere;
+}
+
+.eg-promotions__line {
+	display: block;
+}
+
+.eg-promotions__phone {
+	display: flex;
+	flex-direction: column;
+	gap: .125rem;
+	margin-top: .25rem;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The account lists (admin/tmpl/s3accounts/default.php and the others): "Check connections"
+ * with its status line, and the connection of an account in words with an icon - never the
+ * colour alone. media/backend/js/AccountConnections.js sets the state classes. See
+ * documentation_internal/concepts/accounts.md.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-accounts-check {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem 1rem;
+	margin-bottom: 1rem;
+}
+
+.eg-connection {
+	display: flex;
+	flex-direction: column;
+	gap: .125rem;
+	min-width: 0;
+}
+
+.eg-connection__state {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: .375rem;
+	font-weight: 500;
+}
+
+.eg-connection__state::before {
+	flex-shrink: 0;
+	/* on the first line of a state which wraps ("Not checked / yet"), not between its lines */
+	margin-top: .45em;
+	width: .625rem;
+	height: .625rem;
+	border-radius: 50%;
+	background-color: var(--secondary-color);
+	content: "";
+}
+
+.eg-connection--ok .eg-connection__state {
+	color: var(--success-text-emphasis);
+}
+
+.eg-connection--ok .eg-connection__state::before {
+	background-color: var(--success);
+}
+
+.eg-connection--warning .eg-connection__state {
+	color: var(--warning-text-emphasis);
+}
+
+.eg-connection--warning .eg-connection__state::before {
+	background-color: var(--warning);
+}
+
+.eg-connection--error .eg-connection__state {
+	color: var(--danger-text-emphasis);
+}
+
+.eg-connection--error .eg-connection__state::before {
+	background-color: var(--danger);
+}
+
+.eg-connection--checking .eg-connection__state::before {
+	background-color: var(--primary);
+}
+
+.eg-connection--idle .eg-connection__state,
+.eg-connection--incomplete .eg-connection__state {
+	color: var(--secondary-color);
+	font-weight: normal;
+}
+
+.eg-connection .eg-list-muted {
+	overflow-wrap: anywhere;
+}

@@ -1,0 +1,49 @@
+/* The figure of an image tag (attr=figure, plugins/content/eventgallery/tmpl/image.php): the image
+   with its title and caption below, as wide as the image and never wider than the column. The
+   caption takes the width of the image and wraps inside it (contain: inline-size keeps its text out
+   of the width of the figure); a word wider than the image breaks at a hyphen of the language of
+   the page or, failing that, anywhere, so it never stands over the figure beside it. Until 7.0.0
+   the figure was an inline table with the caption as its table caption, which a percentage could
+   not cap: a figure wider than the column of a phone made the page scroll sideways.
+   The wrapper is a block as wide as its figure, with the space a paragraph leaves below itself:
+   a figure alone in its paragraph takes the place of the paragraph (Eventgallery::replaceTag()),
+   and as an inline block two such figures of consecutive paragraphs stood side by side, the text
+   after one 7 px below it (the review of #1894, UX-15). A float class of the tag still floats it.
+   The cap of the column is said a second time with more weight: a block theme of WordPress gives
+   every child of its content a width of its own choice (max-width: the content size, one class),
+   in a stylesheet which comes after ours - and a figure of 480 px was 480 px wide on a phone. */
+.eventgallery-figure-wrapper {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-block-end: var(--eg-space-4);
+
+  div& {
+    max-width: 100%;
+  }
+
+  .eventgallery-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block: 0;
+    margin-inline: 0;
+
+    img {
+      display: block;
+    }
+
+    .eventgallery-figcaption {
+      align-self: stretch;
+      contain: inline-size;
+      text-align: center;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+
+      .eventgallery-file-title {
+        font-weight: var(--eg-weight-bold);
+        display: block;
+      }
+    }
+  }
+}

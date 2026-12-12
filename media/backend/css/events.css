@@ -1,0 +1,677 @@
+/* ------------------------------------------------------------------------------------------
+ * The event list, its batch dialog and the event picker (admin/tmpl/events/default.php,
+ * default_batch_body.php, modal.php), and at the end the event form (admin/tmpl/event/default.php,
+ * the pieces of forms.css aside). The list and the picker are built from the blocks of lists.css
+ * (eg-list-table, -heading, -name, -muted, -badges, -action, -alert, -footnote, -id,
+ * .eg-badge-warning); this file keeps only what is the event list's own. Atum's variables only,
+ * so the dark mode of the backend follows. See documentation_internal/concepts/event-screens.md.
+ * ------------------------------------------------------------------------------------------ */
+
+/* eleven columns next to the side menu: half of Atum's cell padding, and headings which may wrap,
+   so the list fits from 768 px on without scrolling sideways */
+.eg-events-table > :not(caption) > * > * {
+	padding: .5rem;
+}
+
+.eg-events-table > thead th {
+	white-space: normal;
+	vertical-align: bottom;
+}
+
+@media (min-width: 1200px) {
+	.eg-events-table > thead th {
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 767.98px) {
+	/* the four narrow cells beside the event cell leave it the rest of 390 px */
+	.eg-events-table > :not(caption) > * > * {
+		padding-right: .375rem;
+		padding-left: .375rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The event cell: the title, the folder, the own format set and watermark, the badges
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-events-folder {
+	display: block;
+	font-size: .8125rem;
+	color: var(--secondary-color);
+}
+
+/* Bootstrap's code breaks a word only when nothing else fits; a folder name without spaces would
+   then set the least width of the column and push the list sideways */
+.eg-events-folder > code {
+	color: inherit;
+	font-size: inherit;
+	overflow-wrap: anywhere;
+}
+
+/* a format set which does not sell: amber words, never the colour alone */
+.eg-events-warning-inline {
+	font-weight: 500;
+	color: var(--warning-text-emphasis);
+}
+
+/* the badge "Password", the eye which shows it and the password itself */
+.eg-events-password {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .125rem .25rem;
+}
+
+.eg-events-password__value {
+	font-size: .8125rem;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The main image: 64 x 48, a grey box with an icon for an event without images
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-events-cover-cell {
+	width: calc(64px + 1rem);
+	min-width: calc(64px + 1rem);
+}
+
+.eg-events-cover {
+	display: block;
+	width: 64px;
+	height: 48px;
+	border-radius: var(--border-radius);
+	object-fit: cover;
+	background-color: var(--tertiary-bg);
+}
+
+.eg-events-cover--none {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--secondary-color);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Cells: date, category and tags, images and hits
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-events-date,
+.eg-events-category,
+.eg-events-images {
+	font-size: .875rem;
+}
+
+.eg-events-images > a {
+	display: block;
+}
+
+/* from xl the columns have room: "143 images" and a date stay on one line */
+@media (min-width: 1200px) {
+	.eg-events-images > a,
+	.eg-events-date {
+		white-space: nowrap;
+	}
+}
+
+/* "95 images" stays together in the line of a phone */
+[data-eg-phone-line] > a {
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Buttons of a row: the eye and upload are the quiet .eg-list-action of lists.css, the eye a
+ * little smaller beside its badge; the In the shop toggle is drawn like Joomla's published circle
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-events-password__toggle {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+
+.eg-events-password__toggle[aria-pressed="true"] {
+	background-color: var(--tertiary-bg);
+}
+
+.eg-events-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	color: var(--secondary-color);
+	background-color: transparent;
+}
+
+/* in the shop: the green of Joomla's published circle; out of it the cart is crossed out */
+.eg-events-toggle--on {
+	color: var(--success, #457d54);
+}
+
+/* disabled for a user who may not change the state: the state without a hover */
+.eg-events-toggle:not(:disabled):hover,
+.eg-events-toggle:focus-visible {
+	background-color: var(--tertiary-bg);
+}
+
+/* Joomla's list-view script looks at the element clicked: the drawing must not be it */
+.eg-events-toggle > svg {
+	pointer-events: none;
+}
+
+/* under a coarse pointer every target is 44 px (the guideline of the backend design) */
+@media (pointer: coarse) {
+	.eg-events-password__toggle,
+	.eg-events-toggle {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.eg-events-check .form-check-input {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The batch dialog
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-events-batch {
+	padding-top: 1rem;
+}
+
+.eg-events-batch__intro {
+	color: var(--secondary-color);
+}
+
+.eg-events-batch__group {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.eg-events-batch__group > legend {
+	float: none;
+	margin-bottom: .5rem;
+	font-size: inherit;
+}
+
+.eg-events-batch__usergroups {
+	margin-top: .5rem;
+}
+
+/* every choice of the dialog is a target of 24 px, also where the base font is smaller (the
+ * dashboard of WordPress): the radios of the groups stand one below the other */
+.eg-events-batch__group .form-check {
+	min-height: 1.5rem;
+	margin-bottom: .25rem;
+}
+
+/* The batch dialog of the WordPress plugin is a native dialog (.eg-dialog, forms.css) of the host
+ * script, as wide as Joomla's dialog of the batch. */
+.eg-batch-dialog {
+	width: min(800px, calc(100vw - 2rem));
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The event picker (modal.php): the title is a button which picks the event
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-events-picker {
+	padding: 1rem;
+}
+
+.eg-events-picker__intro {
+	color: var(--secondary-color);
+}
+
+.eg-events-picker__pick {
+	padding: 0;
+	border: 0;
+	font-weight: 500;
+	text-align: left;
+	color: var(--link-color);
+	background: transparent;
+	cursor: pointer;
+}
+
+.eg-events-picker__pick:hover,
+.eg-events-picker__pick:focus-visible {
+	color: var(--link-hover-color, var(--link-color));
+	text-decoration: underline;
+}
+
+.eg-events-picker__state--published {
+	color: var(--success, #457d54);
+}
+
+.eg-events-picker__state--unpublished {
+	color: var(--danger, #c52827);
+}
+
+.eg-events-picker__state--pending,
+.eg-events-picker__state--expired {
+	color: var(--warning-text-emphasis);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The event form (admin/tmpl/event/default.php) on the form frame of forms.css: the strip with the
+ * event at a glance, the fields of the sources (Field\FoldertypeField) with the links of Google
+ * Photos, "Edit this set", and the gap in the toolbar before the pages of the event. See
+ * documentation_internal/concepts/event-screens.md, "The event form".
+ * ------------------------------------------------------------------------------------------ */
+
+/* Images, Upload images and Reset Hits stand apart from Save ... Close; a link button carries its
+   id on the <a> inside the toolbar element */
+body.view-event #toolbar > joomla-toolbar-button:has(> #toolbar-images) {
+	margin-inline-start: auto;
+}
+
+.eg-event-new {
+	margin-bottom: 1rem;
+}
+
+/* the event at a glance: the main image, then four tiles; on a phone the image on top and the
+   tiles 2 x 2 */
+.eg-event-glance {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-bottom: 1rem;
+	overflow: hidden;
+}
+
+@media (min-width: 768px) {
+	.eg-event-glance {
+		grid-template-columns: 120px minmax(0, 1fr);
+	}
+}
+
+.eg-event-glance__image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 5rem;
+	background-color: var(--tertiary-bg);
+}
+
+.eg-event-glance__image img {
+	display: block;
+	width: 100%;
+	height: 11rem;
+	object-fit: cover;
+}
+
+/* next to the tiles the image fills the height the tiles take; a portrait image would stretch the
+   strip otherwise */
+@media (min-width: 768px) {
+	.eg-event-glance__image {
+		position: relative;
+	}
+
+	.eg-event-glance__image img {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+	}
+}
+
+.eg-event-glance__noimage {
+	padding: .5rem;
+	font-size: .8125rem;
+	text-align: center;
+	color: var(--secondary-color);
+}
+
+.eg-event-glance__tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin: 0;
+}
+
+@media (min-width: 992px) {
+	.eg-event-glance__tiles {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.eg-event-glance__tile {
+	min-width: 0;
+	padding: .75rem 1rem;
+	border-top: 1px solid var(--border-color);
+	border-inline-start: 1px solid var(--border-color);
+	overflow-wrap: anywhere;
+}
+
+/* two columns: the first tile of a row has nothing to its left */
+.eg-event-glance__tile:nth-child(odd) {
+	border-inline-start: 0;
+}
+
+@media (min-width: 768px) {
+	.eg-event-glance__tile:nth-child(odd) {
+		border-inline-start: 1px solid var(--border-color);
+	}
+}
+
+@media (min-width: 992px) {
+	.eg-event-glance__tile {
+		border-top: 0;
+	}
+}
+
+.eg-event-glance__tile dt {
+	font-size: .8125rem;
+	font-weight: normal;
+	color: var(--secondary-color);
+}
+
+.eg-event-glance__tile dd {
+	margin: 0;
+}
+
+.eg-event-glance__value {
+	font-weight: 500;
+}
+
+.eg-event-glance__note {
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-event-glance__tile[data-eg-state="pending"] .eg-event-glance__value,
+.eg-event-glance__tile[data-eg-state="expired"] .eg-event-glance__value {
+	color: var(--warning-text-emphasis);
+}
+
+/* "Edit this set" under the format set and its hint */
+.eg-event-formatset-edit {
+	margin: -.5rem 0 1rem;
+	font-size: .875rem;
+}
+
+.eg-event-formatset-edit[hidden] {
+	display: none;
+}
+
+.eg-event-watermark-remote {
+	margin-top: -.5rem;
+}
+
+.eg-event-watermark-remote[hidden] {
+	display: none;
+}
+
+/* the album ID and "Choose album" side by side; the button keeps its words */
+.eg-source__with-button > .btn {
+	white-space: nowrap;
+}
+
+/* the shared album links of Google Photos: one row per link with its number, the address and the
+   buttons which move and remove it */
+.eg-source-links {
+	margin: -.5rem 0 1rem;
+}
+
+.eg-source-links__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+}
+
+.eg-source-links__list[hidden] {
+	display: none;
+}
+
+.eg-source-links__item {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: .5rem;
+	padding: .125rem .25rem .125rem .75rem;
+}
+
+.eg-source-links__item + .eg-source-links__item {
+	border-top: 1px solid var(--border-color);
+}
+
+.eg-source-links__number {
+	color: var(--secondary-color);
+	font-variant-numeric: tabular-nums;
+}
+
+.eg-source-links__url {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: .875rem;
+}
+
+.eg-source-links__actions {
+	display: inline-flex;
+}
+
+.eg-source-links__button {
+	padding: .25rem .5rem;
+	text-decoration: none;
+}
+
+/* the end of the list: still focusable, so a move keeps the focus where it was */
+.eg-source-links__button[aria-disabled="true"] {
+	color: var(--secondary-color);
+	opacity: .5;
+	cursor: default;
+}
+
+.eg-source-links__button--remove {
+	color: var(--danger-text-emphasis, var(--danger));
+}
+
+.eg-source-links__empty {
+	margin: 0;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-source-links__empty[hidden] {
+	display: none;
+}
+
+@media (pointer: coarse) {
+	.eg-source-links__button {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * "Choose album" of a Flickr event: the albums of the account in a dialog (.eg-dialog of
+ * forms.css; admin/layouts/eventgallery/event/flickralbums.php, media/backend/js/FlickrAlbumDialog.js).
+ * The heading, the search and the sort stay, the albums scroll: the cards of .eg-pick-card
+ * (forms.css), a grid from 576 px, a list with a small cover on a phone. The dialog is as high as
+ * its content up to a maximum - a message is a small box, a long list scrolls inside - and hangs
+ * from a fixed distance to the top, so the heading and the search stay where they are while the
+ * search makes the list shorter.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-flickr-dialog {
+	width: min(64rem, calc(100vw - 2rem));
+	max-height: min(46rem, calc(100vh - max(1rem, 8vh) - 1rem));
+	margin-block: max(1rem, 8vh) auto;
+}
+
+.eg-flickr-dialog[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.eg-flickr-dialog__account {
+	margin: .125rem 0 0;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-flickr-dialog__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: .5rem 1rem;
+	padding: .75rem 1rem .5rem;
+	border-bottom: 1px solid var(--border-color);
+}
+
+/* nothing to search or sort while it loads, without albums and after an error */
+.eg-flickr-dialog__tools[hidden] {
+	display: none;
+}
+
+.eg-flickr-dialog__search {
+	flex: 1 1 16rem;
+}
+
+.eg-flickr-dialog__sort {
+	flex: 1 1 12rem;
+	max-width: 16rem;
+}
+
+.eg-flickr-dialog__tools .form-label {
+	margin-bottom: .25rem;
+}
+
+.eg-flickr-dialog__count {
+	flex-basis: 100%;
+	min-height: 1.3em;
+	margin: 0;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+.eg-flickr-dialog__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+.eg-flickr-dialog__state {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem 1rem;
+	margin: 0;
+}
+
+.eg-flickr-dialog__state[hidden] {
+	display: none;
+}
+
+.eg-flickr-dialog__state p {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+/* the words next to the spinner wrap beside it */
+.eg-flickr-dialog__loading {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.eg-flickr-dialog .alert p {
+	margin: 0 0 .75rem;
+}
+
+/* the albums: .eg-pick-cards / .eg-pick-card of forms.css, shared with the tag dialog; here the
+   square cover, the ID, the badge over the cover and the link to Flickr beside the card's button */
+.eg-flickr-albums[hidden] {
+	display: none;
+}
+
+.eg-flickr-album {
+	position: relative;
+}
+
+.eg-flickr-album__cover {
+	aspect-ratio: 1;
+}
+
+.eg-flickr-album__id {
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+
+/* the album the event has now: the badge over the cover */
+.eg-flickr-album__chosen {
+	position: absolute;
+	top: 1rem;
+	inset-inline-start: 1rem;
+}
+
+.eg-flickr-album__chosen[hidden] {
+	display: none;
+}
+
+/* Open on Flickr: a small icon link over the corner of the cover, not part of the card's button */
+.eg-flickr-album__open {
+	position: absolute;
+	top: 1rem;
+	inset-inline-end: 1rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	border: 1px solid var(--border-color);
+	border-radius: 50%;
+	color: var(--body-color);
+	background-color: var(--body-bg);
+	text-decoration: none;
+}
+
+.eg-flickr-album__open:hover,
+.eg-flickr-album__open:focus-visible {
+	color: var(--link-color);
+}
+
+/* the glyph is Atum's mark of a link into a new tab; centred without its gap to a text */
+.eg-flickr-album__open::before {
+	padding-inline-end: 0;
+}
+
+@media (pointer: coarse) {
+	.eg-flickr-album__open {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+}
+
+/* a phone: the link at the end of the row, the badge below the name */
+@media (max-width: 575.98px) {
+	.eg-flickr-album {
+		display: flex;
+		align-items: center;
+		gap: .25rem;
+	}
+
+	.eg-flickr-album__choose {
+		flex: 1 1 auto;
+		align-items: center;
+		min-width: 0;
+	}
+
+	.eg-flickr-album__chosen {
+		position: static;
+		align-self: flex-start;
+		margin-top: .25rem;
+	}
+
+	.eg-flickr-album__open {
+		position: static;
+		flex-shrink: 0;
+		border: 0;
+	}
+}

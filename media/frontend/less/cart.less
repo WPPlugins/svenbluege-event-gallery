@@ -1,0 +1,92 @@
+/*
+ * The cart page (tmpl/cart): the rows are eg-cart-row cards, the totals an eg-summary, the
+ * promotion code an eg-card with eg-chips, the empty cart an eg-empty. What is left here is
+ * the page: the distance of the blocks, the folding of the scale prices and of the comment of
+ * an older markup (zero-height; the shipped rows use hidden), and the group of the secondary
+ * buttons. The sides are logical, so a right-to-left page mirrors the page.
+ */
+.eventgallery-cart .cart-items {
+  display: grid;
+  gap: var(--eg-space-4);
+}
+
+.eventgallery-cart .cart-summary {
+  margin-top: var(--eg-space-6);
+}
+
+.eventgallery-cart .eventgallery-cart-error,
+.eventgallery-cart .eventgallery-cart-notice {
+  margin-bottom: var(--eg-space-4);
+}
+
+.eventgallery-cart .secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+  margin-inline-end: auto;
+}
+
+.eventgallery-cart .scaleprices {
+  margin-top: var(--eg-space-2);
+}
+
+.eventgallery-cart .scaleprices,
+.eventgallery-cart .comment-area {
+  transition: height var(--eg-duration-slow) var(--eg-ease);
+}
+
+.eventgallery-cart .zero-height {
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
+.eventgallery-cart .zero-height textarea {
+  display: none;
+}
+
+.eventgallery-emptycart {
+  margin-bottom: var(--eg-space-6);
+}
+
+/* the promotion code: the card below the summary, the chips of the codes in a row */
+.eventgallery-promotioncode {
+  margin-block: var(--eg-space-5) 0;
+  margin-inline: auto 0;
+  max-width: 36rem;
+}
+
+.eventgallery-promotioncode .eg-field {
+  margin: 0;
+}
+
+.promotioncode-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+}
+
+.promotioncode-input-group .eg-input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.promotioncode-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+  list-style: none;
+  margin: var(--eg-space-4) 0 0;
+  padding: 0;
+}
+
+.promotioncode-list .name,
+.promotioncode-list .reason {
+  font-size: var(--eg-text-sm);
+}
+
+@media (width < @eg-bp-sm) {
+  .eventgallery-promotioncode {
+    max-width: none;
+  }
+}

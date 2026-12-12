@@ -1,0 +1,710 @@
+/* ------------------------------------------------------------------------------------------
+ * The edit forms of the backend: cards with a heading, labels above the fields, the hint of a
+ * field below it, and from lg a right column of 340 px for publishing and related records; below
+ * lg one column in the order of the markup. The cards come from the snippet form/card
+ * (admin/tmpl/snippets/form/card.php); the first page built on it is the format set page.
+ * Atum's variables only, so the dark mode of the backend follows. See
+ * documentation_internal/concepts/backend-design.md, "Forms".
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-form-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	align-items: start;
+}
+
+@media (min-width: 992px) {
+	.eg-form-layout {
+		grid-template-columns: minmax(0, 1fr) 340px;
+	}
+}
+
+.eg-form-layout__main,
+.eg-form-layout__side {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.eg-form-card {
+	margin-bottom: 0;
+}
+
+.eg-form-card__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25rem .75rem;
+}
+
+.eg-form-card__header h2 {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+/* a summary next to the heading ("8 of 16 formats · 3 tabs"); :where keeps the rule weak, so the
+   own class of such an element (the badges of the system check) decides */
+.eg-form-card__header > :where(:not(h2)) {
+	margin: 0;
+	font-size: .875rem;
+	font-weight: normal;
+	color: var(--secondary-color);
+}
+
+/* a link at the end of the header ("All orders" of the recent orders) */
+.eg-form-card__header > a {
+	margin-left: auto;
+	color: var(--link-color);
+}
+
+/* labels above the fields: Atum puts them left of the field in a 240 px column. The same in the
+   tabs below the cards (.eg-form-tabs), which hold the settings changed less often, and in the
+   inline editor of the image list (.eg-files-quickedit). */
+.eg-form-card .control-group,
+.eg-form-tabs .control-group,
+.eg-files-quickedit .control-group {
+	display: block;
+	margin-bottom: 1rem;
+}
+
+/* showon hides a field with the class "hidden"; the rule above would show it again */
+.eg-form-card .control-group.hidden,
+.eg-form-tabs .control-group.hidden,
+.eg-files-quickedit .control-group.hidden {
+	display: none;
+}
+
+.eg-form-card .control-group .control-label,
+.eg-form-tabs .control-group .control-label,
+.eg-files-quickedit .control-group .control-label {
+	inline-size: auto;
+	padding: 0 0 .25rem;
+}
+
+.eg-form-card .control-group .controls,
+.eg-form-tabs .control-group .controls,
+.eg-files-quickedit .control-group .controls {
+	min-inline-size: 0;
+}
+
+.eg-form-card .control-group .controls + div,
+.eg-form-tabs .control-group .controls + div,
+.eg-files-quickedit .control-group .controls + div {
+	margin: 0;
+}
+
+/* the tabs span the page; their fields keep the width of a card */
+.eg-form-tabs {
+	margin-top: 1rem;
+}
+
+.eg-form-tabs .control-group {
+	max-width: 48rem;
+}
+
+.eg-form-tabs .eg-form-tabs__intro,
+.eg-form-tabs .eg-form-status {
+	margin-bottom: 1rem;
+}
+
+.eg-form-card__body > :last-child,
+.eg-form-card__body > .control-group:last-child {
+	margin-bottom: 0;
+}
+
+/* one sentence of help under a field or a part of a card */
+.eg-form-hint {
+	margin: 0;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+/* a line which is only there while it is true: amber, with an icon and words, never the colour alone */
+.eg-form-status {
+	display: flex;
+	align-items: flex-start;
+	gap: .5rem;
+	margin: 0;
+	padding: .5rem .75rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	font-size: .875rem;
+}
+
+.eg-form-status > [class^="icon-"] {
+	flex-shrink: 0;
+	margin-top: .2rem;
+}
+
+.eg-form-status--warning {
+	border-color: var(--warning-border-subtle);
+	color: var(--warning-text-emphasis);
+	background-color: var(--warning-bg-subtle);
+}
+
+.eg-form-status--warning a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* a line which says what to do next ("Save the event once ...", "No S3 account yet ...") */
+.eg-form-status--info {
+	border-color: var(--info-border-subtle);
+	color: var(--info-text-emphasis);
+	background-color: var(--info-bg-subtle);
+}
+
+.eg-form-status--info a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.eg-form-status[hidden] {
+	display: none;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Segments: one choice of a few options as a row of segments ("Source": Local, S3 Storage, Flickr,
+ * Google Photos). Radio buttons in a fieldset whose legend is the label; Bootstrap's .btn-check
+ * keeps the input in the page for the keyboard and a screen reader, its label is the segment.
+ * Two columns on a phone, one row from md.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-form-segments {
+	min-width: 0;
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 0;
+}
+
+.eg-form-segments__legend {
+	float: none;
+	width: auto;
+	margin: 0 0 .25rem;
+	padding: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+/* the lines between the segments are the background showing through the gaps */
+.eg-form-segments__options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1px;
+	margin-bottom: .25rem;
+	overflow: hidden;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--border-color);
+}
+
+/* an odd number of segments: the last one takes the whole row of the two columns, no empty cell */
+.eg-form-segments .eg-form-segments__option:last-of-type:nth-of-type(odd) {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+	.eg-form-segments__options {
+		display: inline-flex;
+		flex-wrap: wrap;
+		max-width: 100%;
+	}
+}
+
+.eg-form-segments .eg-form-segments__option {
+	margin: 0;
+	padding: .375rem 1rem;
+	border: 0;
+	border-radius: 0;
+	background-color: var(--body-bg);
+	color: var(--body-color);
+	white-space: normal;
+}
+
+.eg-form-segments .eg-form-segments__option:hover {
+	background-color: var(--tertiary-bg);
+	color: var(--body-color);
+}
+
+/* the chosen source: the colours of the text and the page swapped, in the light and the dark mode */
+.eg-form-segments .btn-check:checked + .eg-form-segments__option {
+	background-color: var(--body-color);
+	color: var(--body-bg);
+}
+
+.eg-form-segments .btn-check:focus-visible + .eg-form-segments__option {
+	position: relative;
+	z-index: 1;
+	outline: 2px solid var(--focus, currentColor);
+	outline-offset: -4px;
+	box-shadow: none;
+}
+
+@media (pointer: coarse) {
+	.eg-form-segments .eg-form-segments__option {
+		min-height: 2.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Who changed the record and when: read-only lines under the fields of the Publishing card
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-form-record {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: .25rem .75rem;
+	margin: 0;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border-color);
+	font-size: .875rem;
+}
+
+/* the lines of a record (the snippet form/record) keep the gap of a field to what is above
+   them - also after the check of an account, which ends without one */
+.eg-form-card__body > .eg-form-record {
+	margin-top: 1rem;
+}
+
+.eg-form-record dt {
+	font-weight: normal;
+	color: var(--secondary-color);
+}
+
+.eg-form-record dd {
+	margin: 0;
+}
+
+.eg-form-record__by {
+	display: block;
+	color: var(--secondary-color);
+}
+
+/* a text next to the heading which says what the object is - on a line of its own */
+.eg-form-card__header > .eg-form-card__intro {
+	flex-basis: 100%;
+}
+
+/* two fields side by side from md ("Price" and "Tax Rate"), one below the other on a phone */
+.eg-form-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	column-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+	.eg-form-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* a row the page shows only while it matters (Price Type and Price Scope); display: grid would
+   beat the hidden attribute */
+.eg-form-row[hidden] {
+	display: none;
+}
+
+/* a part of a card with a heading of its own ("Quantity prices and packages") */
+.eg-form-section {
+	margin: 0 0 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border-color);
+}
+
+.eg-form-section__heading {
+	margin: 0 0 .25rem;
+	font-size: 1rem;
+	font-weight: 500;
+}
+
+.eg-form-section__hint {
+	margin-bottom: .75rem;
+}
+
+.eg-form-section > .eg-form-row:last-child .control-group {
+	margin-bottom: 0;
+}
+
+/* fields which answer one question together ("Offered for": images, videos), one hint below them */
+.eg-form-subgroup {
+	margin-bottom: 1rem;
+}
+
+.eg-form-subgroup__label {
+	margin: 0 0 .25rem;
+	font-weight: 500;
+}
+
+.eg-form-subgroup .control-group {
+	margin-bottom: .5rem;
+}
+
+/* a select with a link next to it ("Manage groups") */
+.eg-form-select-link {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem 1rem;
+}
+
+.eg-form-select-link > select {
+	flex: 1 1 14rem;
+	min-width: 0;
+}
+
+/* a number with its unit (Administrator\Field\AmountField): the currency, "%" */
+.eg-form-amount {
+	max-width: 16rem;
+}
+
+/* a number without a unit, for example the rule of a surcharge */
+.eg-form-number {
+	max-width: 16rem;
+}
+
+@media (pointer: coarse) {
+	.eg-form-select-link > a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The language switcher of a localizable field (Administrator\Field\LanguageSwitcher,
+ * backend/js/LanguageSwitcher.js): a row of language pills, the input of the selected language,
+ * a count line. The inputs of the other languages stay in the page, visually hidden; an editor
+ * is hidden. The state of a language is a word and a glyph (check, empty circle), never the
+ * colour alone. See documentation_internal/concepts/backend-design.md, "Forms".
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-langswitch__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25rem;
+	margin: 0 0 .5rem;
+}
+
+.eg-langswitch__tab {
+	display: inline-flex;
+	align-items: center;
+	gap: .3rem;
+	min-height: 1.75rem;
+	max-width: 100%;
+	padding: .125rem .625rem;
+	border: var(--form-control-border, 1px solid var(--border-color));
+	border-radius: var(--border-radius);
+	background-color: var(--body-bg);
+	color: var(--body-color);
+	font-size: .8125rem;
+	line-height: 1.25;
+	text-align: start;
+	cursor: pointer;
+}
+
+.eg-langswitch__tab:hover {
+	background-color: var(--tertiary-bg);
+}
+
+/* the selected language: the colours of the text and the page swapped, in the light and the dark
+   mode. Two classes, because Atum paints every [aria-selected="true"] of a tab set in its accordion
+   view (the event form on a phone) with the page colour. */
+.eg-langswitch .eg-langswitch__tab[aria-selected="true"] {
+	border-color: var(--body-color);
+	background-color: var(--body-color);
+	color: var(--body-bg);
+}
+
+.eg-langswitch__tab:focus-visible {
+	outline: 2px solid var(--focus, currentColor);
+	outline-offset: 2px;
+}
+
+.eg-langswitch__glyph {
+	flex-shrink: 0;
+}
+
+.eg-langswitch__glyph[hidden],
+.eg-langswitch__missing[hidden] {
+	display: none;
+}
+
+.eg-langswitch__panel {
+	position: relative;
+}
+
+.eg-langswitch__count {
+	margin: .25rem 0 0;
+	font-size: .875rem;
+	color: var(--secondary-color);
+}
+
+@media (pointer: coarse) {
+	.eg-langswitch__tab {
+		min-height: 2.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The form of a payment method, shipping method or surcharge (tmpl/snippets/methods/form.php):
+ * the stored settings of the provider, read-only under "Technical details"
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-method-technical__data {
+	max-height: 20rem;
+	margin-bottom: .75rem;
+	padding: .75rem;
+	overflow: auto;
+	font-size: .8125rem;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--tertiary-bg);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The form of a watermark (tmpl/watermark/default.php): the preview on the two samples, as wide
+ * as the right column, on a neutral grey while a new picture loads
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-watermark-preview__sample {
+	margin: 0 0 .75rem;
+}
+
+.eg-watermark-preview__sample > img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--tertiary-bg);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * GDPR (admin/tmpl/gdpr/default.php): the address with its label and help, the button next to
+ * it from sm and below it on a phone. See documentation_internal/concepts/gdpr.md.
+ * ------------------------------------------------------------------------------------------ */
+
+/* label, input and help are cells of the grid, so the button can take the row of the input:
+   a fixed offset breaks where the label has another height (the dashboard of WordPress) */
+.eg-gdpr__form {
+	display: grid;
+	justify-items: start;
+}
+
+.eg-gdpr__field {
+	display: contents;
+}
+
+.eg-gdpr__field > * {
+	grid-column: 1;
+	justify-self: stretch;
+	max-width: 32rem;
+}
+
+.eg-gdpr__submit {
+	margin-top: .75rem;
+}
+
+@media (min-width: 576px) {
+	.eg-gdpr__form {
+		grid-template-columns: minmax(0, 32rem) auto;
+		column-gap: 1rem;
+	}
+
+	.eg-gdpr__submit {
+		grid-column: 2;
+		grid-row: 2;
+		align-self: center;
+		margin-top: 0;
+	}
+}
+
+/* the dashboard of WordPress takes the bullets and the indent of a list away (common.css) */
+.eg-gdpr__places {
+	list-style: disc;
+	padding-inline-start: 1.25rem;
+	margin-bottom: .75rem;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Import / Export
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-transfer__field {
+	max-width: 36rem;
+	margin-bottom: 1rem;
+}
+
+.eg-transfer__report th,
+.eg-transfer__report td {
+	vertical-align: baseline;
+}
+
+.eg-transfer__report td {
+	font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------------------------------
+ * A dialog: a native <dialog class="eg-dialog"> with a header (the heading, a note, the close
+ * button at the end), a body and a footer with the buttons at the end - "Number the images" of the
+ * image list, "Sold images" of the sales statistics. A page sets only its width.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-dialog {
+	max-height: calc(100vh - 2rem);
+	padding: 0;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	color: var(--body-color);
+	background-color: var(--body-bg);
+	box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .2);
+}
+
+.eg-dialog::backdrop {
+	background-color: rgba(0, 0, 0, .45);
+}
+
+.eg-dialog__header,
+.eg-dialog__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25rem .75rem;
+	padding: .75rem 1rem;
+}
+
+.eg-dialog__header {
+	border-bottom: 1px solid var(--border-color);
+}
+
+.eg-dialog__header h2 {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+.eg-dialog__header .btn-close {
+	margin-left: auto;
+	align-self: center;
+}
+
+.eg-dialog__body {
+	padding: 1rem;
+}
+
+.eg-dialog__footer {
+	justify-content: flex-end;
+	border-top: 1px solid var(--border-color);
+}
+
+/* ------------------------------------------------------------------------------------------
+ * The cards of a choice in a dialog: the albums of "Choose album" (events.css) and the events and
+ * images of the tag dialog (tagdialog.css). A grid from 576 px, a list with a small cover at the
+ * start on a phone. The whole card is the button which chooses; the choice there is now
+ * (aria-current="true") has an outline and the badge .eg-pick-card__chosen, words not colour alone.
+ * A dialog adds only what is its own, such as the shape of the cover.
+ * ------------------------------------------------------------------------------------------ */
+
+.eg-pick-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.eg-pick-cards > li {
+	min-width: 0;
+}
+
+.eg-pick-card {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	width: 100%;
+	height: 100%;
+	padding: .5rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	color: inherit;
+	background-color: var(--body-bg);
+	text-align: start;
+}
+
+.eg-pick-card:hover {
+	background-color: var(--tertiary-bg);
+}
+
+.eg-pick-card:focus-visible {
+	outline: 2px solid var(--focus, currentColor);
+	outline-offset: 2px;
+}
+
+.eg-pick-card[aria-current="true"] {
+	border-color: var(--link-color);
+	box-shadow: 0 0 0 1px var(--link-color);
+}
+
+.eg-pick-card__cover {
+	display: block;
+	flex-shrink: 0;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: calc(var(--border-radius) / 2);
+	background-color: var(--tertiary-bg);
+}
+
+.eg-pick-card__texts {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+/* at most two lines of the name; a name without spaces breaks anywhere */
+.eg-pick-card__name {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow-wrap: anywhere;
+	font-weight: 500;
+}
+
+/* the lines below the name: a date, a number, an ID */
+.eg-pick-card__meta {
+	font-size: .8125rem;
+	color: var(--secondary-color);
+}
+
+.eg-pick-card__chosen {
+	color: var(--body-bg);
+	background-color: var(--link-color);
+}
+
+/* a phone: one card per row, the cover of 4 rem at the start, the texts next to it */
+@media (max-width: 575.98px) {
+	.eg-pick-cards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: .5rem;
+	}
+
+	.eg-pick-card {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: .75rem;
+	}
+
+	.eg-pick-card__cover {
+		width: 4rem;
+	}
+}

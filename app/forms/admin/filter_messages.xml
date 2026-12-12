@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The search tools of the image reports (admin/tmpl/messages/default.php): the search and the
+    order, newest or oldest first. MessagesModel reads the search as filter.search and the order as
+    list.fullordering. See documentation_internal/concepts/image-reports.md.
+-->
+<form>
+    <fields name="filter">
+        <field
+            name="search"
+            type="text"
+            inputmode="search"
+            label="COM_EVENTGALLERY_MESSAGES_SEARCH_LABEL"
+            description="COM_EVENTGALLERY_MESSAGES_SEARCH_DESC"
+            hint="JSEARCH_FILTER"
+        />
+    </fields>
+    <fields name="list">
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            onchange="this.form.submit();"
+            default="a.created DESC"
+            validate="options"
+            >
+            <option value="a.created DESC">COM_EVENTGALLERY_MESSAGES_SORT_NEWEST</option>
+            <option value="a.created ASC">COM_EVENTGALLERY_MESSAGES_SORT_OLDEST</option>
+        </field>
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="20"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

@@ -1,0 +1,414 @@
+{
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Category": [
+                "Kategorie"
+            ],
+            "No": [
+                "Nein"
+            ],
+            "Yes": [
+                "Ja"
+            ],
+            "Default (from Settings)": [
+                "Standard (aus den Einstellungen)"
+            ],
+            "Layout of the images": [
+                "Layout der Bilder"
+            ],
+            "How the page of an event shows its images.": [
+                "Wie die Seite eines Events seine Bilder zeigt."
+            ],
+            "Image list": [
+                "Bilderliste"
+            ],
+            "Grid": [
+                "Raster"
+            ],
+            "Tiles": [
+                "Kacheln"
+            ],
+            "Squares": [
+                "Quadrate"
+            ],
+            "Image list with image pages": [
+                "Bilderliste mit Bildseiten"
+            ],
+            "Large image with thumbnails": [
+                "Großes Bild mit Thumbnails"
+            ],
+            "The list": [
+                "Die Liste"
+            ],
+            "Layout": [
+                "Layout"
+            ],
+            "How the events are shown.": [
+                "Wie die Events angezeigt werden."
+            ],
+            "Cards": [
+                "Karten"
+            ],
+            "Text list": [
+                "Textliste"
+            ],
+            "Order": [
+                "Reihenfolge"
+            ],
+            "Which event comes first.": [
+                "Welches Event zuerst kommt."
+            ],
+            "The order of the events": [
+                "Die Reihenfolge der Events"
+            ],
+            "Date, newest first": [
+                "Datum, neueste zuerst"
+            ],
+            "Date, oldest first": [
+                "Datum, älteste zuerst"
+            ],
+            "Name, A to Z": [
+                "Name, A bis Z"
+            ],
+            "Name, Z to A": [
+                "Name, Z bis A"
+            ],
+            "Events per page": [
+                "Events pro Seite"
+            ],
+            "More events get a second page. 0 shows all events on one page; empty is the setting of the site.": [
+                "Mehr Events kommen auf eine zweite Seite. 0 zeigt alle Events auf einer Seite; leer nimmt die Einstellung der Website."
+            ],
+            "Intro text": [
+                "Einleitungstext"
+            ],
+            "A text above the list.": [
+                "Ein Text über der Liste."
+            ],
+            "What a card shows": [
+                "Was eine Karte zeigt"
+            ],
+            "Show the date": [
+                "Datum anzeigen"
+            ],
+            "Show the text": [
+                "Text anzeigen"
+            ],
+            "Show the number of images": [
+                "Anzahl der Bilder anzeigen"
+            ],
+            "Show the number of visits": [
+                "Anzahl der Besuche anzeigen"
+            ],
+            "Hide the cover of an event with a password": [
+                "Titelbild eines Events mit Passwort ausblenden"
+            ],
+            "Yes shows a lock in place of the cover image.": [
+                "Ja zeigt ein Schloss anstelle des Titelbilds."
+            ],
+            "Hide the cover of an event for some users": [
+                "Titelbild eines Events für bestimmte Nutzer ausblenden"
+            ],
+            "Yes shows a lock in place of the cover image of an event which only some user roles may see.": [
+                "Ja zeigt ein Schloss anstelle des Titelbilds eines Events, das nur bestimmte Benutzerrollen sehen dürfen."
+            ],
+            "The pages of the events": [
+                "Die Seiten der Events"
+            ],
+            "Cut the images into pages": [
+                "Bilder auf Seiten aufteilen"
+            ],
+            "Yes shows a part of the images and links to the next page; No shows all images of an event on one page.": [
+                "Ja zeigt einen Teil der Bilder und verlinkt auf die nächste Seite; Nein zeigt alle Bilder eines Events auf einer Seite."
+            ],
+            "Images per page": [
+                "Bilder pro Seite"
+            ],
+            "For an event which is cut into pages. Empty is the setting of the site.": [
+                "Für ein Event, dessen Bilder auf Seiten aufgeteilt sind. Leer nimmt die Einstellung der Website."
+            ],
+            "Show a way back to the list": [
+                "Weg zurück zur Liste anzeigen"
+            ],
+            "Yes shows a link to this list above the images of an event.": [
+                "Ja zeigt über den Bildern eines Events einen Link zu dieser Liste."
+            ],
+            "The layout \"Image list\"": [
+                "Das Layout „Bilderliste“"
+            ],
+            "Height of a row": [
+                "Höhe einer Zeile"
+            ],
+            "In pixels. Empty is the setting of the site.": [
+                "In Pixeln. Leer nimmt die Einstellung der Website."
+            ],
+            "Height of the first image": [
+                "Höhe des ersten Bildes"
+            ],
+            "In rows: 2 makes the first cover two rows high. Empty is the setting of the site.": [
+                "In Zeilen: 2 macht das erste Titelbild zwei Zeilen hoch. Leer nimmt die Einstellung der Website."
+            ],
+            "The categories": [
+                "Die Kategorien"
+            ],
+            "The category the page starts at: the slugs of the categories from the top, joined by a slash, as the screen Event Gallery > Categories lists them - for example landscapes/islands. Empty starts at the top and shows all categories.": [
+                "Die Kategorie, bei der die Seite beginnt: die Slugs der Kategorien von oben, durch einen Schrägstrich verbunden, wie der Bildschirm Event Gallery > Kategorien sie auflistet – zum Beispiel landschaften/inseln. Leer beginnt ganz oben und zeigt alle Kategorien."
+            ],
+            "Layout of the subcategories": [
+                "Layout der Unterkategorien"
+            ],
+            "How the categories below a category are shown.": [
+                "Wie die Kategorien unterhalb einer Kategorie angezeigt werden."
+            ],
+            "Text links": [
+                "Textlinks"
+            ],
+            "Show the section headlines": [
+                "Abschnittsüberschriften anzeigen"
+            ],
+            "Yes shows \"Subcategories\" above the categories and \"Galleries\" above the events of a category.": [
+                "Ja zeigt „Unterkategorien“ über den Kategorien und „Galerien“ über den Events einer Kategorie."
+            ],
+            "Show the number of galleries": [
+                "Anzahl der Galerien anzeigen"
+            ],
+            "Yes shows how many events a category below has.": [
+                "Ja zeigt, wie viele Events eine Kategorie darunter hat."
+            ],
+            "Count the galleries of the subcategories too": [
+                "Galerien der Unterkategorien mitzählen"
+            ],
+            "Yes counts the events of the subcategories into the number of a category.": [
+                "Ja zählt die Events der Unterkategorien zur Anzahl einer Kategorie."
+            ],
+            "Show the galleries of the subcategories": [
+                "Galerien der Unterkategorien anzeigen"
+            ],
+            "Yes lists the events of the subcategories with the events of a category.": [
+                "Ja listet die Events der Unterkategorien zusammen mit den Events einer Kategorie auf."
+            ],
+            "The events of a category": [
+                "Die Events einer Kategorie"
+            ],
+            "The event": [
+                "Das Event"
+            ],
+            "This block is": [
+                "Dieser Block ist"
+            ],
+            "A gallery shows some images of the event wherever you put it. The page of the event shows all of it - its name, its text, its images, and the password form of an event with a password - and makes this page the address of the event: once per page, on a published page.": [
+                "Eine Galerie zeigt einige Bilder des Events, wo immer du sie einfügst. Die Seite des Events zeigt alles davon – Name, Text, Bilder und das Passwortformular eines Events mit Passwort – und macht diese Seite zur Adresse des Events: einmal pro Seite, auf einer veröffentlichten Seite."
+            ],
+            "A gallery": [
+                "Eine Galerie"
+            ],
+            "The page of the event": [
+                "Die Seite des Events"
+            ],
+            "Show": [
+                "Anzeigen"
+            ],
+            "The images of the event, or its name or its text.": [
+                "Die Bilder des Events oder seinen Namen oder seinen Text."
+            ],
+            "Images": [
+                "Bilder"
+            ],
+            "Name": [
+                "Name"
+            ],
+            "Text": [
+                "Text"
+            ],
+            "Which text": [
+                "Welcher Text"
+            ],
+            "Full text": [
+                "Gesamter Text"
+            ],
+            "The images": [
+                "Die Bilder"
+            ],
+            "Simple thumbnails take the width and the aspect ratio below. \"Large image with thumbnails\" shows the images one by one above a strip of thumbnails. \"Hidden\" shows nothing, but adds the images to the lightbox which an image of the same event opens.": [
+                "Einfache Thumbnails nehmen die Breite und das Seitenverhältnis von unten. „Großes Bild mit Thumbnails“ zeigt die Bilder einzeln über einem Streifen aus Thumbnails. „Ausgeblendet“ zeigt nichts, nimmt die Bilder aber in die Lightbox auf, die ein Bild desselben Events öffnet."
+            ],
+            "Simple thumbnails": [
+                "Einfache Thumbnails"
+            ],
+            "Hidden, for the lightbox only": [
+                "Ausgeblendet, nur für die Lightbox"
+            ],
+            "When clicked": [
+                "Beim Klick"
+            ],
+            "What a visitor gets after a click on an image. The page of the event needs a page of this site which shows the event: a list of events, or the page of the event itself.": [
+                "Was ein Besucher nach einem Klick auf ein Bild bekommt. Die Seite des Events braucht eine Seite dieser Website, die das Event zeigt: eine Liste von Events oder die Seite des Events selbst."
+            ],
+            "Open the lightbox": [
+                "Lightbox öffnen"
+            ],
+            "Open the page of the event": [
+                "Seite des Events öffnen"
+            ],
+            "Number of images": [
+                "Anzahl der Bilder"
+            ],
+            "0 shows all images of the event.": [
+                "0 zeigt alle Bilder des Events."
+            ],
+            "Images to skip": [
+                "Zu überspringende Bilder"
+            ],
+            "How many images at the start of the event are left out.": [
+                "Wie viele Bilder am Anfang des Events ausgelassen werden."
+            ],
+            "Width of an image": [
+                "Breite eines Bildes"
+            ],
+            "The width of each thumbnail in pixels.": [
+                "Die Breite jedes Thumbnails in Pixeln."
+            ],
+            "Aspect ratio": [
+                "Seitenverhältnis"
+            ],
+            "Original keeps the shape of each image; the others crop the images to the same shape.": [
+                "Original behält die Form jedes Bildes; die anderen schneiden die Bilder auf dieselbe Form zu."
+            ],
+            "Original": [
+                "Original"
+            ],
+            "In rows: 2 makes the first image two rows high.": [
+                "In Zeilen: 2 macht das erste Bild zwei Zeilen hoch."
+            ],
+            "Show as a slider": [
+                "Als Slider anzeigen"
+            ],
+            "The images move through slides instead of standing next to each other.": [
+                "Die Bilder laufen durch Slides, statt nebeneinander zu stehen."
+            ],
+            "Rows per slide": [
+                "Zeilen pro Slide"
+            ],
+            "Next slide after": [
+                "Nächster Slide nach"
+            ],
+            "In milliseconds; 0 waits for a visitor to move on.": [
+                "In Millisekunden; 0 wartet, bis ein Besucher weiterschaltet."
+            ],
+            "Cart buttons": [
+                "Warenkorb-Buttons"
+            ],
+            "Each image gets the button which puts it into the cart, where your site sells.": [
+                "Jedes Bild bekommt den Button, der es in den Warenkorb legt, wo deine Website verkauft."
+            ],
+            "In rows: 2 makes the first image two rows high. Empty is the setting of the site.": [
+                "In Zeilen: 2 macht das erste Bild zwei Zeilen hoch. Leer nimmt die Einstellung der Website."
+            ],
+            "The image": [
+                "Das Bild"
+            ],
+            "The image with its title and caption": [
+                "Das Bild mit Titel und Bildunterschrift"
+            ],
+            "Its title": [
+                "Sein Titel"
+            ],
+            "Its caption": [
+                "Seine Bildunterschrift"
+            ],
+            "Its ID": [
+                "Seine ID"
+            ],
+            "Nothing: a plain image": [
+                "Nichts: ein schlichtes Bild"
+            ],
+            "Width": [
+                "Breite"
+            ],
+            "The width of the image in pixels.": [
+                "Die Breite des Bildes in Pixeln."
+            ],
+            "Crop to a square": [
+                "Auf ein Quadrat zuschneiden"
+            ],
+            "Cart button": [
+                "Warenkorb-Button"
+            ],
+            "The image gets the button which puts it into the cart, where your site sells.": [
+                "Das Bild bekommt den Button, der es in den Warenkorb legt, wo deine Website verkauft."
+            ],
+            "The form": [
+                "Das Formular"
+            ],
+            "Instructions": [
+                "Hinweistext"
+            ],
+            "What visitors read above the password field, for example where they got the password or whom to ask for it. Empty is a sentence of Event Gallery.": [
+                "Was Besucher über dem Passwortfeld lesen, zum Beispiel woher sie das Passwort haben oder wen sie danach fragen. Leer ist ein Satz von Event Gallery."
+            ],
+            "Event": [
+                "Event"
+            ],
+            "The events of this site, by their names.": [
+                "Die Events dieser Website, nach ihren Namen."
+            ],
+            "Loading the events …": [
+                "Events werden geladen …"
+            ],
+            "The folder name of the event, as the command \"wp eventgallery events\" lists it.": [
+                "Der Ordnername des Events, wie ihn der Befehl „wp eventgallery events“ auflistet."
+            ],
+            "Type the folder name of the event and press Enter. The list of the events of this site is shown to users who may edit the posts of others, like editors: ask one of them for the folder name.": [
+                "Gib den Ordnernamen des Events ein und drücke die Eingabetaste. Die Liste der Events dieser Website sehen Nutzer, die die Beiträge anderer bearbeiten dürfen, zum Beispiel Redakteure: Frage einen von ihnen nach dem Ordnernamen."
+            ],
+            "— Choose an event —": [
+                "— Event auswählen —"
+            ],
+            "%s (no event of this site)": [
+                "%s (kein Event dieser Website)"
+            ],
+            "Image": [
+                "Bild"
+            ],
+            "The published images of the event, in its order.": [
+                "Die veröffentlichten Bilder des Events in seiner Reihenfolge."
+            ],
+            "Loading the images …": [
+                "Bilder werden geladen …"
+            ],
+            "The file name of the image with its ending, like image.jpg.": [
+                "Der Dateiname des Bildes mit Endung, zum Beispiel bild.jpg."
+            ],
+            "— Choose an image —": [
+                "— Bild auswählen —"
+            ],
+            "%s (no published image of this event)": [
+                "%s (kein veröffentlichtes Bild dieses Events)"
+            ],
+            "Choose an event and one of its images.": [
+                "Wähle ein Event und eines seiner Bilder aus."
+            ],
+            "Choose the event this block shows.": [
+                "Wähle das Event aus, das dieser Block zeigt."
+            ],
+            "With these settings the block shows nothing on the page.": [
+                "Mit diesen Einstellungen zeigt der Block nichts auf der Seite."
+            ],
+            "This block makes the page the event access page of your site: visitors enter the password of an event here and are taken to that event - or to a list to choose from, when the password opens more than one. Hand out the address of this page together with a password.": [
+                "Dieser Block macht die Seite zur Zugangsseite der Events deiner Website: Besucher geben hier das Passwort eines Events ein und gelangen zu diesem Event – oder zu einer Liste zur Auswahl, wenn das Passwort mehr als eines öffnet. Gib die Adresse dieser Seite zusammen mit einem Passwort weiter."
+            ],
+            "This block is the page of the event. On the published page visitors get the name of the event as the heading, its text and all its images - cut into pages where the settings say so - and, for an event with a password, the form which takes the password. Below: its first images in the layout of the page.": [
+                "Dieser Block ist die Seite des Events. Auf der veröffentlichten Seite sehen Besucher den Namen des Events als Überschrift, seinen Text und alle seine Bilder – auf Seiten aufgeteilt, wo die Einstellungen es sagen – und bei einem Event mit Passwort das Formular, das das Passwort entgegennimmt. Unten: seine ersten Bilder im Layout der Seite."
+            ],
+            "This block names its event by a number with more digits than a browser holds exactly (it reads about %s), so the editor cannot tell which event it is. Choose the event again. Until then this page cannot be saved here: the block would lose its event. To keep the number as it is, write it between quotes in the code editor.": [
+                "Dieser Block nennt sein Event mit einer Zahl mit mehr Stellen, als ein Browser genau halten kann (er liest etwa %s), deshalb kann der Editor nicht erkennen, welches Event gemeint ist. Wähle das Event erneut aus. Bis dahin kann diese Seite hier nicht gespeichert werden: Der Block würde sein Event verlieren. Um die Zahl unverändert zu lassen, schreibe sie im Code-Editor in Anführungszeichen."
+            ]
+        }
+    }
+}

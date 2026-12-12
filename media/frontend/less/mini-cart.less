@@ -1,0 +1,28 @@
+/*
+ * The place of the mini cart on a page. The module keeps its card where the site owner put it
+ * and no distance below it. The mini cart of a component page is a bar at the bottom of the
+ * window (components/bar.less, eg-bar--cart; minicart/CartBar.ts moves it to the end of the
+ * body): it takes no room in the page, so nothing moves when it appears (until 7.0.0 it was a
+ * card above the list which pushed the gallery down when the cart answered). On an event page
+ * its toggle is the cart button of the buy bar and the bar stays hidden - one bar, whose height
+ * selection.less gives the end of the page. Where the bar shows - alone, or on top of a buy bar
+ * of an override from before which has no place for the cart button - the page keeps its end
+ * clear of the bars, and the buy bar leaves its shadow to the bar on top of it. A card printed
+ * by an override of snippets/cart.php from before keeps its distance to the list below while it
+ * shows; the card of the module none (one selector which leaves the module out: a second rule
+ * which set the margin of the module back to 0 lost to the specificity of the first, and the
+ * module stood with 32 px of nothing below its card).
+ */
+.eventgallery-minicart-container:not(.eventgallery-minicart-dock, .eventgallery-minicart-module):has(.eventgallery-minicart:not([hidden])) {
+  margin-bottom: var(--eg-space-6);
+}
+
+/* while the bar shows: not while the cart is empty, nor while it steps back for a cart module
+   which can be seen (minicart/CartBar.ts hides the bar itself then) */
+body:has(.eventgallery-minicart-dock > .eventgallery-minicart:not([hidden]) > .eg-bar--cart:not([hidden])) {
+  padding-bottom: ~"calc(var(--eg-buy-bar-height, 0px) + var(--eg-cart-bar-height, 0px) + var(--eg-space-3))";
+}
+
+body:has(.eventgallery-minicart-dock > .eventgallery-minicart:not([hidden]) > .eg-bar--cart:not([hidden])) .eventgallery-buy-bar {
+  box-shadow: none;
+}

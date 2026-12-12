@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	The form of one event (admin/tmpl/event/default.php): one fieldset per card - Basics, "Where the
+	images come from" and "Who can see it" in the main column, Publishing, Organisation and Selling
+	in the right column - and the tabs below the cards: "Image order", "Sharing & downloads" and
+	"Search engines". The hint of a field is its description; the view sets the hints which depend
+	on the site (the default format set, the default watermark, the links to the methods). See
+	documentation_internal/concepts/event-screens.md, "The event form".
+-->
+<form name="event" addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+	<fieldset name="basics" label="COM_EVENTGALLERY_EVENT_CARD_BASICS">
+		<field name="id" type="hidden" default="0" label="JGLOBAL_FIELD_ID_LABEL"
+			readonly="true" class="readonly"
+			description="JGLOBAL_FIELD_ID_DESC"/>
+		<field name="name" type="hidden" default="com_eventgallery.event" label="JGLOBAL_FIELD_ID_LABEL"
+			readonly="true" class="readonly"
+			description="JGLOBAL_FIELD_ID_DESC"/>
+
+		<field name="description"
+			   type="localizabletext"
+			   inputtype="text"
+			   label="COM_EVENTGALLERY_EVENTS_DISPLAYNAME"
+			   description="COM_EVENTGALLERY_EVENTS_DISPLAYNAME_DESCRIPTION"
+			   required="true"
+			   validate=""
+			   filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+		/>
+
+		<field name="text"
+			   type="localizableeditor"
+			   inputtype="text"
+			   label="COM_EVENTGALLERY_EVENTS_TEXT"
+			   description="COM_EVENTGALLERY_EVENTS_TEXT_DESCRIPTION"
+			   required="false"
+			   validate=""
+			   filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+			   buttons="true"
+			   height="300"
+		/>
+	</fieldset>
+
+	<!-- The source: Administrator\Field\FoldertypeField renders the segments of the sources and the
+		 fields of each one and posts jform[folder] and the fields below, which are listed here only
+		 so that they pass the validation of the form. -->
+	<fieldset name="source" label="COM_EVENTGALLERY_EVENT_CARD_SOURCE">
+		<field name="folder"
+			   type="foldertype"
+			   label="COM_EVENTGALLERY_EVENTS_SOURCE_LABEL"
+			   required="true"
+			   validate=""
+		/>
+		<field name="foldertypeid" type="formvalidationdummy" hidden="true"/>
+		<field name="googlephotossharedpageurl" type="formvalidationdummy" hidden="true"/>
+		<field name="flickraccountid" type="formvalidationdummy" hidden="true"/>
+		<field name="s3accountid" type="formvalidationdummy" hidden="true"/>
+		<field name="flickrtitle" type="formvalidationdummy" hidden="true"/>
+	</fieldset>
+
+	<fieldset name="access" label="COM_EVENTGALLERY_EVENT_CARD_ACCESS">
+		<!-- Joomla's password field: type="password" with its button which shows the password;
+			 new-password keeps the browser from filling in the password of the login -->
+		<field name="password"
+			   type="password"
+			   label="COM_EVENTGALLERY_EVENTS_PASSWORD"
+			   description="COM_EVENTGALLERY_EVENTS_PASSWORD_DESCRIPTION"
+			   autocomplete="new-password"
+			   required="false"
+			   validate=""
+		/>
+
+		<field name="passwordhint"
+			   type="localizabletext"
+			   inputtype="text"
+			   label="COM_EVENTGALLERY_EVENTS_PASSWORDHINT"
+			   description="COM_EVENTGALLERY_EVENTS_PASSWORDHINT_DESCRIPTION"
+			   required="false"
+			   validate=""
+			   filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+		/>
+
+		<field name="usergroups"
+			   type="usergrouplist"
+			   layout="joomla.form.field.list-fancy-select"
+			   default=""
+			   multiple="true"
+			   label="COM_EVENTGALLERY_EVENTS_USERGROUPS"
+			   description="COM_EVENTGALLERY_EVENTS_USERGROUPS_DESCRIPTION"
+		/>
+	</fieldset>
+
+	<fieldset name="publishing" label="COM_EVENTGALLERY_EVENT_CARD_PUBLISHING">
+		<field name="published" type="radio" layout="joomla.form.field.radio.switcher" default="0"
+			   label="COM_EVENTGALLERY_EVENTS_PUBLISHED" description="COM_EVENTGALLERY_EVENT_PUBLISHED_HINT">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+
+		<field name="date"
+			   type="calendar"
+			   default="NOW"
+			   label="COM_EVENTGALLERY_EVENTS_EVENT_DATE"
+			   description="COM_EVENTGALLERY_EVENTS_EVENT_DATE_DESCRIPTION"
+			   translateformat="true"
+			   showtime="true"
+			   filter="user_utc"
+		/>
+
+		<field name="publish_up"
+			   type="calendar"
+			   label="COM_EVENTGALLERY_PUBLISH_UP_LABEL"
+			   description="COM_EVENTGALLERY_EVENT_PUBLISH_UP_HINT"
+			   translateformat="true"
+			   showtime="true"
+			   size="22"
+			   filter="user_utc"
+		/>
+
+		<field name="publish_down"
+			   type="calendar"
+			   label="COM_EVENTGALLERY_PUBLISH_DOWN_LABEL"
+			   description="COM_EVENTGALLERY_EVENT_PUBLISH_DOWN_HINT"
+			   translateformat="true"
+			   showtime="true"
+			   size="22"
+			   filter="user_utc"
+		/>
+	</fieldset>
+
+	<fieldset name="organisation" label="COM_EVENTGALLERY_EVENT_CARD_ORGANISATION">
+		<field name="catid"
+			   type="categoryedit"
+			   extension="com_eventgallery"
+			   label="JCATEGORY"
+			   addfieldprefix="Joomla\Component\Categories\Administrator\Field"
+			   description="COM_EVENTGALLERY_EVENT_CATEGORY_HINT"
+		/>
+
+		<field name="tags" type="tag"
+			   label="JTAG"
+			   hint="COM_EVENTGALLERY_TAGS_PLACEHOLDER"
+			   description="COM_EVENTGALLERY_EVENT_TAGS_HINT"
+			   multiple="true"
+			   mode="ajax"
+		/>
+	</fieldset>
+
+	<fieldset name="selling" label="COM_EVENTGALLERY_EVENT_CARD_SELLING">
+		<field name="cartable" type="radio" layout="joomla.form.field.radio.switcher" default="0"
+			   label="COM_EVENTGALLERY_EVENTS_CARTABLE" description="COM_EVENTGALLERY_EVENTS_CARTABLE_DESCRIPTION">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+
+		<!-- the first option 0, "Default set (X)": no set of its own, the event follows the default set;
+			 keepcurrent: an unpublished set which the event names stays in the select, so a save
+			 does not replace it without being asked -->
+		<field name="imagetypesetid"
+			   type="imagetypeset"
+			   keepcurrent="true"
+			   label="COM_EVENTGALLERY_EVENTS_IMAGETYPESET"
+			   description="COM_EVENTGALLERY_EVENTS_IMAGETYPESET_DESCRIPTION"
+			   required="false"
+			   validate=""
+		/>
+
+		<!-- defaultwatermark: for an event the option -1 means the default watermark of the site -->
+		<field name="watermarkid"
+			   type="watermark"
+			   defaultwatermark="true"
+			   label="COM_EVENTGALLERY_EVENTS_WATERMARK"
+			   description="COM_EVENTGALLERY_EVENTS_WATERMARK_DESCRIPTION"
+			   required="false"
+			   validate=""
+		/>
+	</fieldset>
+
+	<fieldset name="sorting" label="COM_EVENTGALLERY_EVENT_OPTIONS_SORTINGS_LABEL" description="COM_EVENTGALLERY_EVENT_OPTIONS_SORTINGS_DESC">
+		<field name="sortattribute" type="list" default="" label="COM_EVENTGALLERY_EVENT_SORT_BY" description="COM_EVENTGALLERY_EVENT_SORT_BY_HINT">
+			<option value="">JGLOBAL_USE_GLOBAL</option>
+			<option value="ordering">COM_EVENTGALLERY_FILE_SORTING_ATTRIBUTE_ORDERING</option>
+			<option value="file">COM_EVENTGALLERY_FILE_SORTING_ATTRIBUTE_FILENAME</option>
+			<option value="creation_date">COM_EVENTGALLERY_FILE_SORTING_ATTRIBUTE_CREATION_DATE</option>
+		</field>
+
+		<field name="sortdirection" type="list" default="" label="COM_EVENTGALLERY_EVENT_SORT_DIRECTION" description="COM_EVENTGALLERY_EVENT_SORT_DIRECTION_HINT">
+			<option value="">JGLOBAL_USE_GLOBAL</option>
+			<option value="asc">COM_EVENTGALLERY_FILE_SORTING_DIRECTION_ASC</option>
+			<option value="desc">COM_EVENTGALLERY_FILE_SORTING_DIRECTION_DESC</option>
+		</field>
+
+		<field name="shuffle_images" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_EVENTGALLERY_OPTIONS_COMMON_SHUFFLEIMAGES_LABEL" description="COM_EVENTGALLERY_EVENT_SHUFFLE_HINT">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+	</fieldset>
+    <fields name="attribs">
+		<fieldset name="basic" label="COM_EVENTGALLERY_EVENT_OPTIONS">
+			<field
+				name="use_social_sharing"
+				type="radio"
+				layout="joomla.form.field.radio.switcher"
+				default="1"
+				label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_BUTTON_LABEL"
+				description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_BUTTON_DESCRIPTION"
+				labelclass="control-label">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="use_social_sharing_facebook" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+			            label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_FACEBOOK_LABEL"
+			      description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_FACEBOOK_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="use_social_sharing_twitter" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+			            label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_TWITTER_LABEL"
+			      description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_TWITTER_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="use_social_sharing_linkedin" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+			            label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_LINKEDIN_LABEL"
+			      description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_LINKEDIN_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="use_social_sharing_pinterest" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+			            label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_PINTEREST_LABEL"
+			      description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_PINTEREST_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="use_social_sharing_email" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+			            label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_LABEL"
+			      description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="use_social_sharing_email_image" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+			            label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_IMAGE_LABEL"
+			      description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_IMAGE_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="use_image_reporting" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+				   label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_IMAGE_REPORTING_LABEL"
+				   description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_IMAGE_REPORTING_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field type="spacer" name="spacer_social_sharing_download" label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_DOWNLOAD_SPACER_LABEL"/>
+
+			<field name="use_social_sharing_download" type="radio" layout="joomla.form.field.radio.switcher" default="1"
+			            label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_DOWNLOAD_LABEL"
+			      description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_DOWNLOAD_DESCRIPTION">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field name="download_original_images_usergroupids"
+				   type="usergrouplist"
+				   default=""
+				   multiple="true"
+				   label="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_USERGROUP_LABEL"
+				   description="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_USERGROUP_OVERRIDE_DESCRIPTION"
+				   showon="use_social_sharing_download:1">
+				<option value="">JGLOBAL_USE_GLOBAL</option>
+			</field>
+
+
+
+
+		</fieldset>
+	</fields>
+	<fields name="metadata">
+		<fieldset name="metadata" label="COM_EVENTGALLERY_EVENT_METADATA">
+			<field name="metakey" type="localizabletext" inputtype="textarea"
+				label="JFIELD_META_KEYWORDS_LABEL" description="JFIELD_META_KEYWORDS_DESC"
+				rows="3" cols="30" />
+
+			<field name="metadesc" type="localizabletext" inputtype="textarea"
+				label="JFIELD_META_DESCRIPTION_LABEL" description="JFIELD_META_DESCRIPTION_DESC"
+				rows="3" cols="30" />
+		</fieldset>
+	</fields>
+</form>

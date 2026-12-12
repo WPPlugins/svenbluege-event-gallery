@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The search tools of the download log (admin/tmpl/downloadlog/default.php). DownloadlogModel reads
+    the filters as filter.* and the order as list.fullordering; the month and year of the period show
+    only for the periods which need them, from and to only for "From - to". See
+    documentation_internal/concepts/download-log.md.
+-->
+<form addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fields name="filter">
+        <field
+            name="search"
+            type="text"
+            inputmode="search"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_SEARCH_LABEL"
+            description="COM_EVENTGALLERY_DOWNLOADLOG_SEARCH_DESC"
+            hint="JSEARCH_FILTER"
+        />
+        <field
+            name="type"
+            type="downloadlogfilter"
+            kind="type"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_TYPE"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_DOWNLOADLOG_FILTER_TYPE</option>
+        </field>
+        <field
+            name="who"
+            type="list"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_HEADING_WHO"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_DOWNLOADLOG_FILTER_WHO</option>
+            <option value="user">COM_EVENTGALLERY_DOWNLOADLOG_WHO_USERS</option>
+            <option value="buyer">COM_EVENTGALLERY_DOWNLOADLOG_WHO_BUYERS</option>
+            <option value="guest">COM_EVENTGALLERY_DOWNLOADLOG_WHO_GUESTS</option>
+        </field>
+        <field
+            name="bots"
+            type="list"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_FILTER_BOTS_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_DOWNLOADLOG_BOTS_INCLUDED</option>
+            <option value="no">COM_EVENTGALLERY_DOWNLOADLOG_BOTS_NO</option>
+            <option value="only">COM_EVENTGALLERY_DOWNLOADLOG_BOTS_ONLY</option>
+        </field>
+        <field
+            name="period"
+            type="list"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_FILTER_PERIOD_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_DOWNLOADLOG_PERIOD_ANY</option>
+            <option value="today">COM_EVENTGALLERY_DOWNLOADLOG_PERIOD_TODAY</option>
+            <option value="7d">COM_EVENTGALLERY_DOWNLOADLOG_PERIOD_7D</option>
+            <option value="30d">COM_EVENTGALLERY_DOWNLOADLOG_PERIOD_30D</option>
+            <option value="month">COM_EVENTGALLERY_DOWNLOADLOG_PERIOD_MONTH</option>
+            <option value="year">COM_EVENTGALLERY_DOWNLOADLOG_PERIOD_YEAR</option>
+            <option value="range">COM_EVENTGALLERY_DOWNLOADLOG_PERIOD_RANGE</option>
+        </field>
+        <field
+            name="month"
+            type="downloadlogfilter"
+            kind="month"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_MONTH"
+            onchange="this.form.submit();"
+            showon="period:month"
+            >
+            <option value="">COM_EVENTGALLERY_DOWNLOADLOG_FILTER_MONTH</option>
+        </field>
+        <field
+            name="year"
+            type="downloadlogfilter"
+            kind="year"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_YEAR"
+            onchange="this.form.submit();"
+            showon="period:month,year"
+            >
+            <option value="">COM_EVENTGALLERY_DOWNLOADLOG_FILTER_YEAR</option>
+        </field>
+        <field
+            name="from"
+            type="calendar"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_FROM"
+            hint="COM_EVENTGALLERY_DOWNLOADLOG_FROM"
+            format="%Y-%m-%d"
+            filter="string"
+            onchange="this.form.submit();"
+            showon="period:range"
+        />
+        <field
+            name="to"
+            type="calendar"
+            label="COM_EVENTGALLERY_DOWNLOADLOG_TO"
+            hint="COM_EVENTGALLERY_DOWNLOADLOG_TO"
+            format="%Y-%m-%d"
+            filter="string"
+            onchange="this.form.submit();"
+            showon="period:range"
+        />
+    </fields>
+    <fields name="list">
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            onchange="this.form.submit();"
+            default="dl.created DESC"
+            validate="options"
+            >
+            <option value="dl.created DESC">COM_EVENTGALLERY_DOWNLOADLOG_SORT_NEWEST</option>
+            <option value="dl.created ASC">COM_EVENTGALLERY_DOWNLOADLOG_SORT_OLDEST</option>
+        </field>
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="20"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

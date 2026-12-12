@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The form to send an image by email (tmpl/singleimage/sharemail.php). The fields print the
+    controls of the design system (eg-input, eg-textarea) with their help linked by
+    aria-describedby; the name and the address of the sender may be filled in by the browser
+    (autocomplete), the address of the recipient not. The data privacy checkbox is printed by
+    hand.
+-->
+<form name="sharemail" addfieldpath="/components/com_eventgallery/src/Field">
+    <fieldset name="sharemail">
+        <field name="recipient_email"
+               type="html5text"
+               inputtype="email"
+               label="COM_EVENTGALLERY_SHAREMAIL_RECIPIENT_EMAIL_LABEL"
+               class="eg-input validate-email"
+               description="COM_EVENTGALLERY_SHAREMAIL_RECIPIENT_EMAIL_DESCRIPTION"
+               placeholder="COM_EVENTGALLERY_SHAREMAIL_RECIPIENT_EMAIL_PLACEHOLDER"
+               required="true"
+               validate="email"
+                />
+        <field name="sender_name"
+               type="html5text"
+               inputtype="text"
+               autocomplete="name"
+               label="COM_EVENTGALLERY_SHAREMAIL_SENDER_NAME_LABEL"
+               class="eg-input"
+               description="COM_EVENTGALLERY_SHAREMAIL_SENDER_NAME_DESCRIPTION"
+               placeholder="COM_EVENTGALLERY_SHAREMAIL_SENDER_NAME_PLACEHOLDER"
+               maxlength="100"
+               filter="string"
+               required="false"
+                />
+        <field name="sender_email"
+               type="html5text"
+               inputtype="email"
+               autocomplete="email"
+               label="COM_EVENTGALLERY_SHAREMAIL_SENDER_EMAIL_LABEL"
+               class="eg-input validate-email"
+               description="COM_EVENTGALLERY_SHAREMAIL_SENDER_EMAIL_DESCRIPTION"
+               placeholder="COM_EVENTGALLERY_SHAREMAIL_SENDER_EMAIL_PLACEHOLDER"
+               required="false"
+               validate="email"
+                />
+        <field name="message"
+               type="egtextarea"
+               label="COM_EVENTGALLERY_SHAREMAIL_MESSAGE_LABEL"
+               class="eg-textarea"
+               description="COM_EVENTGALLERY_SHAREMAIL_MESSAGE_DESCRIPTION"
+               placeholder="COM_EVENTGALLERY_SHAREMAIL_MESSAGE_PLACEHOLDER"
+               maxlength="1000"
+               filter="string"
+               required="false"
+               rows="5"
+                />
+        <field name="accept_data_privacy" type="checkbox"
+               label="COM_EVENTGALLERY_SHAREMAIL_ACCEPT_DATA_PRIVACY_LABEL"
+               class="eg-check"
+               description="COM_EVENTGALLERY_SHAREMAIL_ACCEPT_DATA_PRIVACY_DESC" value="" required="true"
+        />
+        <field name="captcha" type="captcha" validate="captcha"
+               label="COM_EVENTGALLERY_MESSAGES_CAPTCHA_LABEL"
+               class=""
+               description="COM_EVENTGALLERY_MESSAGES_CAPTCHA_DESC" >
+        </field>
+    </fieldset>
+</form>

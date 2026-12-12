@@ -1,0 +1,1270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+
+    <fieldset name="general" label="COM_EVENTGALLERY_OPTIONS_TAB_GENERAL">
+
+        <field type="note" filter="unset" name="eg_section_general_main" class="eg-options-section" label="COM_EVENTGALLERY_EVENTS_OPTIONS_GENERAL_LABEL"
+               description="COM_EVENTGALLERY_EVENTS_OPTIONS_GENERAL_DESC"/>
+        <field name="admin_usergroup"
+               type="usergrouplist"
+               default="8"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_ADMINUSERGROUP_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_ADMINUSERGROUP_DESCRIPTION"/>
+
+
+        <field name="eventgallery_default_usergroup"
+               type="usergrouplist"
+               default="1"
+               multiple="true"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_DEFAULTUSERGROUP_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_DEFAULTUSERGROUP_DESCRIPTION"/>
+
+        <field name="show_usergroup_protected_events_in_list" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWUSERGROUPSPECIFICEVENTSINLIST_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWUSERGROUPSPECIFICEVENTSINLIST_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="enable_downloadlog" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_DOWNLOADLOG_CONFIG_LABEL"
+               description="COM_EVENTGALLERY_DOWNLOADLOG_CONFIG_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="default_folder_type_id"
+               type="foldertypelist"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_DEFAULT_FOLDER_TYPE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_DEFAULT_FOLDER_TYPE_DESCRIPTION"/>
+
+        <field name="color_scheme" type="list" default="template"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_COLOR_SCHEME_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_COLOR_SCHEME_DESCRIPTION">
+            <option value="template">COM_EVENTGALLERY_OPTIONS_COMMON_COLOR_SCHEME_TEMPLATE</option>
+            <option value="light">COM_EVENTGALLERY_OPTIONS_COMMON_COLOR_SCHEME_LIGHT</option>
+            <option value="dark">COM_EVENTGALLERY_OPTIONS_COMMON_COLOR_SCHEME_DARK</option>
+            <option value="auto">COM_EVENTGALLERY_OPTIONS_COMMON_COLOR_SCHEME_AUTO</option>
+        </field>
+
+        <field name="use_caching" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_CACHING_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_CACHING_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+    
+
+        <field type="note" filter="unset" name="eg_section_image" class="eg-options-section" label="COM_EVENTGALLERY_EVENTS_OPTIONS_IMAGE_LABEL"
+               description="COM_EVENTGALLERY_EVENTS_OPTIONS_IMAGE_DESC"/>
+        <field name="image_quality" type="number" min="40" max="95" step="1" default="80"
+               filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_THUMBNAIL_QUALITY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_THUMBNAIL_QUALITY_DESC"/>
+
+        <field name="use_sharpening" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USESHARPENING_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USESHARPENING_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_sharpening_for_originalsize" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USESHARPENING_FOR_ORIGINALSIZE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USESHARPENING_FOR_ORIGINALSIZE_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="image_sharpenMatrix"
+               type="text"
+               default="[[-1,-1,-1],[-1,16,-1],[-1,-1,-1]]"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHARPINGMATRIX_LABEL"
+               rows="1"
+               cols="50"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHARPINGMATRIX_DESCRIPTION"/>
+
+        <field name="use_autorotate" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEAUTOROTATE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEAUTOROTATE_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="image_url_bust" type="text" default=""
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_THUMBNAIL_URL_BUST_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_THUMBNAIL_URL_BUST_DESC"/>
+
+        <field name="use_iptc_data" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_IPTC_DATA_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_IPTC_DATA_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="overwrite_with_iptc_data" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_OVERWRITE_WITH_IPTC_DATA_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_OVERWRITE_WITH_IPTC_DATA_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_lazyloading_for_images" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_LAZYLOADING_FOR_IMAGES_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_LAZYLOADING_FOR_IMAGES_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_watermark_for_mainimages" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_WATERMARK_FOR_MAINIMAGE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_WATERMARK_FOR_MAINIMAGE_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="upload_image_doresize" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_UPLOAD_DORESIZE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_UPLOAD_DORESIZE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="upload_image_resize_size" type="number" default="2000"
+               label="COM_EVENTGALLERY_OPTIONS_UPLOAD_RESIZE_SIZE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_UPLOAD_RESIZE_SIZE_LABEL_DESC"/>
+
+        <field type="spacer" name="spacer_image_local_images" label="COM_EVENTGALLERY_OPTIONS_IMAGE_SPACE_LOCAL_IMAGES_LABEL"/>
+
+        <field name="use_precalculated_thumbnails_for_local_files" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_PRECALCULATED_THUMBNAILS_FOR_LOCAL_IMAGES_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_PRECALCULATED_THUMBNAILS_FOR_LOCAL_IMAGES_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="thumbnails_as_webp" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_THUMBNAILS_AS_WEBP_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_THUMBNAILS_AS_WEBP_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_legacy_image_rendering" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_LEGACY_IMAGE_RENDERING_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_LEGACY_IMAGE_RENDERING_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_htacces_to_protect_original_files" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_HTACCESS_FILE_TO_PROTECT_ORIGINAL_FILES_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_HTACCESS_FILE_TO_PROTECT_ORIGINAL_FILES_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+    </fieldset>
+
+    <fieldset name="gallery" label="COM_EVENTGALLERY_OPTIONS_TAB_GALLERY"
+              description="COM_EVENTGALLERY_OPTIONS_TAB_GALLERY_DESC">
+
+        <field type="note" filter="unset" name="eg_section_categories" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_CATEGORIES"
+               description="COM_EVENTGALLERY_OPTIONS_CATEGORIES_DESC"/>
+        <field name="show_items_per_category_count_recursive" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_ITEMS_PER_CATEGORY_COUNT_RECURSIVE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_ITEMS_PER_CATEGORY_COUNT_RECURSIVE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="show_items_per_category_recursive" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_ITEMS_PER_CATEGORY_RECURSIVE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_ITEMS_PER_CATEGORY_RECURSIVE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="show_category_subcategories_headline" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_CATEGORY_SUBCATEGORIES_HEADLINE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_CATEGORY_SUBCATEGORIES_HEADLINE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="show_items_per_category_count" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_ITEMS_PER_CATEGORY_COUNT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_ITEMS_PER_CATEGORY_COUNT_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+    
+
+        <field type="note" filter="unset" name="eg_section_events" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_LAYOUT_EVENTS_LIST"
+               description="COM_EVENTGALLERY_OPTIONS_LAYOUT_EVENTS_LIST_DESC"/>
+
+        <field name="greetings"
+               id="greetings"
+               type="localizabletext"
+               inputtype="textarea"
+               default=""
+               label="COM_EVENTGALLERY_OPTIONS_EVENTS_GREETING_LABEL"
+               rows="3"
+               cols="50"
+               description="COM_EVENTGALLERY_OPTIONS_EVENTS_GREETING_DESC"
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"
+        />
+
+
+        <field type="spacer" name="events_content_options" label="COM_EVENTGALLERY_OPTIONS_EVENTS_SPACER_CONTENT"/>
+
+
+        <field name="show_imagecount" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGECOUNT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGECOUNT_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="show_eventhits" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_EVENTHITS_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_EVENTHITS_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+
+        <field type="spacer" name="events_navigation_options"
+               label="COM_EVENTGALLERY_OPTIONS_EVENTS_SPACER_NAVIGATION"/>
+
+        <field name="sort_events_by" type="list" default="ordering"
+               label="COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_EVENTS_BY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_EVENTS_BY_DESC">
+            <option value="ordering">COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_EVENTS_BY_ORDERING</option>
+            <option value="date_asc">COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_EVENTS_BY_DATE_ASC</option>
+            <option value="date_desc">COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_EVENTS_BY_DATE_DESC</option>
+            <option value="name_asc">COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_EVENTS_BY_NAME_ASC</option>
+            <option value="name_desc">COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_EVENTS_BY_NAME_DESC</option>
+        </field>
+
+
+        <field name="tags" type="tag" label="JTAG" mode="ajax" class="small"
+               hint="COM_EVENTGALLERY_TAGS_PLACEHOLDER" multiple="true"/>
+
+        <field name="catid"
+               type="categoryedit"
+               addfieldprefix="Joomla\Component\Categories\Administrator\Field"
+               extension="com_eventgallery"
+               label="JCATEGORY"
+               description="JFIELD_CATEGORY_DESC"
+               required="false"
+        >
+            <option value="">JNONE</option>
+        </field>
+
+        <field name="max_events_per_page" type="text" default="12"
+               label="COM_EVENTGALLERY_OPTIONS_EVENTS_MAX_EVENTS_PER_PAGE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENTS_MAX_EVENTS_PER_PAGE_DESC"/>
+
+        <field name="hide_mainimage_for_password_protected_event" type="radio" class="btn-group btn-group-yesno"
+               layout="joomla.form.field.radio.switcher"
+               default="0"
+               label="COM_EVENTGALLERY_OPTIONS_HIDE_MAINIMAGE_FOR_PASSWORD_PROTECTED_EVENT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_HIDE_MAINIMAGE_FOR_PASSWORD_PROTECTED_EVENT_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="hide_mainimage_for_usergroup_protected_event" type="radio" class="btn-group btn-group-yesno"
+               layout="joomla.form.field.radio.switcher"
+               default="0"
+               label="COM_EVENTGALLERY_OPTIONS_HIDE_MAINIMAGE_FOR_USERGROUP_PROTECTED_EVENT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_HIDE_MAINIMAGE_FOR_USERGROUP_PROTECTED_EVENT_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+   
+
+        <field type="note" filter="unset" name="eg_section_event" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_LAYOUT_EVENT"
+               description="COM_EVENTGALLERY_OPTIONS_LAYOUT_EVENT_DESC"/>
+        <field type="spacer" name="event_layout_options" label="COM_EVENTGALLERY_OPTIONS_EVENTS_SPACER_LAYOUT"/>
+
+        <field name="event_header_tag" type="list" class="" default="H1"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_HEAD_TAG_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_HEAD_TAG_DESC">
+            <option value="H1">H1</option>
+            <option value="H2">H2</option>
+            <option value="H3">H3</option>
+            <option value="H4">H4</option>
+            <option value="H5">H5</option>
+            <option value="H6">H6</option>
+        </field>
+
+        <field type="spacer" name="event_content_options" label="COM_EVENTGALLERY_OPTIONS_EVENTS_SPACER_CONTENT"/>
+
+        <field name="show_exif" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_EXIF_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_EXIF_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="show_date" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_DATE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_DATE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="show_text" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_TEXT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_TEXT_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="show_image_filename" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWIMAGEFILENAME_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWIMAGEFILENAME_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="show_image_title" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWIMAGETITLE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWIMAGETITLE_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="show_image_caption" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWIMAGECAPTION_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWIMAGECAPTION_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+
+        <field type="spacer" name="event_navigation_options" label="COM_EVENTGALLERY_OPTIONS_EVENTS_SPACER_NAVIGATION"/>
+
+        <field name="use_back_button" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_USE_BACK_BUTTON_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_USE_BACK_BUTTON_LABEL_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="shuffle_images" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHUFFLEIMAGES_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHUFFLEIMAGES_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="sort_files_by_column" type="list" default="ordering"
+               label="COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_FILES_BY_COLUMN_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_FILES_BY_COLUMN_DESC">
+            <option value="ordering">COM_EVENTGALLERY_FILE_SORTING_ATTRIBUTE_ORDERING</option>
+            <option value="file">COM_EVENTGALLERY_FILE_SORTING_ATTRIBUTE_FILENAME</option>
+            <option value="creation_date">COM_EVENTGALLERY_FILE_SORTING_ATTRIBUTE_CREATION_DATE</option>
+        </field>
+
+        <field name="sort_files_by_direction" type="list" default="ASC"
+               label="COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_FILES_BY_DIRECTION_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_FILES_BY_DIRECTION_DESC">
+            <option value="ASC">COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_FILES_BY_DIRECTION_ASCENDING</option>
+            <option value="DESC">COM_EVENTGALLERY_OPTIONS_EVENTS_SORT_FILES_BY_DIRECTION_DESCENDING</option>
+        </field>
+
+        <field name="max_images_per_page" type="text" default="20"
+               label="COM_EVENTGALLERY_OPTIONS_EVENTS_MAX_IMAGES_PER_PAGE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENTS_MAX_IMAGES_PER_PAGE_DESC"/>
+
+        <field name="use_event_paging" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_USE_PAGING_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_USE_PAGING_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+    
+
+        <field type="note" filter="unset" name="eg_section_lightbox" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_LIGHTBOX_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_LIGHTBOX_DESC"/>
+        <!--<field name="lightbox_navgation_fade_delay"
+               type="number" default="0"
+               label="COM_EVENTGALLERY_OPTIONS_LIGHTBOX_NAV_FADE_DELAY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_LIGHTBOX_NAV_FADE_DELAY_DESC"/>-->
+
+        <field type="spacer" name="spacer_lightbox_slideshow" label="COM_EVENTGALLERY_OPTIONS_SLIDESHOW_LABEL"/>
+
+        <field name="use_lightbox_slideshow" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_USE_LIGHTBOX_SLIDESHOW_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_USE_LIGHTBOX_SLIDESHOW_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="use_lightbox_slideshow_autoplay" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_USE_LIGHTBOX_SLIDESHOW_AUTOPLAY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_USE_LIGHTBOX_SLIDESHOW_AUTOPLAY_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="lightbox_slideshow_speed"
+               type="number" default="3000"
+               label="COM_EVENTGALLERY_OPTIONS_USE_LIGHTBOX_SLIDESHOW_SPEED_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_USE_LIGHTBOX_SLIDESHOW_SPEED_DESC"/>
+
+        <field name="do_track_image_hits" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_DO_TRACK_LIGHTBOX_IMAGE_HITS_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_DO_TRACK_LIGHTBOX_IMAGE_HITS_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+    </fieldset>
+
+    <fieldset name="layouts" label="COM_EVENTGALLERY_OPTIONS_TAB_LAYOUTS"
+              description="COM_EVENTGALLERY_OPTIONS_TAB_LAYOUTS_DESC">
+
+        <field type="note" filter="unset" name="eg_section_layouts_default" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_LAYOUTS_DEFAULTS"
+               description="COM_EVENTGALLERY_OPTIONS_LAYOUTS_DEFAULTS_DESC"/>
+        <field name="layoutpreview_event" type="layoutpreview" set="event" field="event_layout" filter="unset"/>
+        <field
+                name="event_layout"
+                type="componentlayout"
+                label="COM_EVENTGALLERY_OPTIONS_EVENT_LAYOUT_LABEL"
+                description="COM_EVENTGALLERY_OPTIONS_EVENT_LAYOUT_DESC"
+                class="form-select"
+                menuitems="true"
+                extension="com_eventgallery"
+                view="event"
+                default="_:imagelist"
+                useglobal="false"
+        />
+        <field name="layoutpreview_events" type="layoutpreview" set="events" field="events_layout" filter="unset"/>
+        <field name="events_layout" type="list" default="default" label="COM_EVENTGALLERY_OPTIONS_EVENTS_LAYOUT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENTS_LAYOUT_DESC">
+            <option value="default">COM_EVENTGALLERY_OPTIONS_EVENTS_LAYOUT_DEFAULT</option>
+            <option value="tiles">COM_EVENTGALLERY_OPTIONS_EVENTS_LAYOUT_TILES</option>
+            <option value="list">COM_EVENTGALLERY_OPTIONS_EVENTS_LAYOUT_SIMPLE_LIST</option>
+            <option value="imagelist">COM_EVENTGALLERY_OPTIONS_EVENTS_LAYOUT_IMAGELIST</option>
+        </field>
+        <field name="layoutpreview_categories" type="layoutpreview" set="categories" field="categories_layout" filter="unset"/>
+        <field name="categories_layout" type="list" default="textlinks"
+               label="COM_EVENTGALLERY_OPTIONS_CATEGORY_LAYOUT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_CATEGORY_LAYOUT_DESC">
+            <option value="tiles">COM_EVENTGALLERY_OPTIONS_CATEGORY_LAYOUT_TILES</option>
+            <option value="textlinks">COM_EVENTGALLERY_OPTIONS_CATEGORY_LAYOUT_SIMPLE_LIST</option>
+        </field>
+
+        <field type="note" filter="unset" name="eg_section_image_lists" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_LAYOUTS_IMAGE_LISTS"
+               description="COM_EVENTGALLERY_OPTIONS_LAYOUTS_IMAGE_LISTS_DESC"/>
+        <field name="image_list_narrow_row_share" type="number" min="10" max="100" step="5" default="50"
+               filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_IMAGE_LIST_NARROW_ROW_SHARE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_IMAGE_LIST_NARROW_ROW_SHARE_DESC"/>
+
+        <field type="note" filter="unset" name="eg_section_categories_tiles" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_LAYOUTS_CATEGORIES_TILES"/>
+        <field
+                name="breakpoints_category_tiles"
+                type="breakpointeditor"
+                label="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_LABEL"
+                description="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_DESC"
+                default='{"breakpoints": []}'
+        />
+
+        <field type="note" filter="unset" name="eg_section_events_tiles" class="eg-options-section" label="COM_EVENTGALLERY_OPTIONS_LAYOUTS_EVENTS_TILES"/>
+        <field
+                name="breakpoints_events_tiles"
+                type="breakpointeditor"
+                label="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_LABEL"
+                description="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_DESC"
+                default='{"breakpoints": []}'
+        />
+
+        <field type="note" filter="unset" name="eg_section_events_imagelist" class="eg-options-section" label="COM_EVENTGALLERY_LAYOUT_EVENTS_IMAGE_LIST"
+               description="COM_EVENTGALLERY_LAYOUT_EVENTS_IMAGE_LIST_DESC"/>
+        <field name="events_image_list_thumbnail_height" id="events_image_list_thumbnail_height" type="number"
+               min="0" max="1000" step="10" default="250" filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_DESC"/>
+        <field name="events_image_list_thumbnail_first_item_height" id="events_image_list_thumbnail_first_item_height"
+               type="integer" first="1" last="10" step="1" default="2"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_FIRSTITEM_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_FIRSTITEM_DESC"/>
+    
+
+        <field type="note" filter="unset" name="eg_section_event_tiles" class="eg-options-section" label="COM_EVENTGALLERY_LAYOUT_EVENT_TILES"
+               description="COM_EVENTGALLERY_LAYOUT_EVENT_TILES_MESSAGE"/>
+        <field
+                name="breakpoints_event_tiles"
+                type="breakpointeditor"
+                label="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_LABEL"
+                description="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_DESC"
+                default='{"breakpoints": []}'
+        />
+    
+
+        <field type="note" filter="unset" name="eg_section_event_grid" class="eg-options-section" label="COM_EVENTGALLERY_LAYOUT_EVENT_GRID_LIST"
+               description="COM_EVENTGALLERY_LAYOUT_EVENT_GRID_LIST_MESSAGE"/>
+        <field
+                name="breakpoints_event_grid"
+                type="breakpointeditor"
+                label="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_LABEL"
+                description="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_DESC"
+                default='{"breakpoints": []}'
+        />
+    
+
+        <field type="note" filter="unset" name="eg_section_event_square" class="eg-options-section" label="COM_EVENTGALLERY_LAYOUT_EVENT_SQUARE"
+               description="COM_EVENTGALLERY_LAYOUT_EVENT_SQUARE_MESSAGE"/>
+        <field
+                name="breakpoints_event_square"
+                type="breakpointeditor"
+                label="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_LABEL"
+                description="COM_EVENTGALLERY_OPTIONS_BREAKPOINT_EDITOR_DESC"
+                default='{"breakpoints": []}'
+        />
+    
+
+        <field type="note" filter="unset" name="eg_section_event_ajax" class="eg-options-section" label="COM_EVENTGALLERY_LAYOUT_EVENT_AJAX_LIST"
+               description="COM_EVENTGALLERY_LAYOUT_EVENT_AJAX_LIST_DESC"/>
+        <field name="event_ajax_list_thumbnail_size" type="number" min="25" max="500" step="1" default="75"
+               filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_AJAX_THUMBNAIL_SIZE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_AJAX_THUMBNAIL_SIZE_DESC"/>
+        <field name="event_ajax_list_max_height"
+               type="number" min="80" max="2000" step="10" default="280" filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_AJAX_MAX_HEIGHT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_AJAX_MAX_HEIGHT_DESC"/>
+        <field name="event_ajax_show_info_inline" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_AJAX_SHOW_INFO_INLINE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_AJAX_SHOW_INFO_INLINE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    
+
+        <field type="note" filter="unset" name="eg_section_event_pageablelist" class="eg-options-section" label="COM_EVENTGALLERY_LAYOUT_EVENT_DEFAULT_LIST"
+               description="COM_EVENTGALLERY_LAYOUT_EVENT_DEFAULT_LIST_DESC"/>
+        <field name="event_default_list_thumbnail_height" id="event_default_list_thumbnail_height" type="number"
+               min="0" max="1000" step="10" default="250" filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_DESC"/>
+        <field name="event_default_list_thumbnail_first_item_height"
+               id="event_default_list_thumbnail_first_item_height" type="integer" first="1" last="10" step="1"
+               default="2" label="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_FIRSTITEM_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_FIRSTITEM_DESC"/>
+        <field name="show_default_image_caption_overlay" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGE_CAPTION_OVERLAY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGE_CAPTION_OVERLAY_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+
+        <field name="show_singlepage_imagehits" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGEHITS_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGEHITS_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    
+
+        <field type="note" filter="unset" name="eg_section_event_imagelist" class="eg-options-section" label="COM_EVENTGALLERY_LAYOUT_EVENT_IMAGE_LIST"
+               description="COM_EVENTGALLERY_LAYOUT_EVENT_IMAGE_LIST_DESC"/>
+        <field name="event_image_list_thumbnail_height" id="event_image_list_thumbnail_height" type="number"
+               min="0" max="1000" step="10" default="250" filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_DESC"/>
+        <field name="show_image_caption_overlay" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGE_CAPTION_OVERLAY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_SHOW_IMAGE_CAPTION_OVERLAY_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="event_image_list_thumbnail_first_item_height" id="event_image_list_thumbnail_first_item_height"
+               type="integer" first="1" last="10" step="1" default="2"
+               label="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_FIRSTITEM_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_EVENT_THUMBNAIL_HEIGHT_FIRSTITEM_DESC"/>
+
+    </fieldset>
+
+    <fieldset name="cart" label="COM_EVENTGALLERY_OPTIONS_TAB_SHOP"
+              description="COM_EVENTGALLERY_OPTIONS_TAB_SHOP_DESC">
+
+        <field type="note" filter="unset" name="eg_section_cart_main" class="eg-options-section" label="COM_EVENTGALLERY_EVENTS_OPTIONS_CART_LABEL"
+               description="COM_EVENTGALLERY_EVENTS_OPTIONS_CART_DESC"/>
+        <field name="use_cart" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USECART_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USECART_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_cart_inside_component" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USECART_INSIDE_COMPONENT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USECART_INSIDE_COMPONENT_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="cart_buy_controls" type="list" default="both"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_BUY_CONTROLS_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_BUY_CONTROLS_DESCRIPTION">
+            <option value="both">COM_EVENTGALLERY_OPTIONS_COMMON_BUY_CONTROLS_BOTH</option>
+            <option value="single">COM_EVENTGALLERY_OPTIONS_COMMON_BUY_CONTROLS_SINGLE</option>
+            <option value="selection">COM_EVENTGALLERY_OPTIONS_COMMON_BUY_CONTROLS_SELECTION</option>
+        </field>
+
+        <field showon="use_cart:1" name="show_promotioncode_form" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHOW_PROMOTIONCODE_FORM_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHOW_PROMOTIONCODE_FORM_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="show_cart_connector" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHOW_CART_CONNECTOR_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHOW_CART_CONNECTOR_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="cart_connector_link"
+               type="text"
+               default=""
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CART_CONNECTOR_LINK_LABEL"
+               rows="1"
+               cols="150"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CART_CONNECTOR_LINK_DESCRIPTION"/>
+
+        <field showon="use_cart:1" name="cart_connector_link_rel"
+               type="text"
+               default="nofollow"
+               rows="1"
+               cols="150"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CART_CONNECTOR_LINK_REL_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CART_CONNECTOR_LINK_REL_DESCRIPTION"/>
+
+    
+
+        <field type="note" filter="unset" name="eg_section_checkout_main" class="eg-options-section" showon="use_cart:1" label="COM_EVENTGALLERY_EVENTS_OPTIONS_CHECKOUT_LABEL"
+               description="COM_EVENTGALLERY_EVENTS_OPTIONS_CHECKOUT_DESC"/>
+        <field showon="use_cart:1" name="currency_symbol"
+               default="EUR"
+               type="text"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_CURRENCYSYMBOL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_CURRENCYSYMBOL_DESCRIPTION"/>
+
+        <field showon="use_cart:1" name="currency_code"
+               default="EUR"
+               type="text"
+               maxlength="3"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_CURRENCYCODE"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_CURRENCYCODE_DESCRIPTION"/>
+
+        <field showon="use_cart:1" name="order_number_random_digits" type="number" min="0" max="6" step="1" default="0"
+               filter="integer" validate="number"
+               label="COM_EVENTGALLERY_OPTIONS_CHECKOUT_ORDER_NUMBER_RANDOM_DIGITS_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_CHECKOUT_ORDER_NUMBER_RANDOM_DIGITS_DESC"/>
+
+        <field showon="use_cart:1" name="protocol_for_incoming_request" type="list" default="keep"
+               label="COM_EVENTGALLERY_OPTIONS_CHECKOUT_INCOMING_PROTOCOL_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_CHECKOUT_INCOMING_PROTOCOL_DESC">
+            <option value="keep">COM_EVENTGALLERY_OPTIONS_CHECKOUT_INCOMING_PROTOCOL_KEEP_LABEL</option>
+            <option value="secure">COM_EVENTGALLERY_OPTIONS_CHECKOUT_INCOMING_PROTOCOL_SECURE_LABEL</option>
+            <option value="insecure">COM_EVENTGALLERY_OPTIONS_CHECKOUT_INCOMING_PROTOCOL_INSECURE_LABEL</option>
+        </field>
+
+        <field showon="use_cart:1" type="spacer" name="spacer_checkout_addresses" label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_SPACER_ADDRESS_OPTIONS_LABEL"/>
+
+        <field showon="use_cart:1" name="use_address_field_state" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDSTATE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDSTATE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_address_field_state_mandatory" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDSTATE_MANDATORY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDSTATE_MANDATORY_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_address_field_country" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDCOUNTRY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDCOUNTRY_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="checkout_preselected_country" type="text"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_PRESELECTED_COUNTRY_LABEL"
+               required="false"
+               maxlength="2"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_PRESELECTED_COUNTRY_DESC"
+        />
+
+        <field showon="use_cart:1" name="use_address_field_country_mandatory" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDCOUNTRY_MANDATORY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDCOUNTRY_MANDATORY_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="checkout_address_format" type="list" class="" default="default"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_CHECKOUT_ADDRESS_FORMAT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_CHECKOUT_ADDRESS_FORMAT_DESC">
+            <option value="default">JDEFAULT</option>
+            <option value="us">US</option>
+        </field>
+
+
+        <field showon="use_cart:1" name="enable_business_customer_data" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_ENABLEBUSINESSCUSTOMERDATA_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_ENABLEBUSINESSCUSTOMERDATA_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_login_form" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USELOGINFORM_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USELOGINFORM_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_address_field_phone" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDPHONE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDPHONE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_address_field_phone_mandatory" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDPHONE_MANDATORY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDPHONE_MANDATORY_DESC"
+               showon="use_address_field_phone:1[AND]use_cart:1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_address_field_message" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDMESSAGE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDMESSAGE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_address_field_message_mandatory" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDMESSAGE_MANDATORY_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSFIELDMESSAGE_MANDATORY_DESC"
+               showon="use_address_field_message:1[AND]use_cart:1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_address_data_from_user" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSDATAFROMUSER_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USEADDRESSDATAFROMUSER_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" type="spacer" name="spacer_checkout_images" label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_SPACER_IMAGE_OPTIONS_LABEL"/>
+
+        <field showon="use_cart:1" name="use_checkout_file_title" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_USE_FILE_TITLE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_USE_FILE_TITLE_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_checkout_file_caption" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_USE_FILE_CAPTION_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_USE_FILE_CAPTION_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="use_checkout_file_name" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_USE_FILE_NAME_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_USE_FILE_NAME_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+
+        <field showon="use_cart:1" type="spacer" name="spacer_checkout_legal" label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_SPACER_LEGAL_OPTIONS_LABEL"/>
+
+        <field showon="use_cart:1" name="use_terms_conditions_checkbox" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USETERMCONDITIONS_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USETERMCONDITIONS_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="show_vat" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWVAT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SHOWVAT_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="show_newsletter_optin" type="radio" class="btn-group btn-group-yesno" default="1"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_NEWSLETTER_OPTIN"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_NEWSLETTER_OPTIN_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field showon="use_cart:1" name="pp_article_link" type="text"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_PRIVACYPOLICYARTICLELINK"
+               required="false"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_PRIVACYPOLICYARTICLELINK_DESCRIPTION"
+        />
+
+        <field showon="use_cart:1" name="tac_article_link" type="text"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_TACARTICLELINK"
+               required="false"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_TACARTICLELINK_DESCRIPTION"
+        />
+
+        <field showon="use_cart:1" name="impress_article_link" type="text"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_IMPRESSARTICLELINK"
+               required="false"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_IMPRESSARTICLELINK_DESCRIPTION"
+        />
+
+        <field showon="use_cart:1" name="checkout_disclaimer"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_DISCLAIMER"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_DISCLAIMER_DESCRIPTION"
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"/>
+
+        <field showon="use_cart:1" name="checkout_merchantaddress"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_MERCHANTADDRESS"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_MERCHANTADDRESS_DESCRIPTION"
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"/>
+
+        <field showon="use_cart:1" name="footer_disclaimer"
+               type="localizabletext"
+               inputtype="textarea"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_FOOTERDISCLAIMER"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_FOOTERDISCLAIMER_DESCRIPTION"
+               filter="Svenbluege\Component\Eventgallery\Administrator\Filter\LocalizedTextFilter::filterText"/>
+
+        <field showon="use_cart:1" type="spacer" name="spacer_checkout_mails" label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_SPACER_MAIL_OPTIONS_LABEL"/>
+
+        <field showon="use_cart:1" name="mail_logo"
+               type="media"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_MAIL_LOGO"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_MAIL_LOGO_DESCRIPTION"
+               preview="true"
+               directory=""
+        />
+
+        <field showon="use_cart:1" name="mail_accentcolor"
+               type="color"
+               format="HEX"
+               default="#2f6fed"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_MAIL_ACCENTCOLOR"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_CHECKOUT_MAIL_ACCENTCOLOR_DESCRIPTION"
+               required="false"
+        />
+
+    </fieldset>
+
+    <fieldset name="sharing" label="COM_EVENTGALLERY_OPTIONS_TAB_SHARING">
+
+        <field type="note" filter="unset" name="eg_section_social" class="eg-options-section" label="COM_EVENTGALLERY_EVENTS_OPTIONS_SOCIAL_LABEL"
+               description="COM_EVENTGALLERY_EVENTS_OPTIONS_SOCIAL_DESC"/>
+        <field name="use_social_sharing_button" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_BUTTON_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_BUTTON_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="social_sharing_link_type" type="list" class="btn-group" default="singleimage"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SOCIAL_SHARING_LINK_TYPE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SOCIAL_SHARING_LINK_TYPE_DESCRIPTION">
+            <option value="singleimage">COM_EVENTGALLERY_OPTIONS_COMMON_SOCIAL_SHARING_LINK_TYPE_SINGLEIMAGE_LABEL
+            </option>
+            <option value="singleimage_to_event">
+                COM_EVENTGALLERY_OPTIONS_COMMON_SOCIAL_SHARING_LINK_TYPE_SINGLEIMAGE_TO_EVENT_LABEL
+            </option>
+            <option value="event">COM_EVENTGALLERY_OPTIONS_COMMON_SOCIAL_SHARING_LINK_TYPE_EVENT_LABEL</option>
+        </field>
+
+        <field name="do_share_article_links" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_DO_SHARE_ARTICLE_LINKS_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_DO_SHARE_ARTICLE_LINKS_DESCRIPTION"
+               showon="social_sharing_link_type:singleimage[OR]social_sharing_link_type:singleimage_to_event">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_social_sharing_facebook" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_FACEBOOK_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_FACEBOOK_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_social_sharing_twitter" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_TWITTER_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_TWITTER_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_social_sharing_linkedin" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_LINKEDIN_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_LINKEDIN_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_social_sharing_pinterest" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_PINTEREST_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_PINTEREST_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_social_sharing_email" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_social_sharing_email_image" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_IMAGE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_EMAIL_IMAGE_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="social_sharing_email_image_max_size" type="number" default="10" min="1" max="100" step="1"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_SOCIAL_SHARING_EMAIL_IMAGE_MAX_SIZE_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_SOCIAL_SHARING_EMAIL_IMAGE_MAX_SIZE_DESCRIPTION"
+               showon="use_social_sharing_email_image:1"/>
+
+        <field name="use_image_reporting" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_IMAGE_REPORTING_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_IMAGE_REPORTING_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+
+        <field type="spacer" name="spacer_social_sharing_download" label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_DOWNLOAD_SPACER_LABEL"/>
+
+        <field name="use_social_sharing_download" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_DOWNLOAD_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_SOCIAL_SHARING_DOWNLOAD_DESCRIPTION">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="use_dedicated_download_button" type="radio" class="btn-group btn-group-yesno" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_USE_DEDICATED_DOWNLOAD_BUTTON_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_USE_DEDICATED_DOWNLOAD_BUTTON_DESCRIPTION"
+               showon="use_social_sharing_download:1" >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="download_original_images" type="radio" class="btn-group btn-group-yesno" default="0"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_IMAGES_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_IMAGES_DESCRIPTION"
+               showon="use_social_sharing_download:1[OR]use_social_sharing_email_image:1">
+            <option value="0">COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_IMAGES_LOWRES</option>
+            <option value="1">COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_IMAGES_ORIGINAL</option>
+            <option value="2">COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_IMAGES_BOTH</option>
+        </field>
+
+        <field name="download_original_images_usergroup"
+               type="usergrouplist"
+               default="1"
+               multiple="true"
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_USERGROUP_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_USERGROUP_DESCRIPTION"
+               showon="use_social_sharing_download:1[OR]use_social_sharing_email_image:1[AND]download_original_images!:0"/>
+
+        <field name="download_original_images_redirect"
+               type="localizabletext"
+               default=""
+               label="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_REDIRECT_LABEL"
+               description="COM_EVENTGALLERY_OPTIONS_COMMON_DOWNLOAD_ORIGINAL_REDIRECT_DESCRIPTION"
+               showon="use_social_sharing_download:1[AND]download_original_images:1"/>
+
+
+
+    
+
+        <!-- the defaults of the editor buttons are read by Extended only: the section shows where
+             the edition is Extended (Field\EditionField, concepts/editions.md) -->
+        <field name="eg_extended" type="edition" hidden="true" filter="unset"/>
+        <field showon="eg_extended:1" type="note" filter="unset" name="eg_section_contentplugin" class="eg-options-section" label="COM_EVENTGALLERY_CONTENT_PLUGIN_DEFAULTS"
+               description="COM_EVENTGALLERY_CONTENT_PLUGIN_DEFAULTS_DESC"/>
+        <!-- The defaults of a new tag in the dialog of the editor buttons (Configuration\Contentplugin).
+             Labels, hints and order are those of the dialog (media/backend/vue/contenttag, keys
+             COM_EVENTGALLERY_TAGDIALOG_*), so that a site owner meets the same words in both places. -->
+        <field showon="eg_extended:1" type="spacer" name="spacer_content_plugin_events" label="COM_EVENTGALLERY_CONTENT_PLUGIN_DEFAULTS_SPACER_EVENT"/>
+
+        <field showon="eg_extended:1" name="event_content_plugin_attr"
+               type="list"
+               label="COM_EVENTGALLERY_TAGDIALOG_SHOW"
+               description="COM_EVENTGALLERY_TAGDIALOG_SHOW_HINT"
+               default="images"
+        >
+            <option value="images">COM_EVENTGALLERY_TAGDIALOG_SHOW_IMAGES</option>
+            <option value="displayname">COM_EVENTGALLERY_TAGDIALOG_SHOW_TITLE</option>
+            <option value="text_intro">COM_EVENTGALLERY_TAGDIALOG_SHOW_INTRO</option>
+            <option value="text_full">COM_EVENTGALLERY_TAGDIALOG_SHOW_FULL</option>
+        </field>
+
+        <field showon="eg_extended:1" name="event_content_plugin_image_mode"
+               type="list"
+               label="COM_EVENTGALLERY_TAGDIALOG_LAYOUT"
+               description="COM_EVENTGALLERY_TAGDIALOG_LAYOUT_HINT"
+               default="thumbnails"
+        >
+            <option value="thumbnails">COM_EVENTGALLERY_TAGDIALOG_LAYOUT_THUMBNAILS</option>
+            <option value="imagelist">COM_EVENTGALLERY_LAYOUT_EVENT_IMAGE_LIST_OPTION</option>
+            <option value="grid">COM_EVENTGALLERY_LAYOUT_EVENT_GRID_LIST_OPTION</option>
+            <option value="tiles">COM_EVENTGALLERY_LAYOUT_EVENT_TILES_OPTION</option>
+            <option value="square">COM_EVENTGALLERY_LAYOUT_EVENT_SQUARE_OPTION</option>
+            <option value="hidden">COM_EVENTGALLERY_TAGDIALOG_LAYOUT_HIDDEN</option>
+        </field>
+
+        <field showon="eg_extended:1" name="event_content_plugin_link_mode"
+               type="list"
+               label="COM_EVENTGALLERY_TAGDIALOG_CLICK"
+               description="COM_EVENTGALLERY_TAGDIALOG_CLICK_HINT"
+               default="lightbox"
+        >
+            <option value="lightbox">COM_EVENTGALLERY_TAGDIALOG_CLICK_LIGHTBOX</option>
+            <option value="link">COM_EVENTGALLERY_TAGDIALOG_CLICK_EVENT</option>
+        </field>
+
+        <field showon="eg_extended:1" name="event_content_plugin_max_images"
+                  type="number"
+                  min="0" max="1000" step="1" default="5" filter="integer" validate="number"
+                  label="COM_EVENTGALLERY_TAGDIALOG_MAX_IMAGES"
+                  description="COM_EVENTGALLERY_TAGDIALOG_MAX_IMAGES_HINT"/>
+
+        <field showon="eg_extended:1" name="event_content_plugin_offset"
+                  type="number"
+                  min="0" max="1000" step="1" default="0" filter="integer" validate="number"
+                  label="COM_EVENTGALLERY_TAGDIALOG_OFFSET"
+                  description="COM_EVENTGALLERY_TAGDIALOG_OFFSET_HINT"/>
+
+        <field 	name="event_content_plugin_image_width"
+                  type="number"
+                  min="10" max="1000" step="1" default="50" filter="integer" validate="number"
+                  label="COM_EVENTGALLERY_TAGDIALOG_THUMB_WIDTH"
+                  description="COM_EVENTGALLERY_TAGDIALOG_THUMB_WIDTH_HINT"
+                  showon="event_content_plugin_image_mode:thumbnails[AND]eg_extended:1" />
+
+        <field 	name="event_content_plugin_image_ratio"
+                  type="list"
+                  label="COM_EVENTGALLERY_TAGDIALOG_RATIO"
+                  description="COM_EVENTGALLERY_TAGDIALOG_RATIO_HINT"
+                  showon="event_content_plugin_image_mode:thumbnails[AND]eg_extended:1"
+                  default="none">
+            <option value="none">COM_EVENTGALLERY_TAGDIALOG_RATIO_NONE</option>
+            <option value="1:1">1:1</option>
+            <option value="4:3">4:3</option>
+            <option value="3:2">3:2</option>
+        </field>
+
+        <field name="event_content_plugin_use_slider" type="radio" class="btn-group" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_TAGDIALOG_SLIDER"
+               description="COM_EVENTGALLERY_TAGDIALOG_SLIDER_HINT"
+               showon="event_content_plugin_image_mode:grid[OR]event_content_plugin_image_mode:square[OR]event_content_plugin_image_mode:thumbnails[AND]eg_extended:1" >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="event_content_plugin_slider_rows" first="1" last="10" step="1" default="1" type="integer"
+               label="COM_EVENTGALLERY_TAGDIALOG_SLIDER_ROWS"
+               description="COM_EVENTGALLERY_TAGDIALOG_SLIDER_ROWS_HINT"
+               showon="event_content_plugin_image_mode:grid[OR]event_content_plugin_image_mode:square[OR]event_content_plugin_image_mode:thumbnails[AND]eg_extended:1"
+        />
+
+        <field name="event_content_plugin_slider_autoplay" default="0" type="number"
+               label="COM_EVENTGALLERY_TAGDIALOG_SLIDER_AUTOPLAY"
+               description="COM_EVENTGALLERY_TAGDIALOG_SLIDER_AUTOPLAY_HINT"
+               showon="event_content_plugin_image_mode:grid[OR]event_content_plugin_image_mode:square[OR]event_content_plugin_image_mode:thumbnails[AND]eg_extended:1"
+        />
+
+        <!-- where the cart buttons show (eventCartShows() of contentTag.js); showon cannot compare the
+             width, so the tab leaves the switch out for every simple thumbnail which opens the event
+             page, the dialog only below 120 px -->
+        <field name="event_content_plugin_use_cart" type="radio" class="btn-group" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_TAGDIALOG_CART"
+               description="COM_EVENTGALLERY_TAGDIALOG_CART_HINT"
+               showon="event_content_plugin_image_mode!:thumbnails[OR]event_content_plugin_link_mode:lightbox[AND]eg_extended:1"
+        >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+
+        <field showon="eg_extended:1" type="spacer" name="spacer_content_plugin_image" label="COM_EVENTGALLERY_CONTENT_PLUGIN_DEFAULTS_SPACER_IMAGE"/>
+
+        <field showon="eg_extended:1" name="image_content_plugin_attr"
+               type="list"
+               label="COM_EVENTGALLERY_TAGDIALOG_SHOW"
+               description="COM_EVENTGALLERY_TAGDIALOG_IMAGE_SHOW_HINT"
+               default="image"
+        >
+            <option value="image">COM_EVENTGALLERY_TAGDIALOG_SHOW_IMAGE</option>
+            <option value="figure">COM_EVENTGALLERY_TAGDIALOG_SHOW_FIGURE</option>
+            <option value="title">COM_EVENTGALLERY_TAGDIALOG_SHOW_TITLE</option>
+            <option value="caption">COM_EVENTGALLERY_TAGDIALOG_SHOW_CAPTION</option>
+            <option value="id">COM_EVENTGALLERY_TAGDIALOG_SHOW_ID</option>
+        </field>
+
+        <field showon="eg_extended:1" name="image_content_plugin_image_mode"
+               type="list"
+               label="COM_EVENTGALLERY_TAGDIALOG_CLICK"
+               description="COM_EVENTGALLERY_TAGDIALOG_IMAGE_CLICK_HINT"
+               default="link"
+        >
+            <option value="lightbox">COM_EVENTGALLERY_TAGDIALOG_CLICK_LIGHTBOX</option>
+            <option value="link">COM_EVENTGALLERY_TAGDIALOG_CLICK_EVENT</option>
+            <option value="raw">COM_EVENTGALLERY_TAGDIALOG_CLICK_NOTHING</option>
+        </field>
+
+        <field showon="eg_extended:1" name="image_content_plugin_image_width"
+                  type="text"
+                  default="50"
+                  label="COM_EVENTGALLERY_TAGDIALOG_IMAGE_WIDTH"
+                  description="COM_EVENTGALLERY_TAGDIALOG_IMAGE_WIDTH_HINT"/>
+
+        <field showon="eg_extended:1" name="image_content_plugin_image_crop"
+               type="radio"
+               class="btn-group btn-group-yesno"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_TAGDIALOG_CROP"
+               description="COM_EVENTGALLERY_TAGDIALOG_CROP_HINT"
+               default="true"
+        >
+            <option value="false">JNO</option>
+            <option value="true">JYES</option>
+        </field>
+
+        <field showon="eg_extended:1" name="image_content_plugin_cssclass"
+                  type="text"
+                  default=""
+                  label="COM_EVENTGALLERY_TAGDIALOG_CSSCLASS"
+                  description="COM_EVENTGALLERY_TAGDIALOG_CSSCLASS_HINT"/>
+
+        <field showon="eg_extended:1" name="image_content_plugin_use_cart" type="radio" class="btn-group" default="0"
+               layout="joomla.form.field.radio.switcher"
+               label="COM_EVENTGALLERY_TAGDIALOG_IMAGE_CART"
+               description="COM_EVENTGALLERY_TAGDIALOG_IMAGE_CART_HINT"
+        >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+    </fieldset>
+
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
+
+        <field name="asset_id" type="hidden" filter="unset"/>
+
+        <field
+                name="rules"
+                type="rules"
+                label="JCONFIG_PERMISSIONS_LABEL"
+                filter="rules"
+                validate="rules"
+                component="com_eventgallery"
+                section="component"/>
+    </fieldset>
+
+</config>

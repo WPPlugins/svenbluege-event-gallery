@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The search tools of the image list of an event (admin/tmpl/files/default.php). FilesModel reads
+    the filters as filter.* and the limit as list.limit; the images come in the order of the event,
+    so there is no sort select. See documentation_internal/concepts/image-screens.md.
+-->
+<form addfieldprefix="Svenbluege\Component\Eventgallery\Administrator\Field">
+    <fields name="filter">
+        <field
+            name="search"
+            type="text"
+            inputmode="search"
+            label="COM_EVENTGALLERY_FILES_SEARCH_LABEL"
+            description="COM_EVENTGALLERY_FILES_SEARCH_DESC"
+            hint="JSEARCH_FILTER"
+        />
+        <field
+            name="published"
+            type="list"
+            label="JSTATUS"
+            onchange="this.form.submit();"
+            >
+            <option value="">JOPTION_SELECT_PUBLISHED</option>
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+        <field
+            name="mainimage"
+            type="list"
+            label="COM_EVENTGALLERY_FILES_BADGE_MAIN"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_FILES_FILTER_MAINIMAGE</option>
+            <option value="1">COM_EVENTGALLERY_FILES_FILTER_MAINIMAGE_YES</option>
+            <option value="0">COM_EVENTGALLERY_FILES_FILTER_MAINIMAGE_NO</option>
+        </field>
+        <field
+            name="imagelist"
+            type="list"
+            label="COM_EVENTGALLERY_FILES_FILTER_IMAGELIST_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_FILES_FILTER_IMAGELIST</option>
+            <option value="shown">COM_EVENTGALLERY_FILES_FILTER_IMAGELIST_SHOWN</option>
+            <option value="hidden">COM_EVENTGALLERY_FILES_FILTER_IMAGELIST_HIDDEN</option>
+        </field>
+        <field
+            name="ownset"
+            type="eventsfilter"
+            kind="formatset"
+            label="COM_EVENTGALLERY_FILES_FILTER_OWNSET_LABEL"
+            onchange="this.form.submit();"
+            >
+            <option value="">COM_EVENTGALLERY_FILES_FILTER_OWNSET</option>
+            <option value="any">COM_EVENTGALLERY_FILES_FILTER_OWNSET_ANY</option>
+            <option value="none">COM_EVENTGALLERY_FILES_FILTER_OWNSET_NONE</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="20"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

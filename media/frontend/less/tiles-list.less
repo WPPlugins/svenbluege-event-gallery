@@ -1,0 +1,140 @@
+/*
+ * The tiles layouts (Event - Tiles, Events - Tiles, the tiles of the event module, of the
+ * events module and of an event tag): a masonry of tiles which keep their own height, read
+ * row-wise as in 6.x - images 1, 2, 3 ... from left to right, every tile in the shortest
+ * column -, which is also the order of the lightbox.
+ *
+ * The list is a CSS grid of columns, as many as --eg-tile-min allows or the --eg-columns the
+ * breakpoint editor writes on the list wrapper (.eg-grid-columns()), and a tile keeps its own
+ * height (align-items: start). Without a script, and until it has run, the tiles stand in the
+ * rows of the grid in the same order. EventgalleryTilesCollection.js measures every tile and
+ * lets it span as many fine rows (--eg-masonry-unit, 1 px for any but a very long list) as its
+ * height and the gap below it take (--eg-span); the auto-placement of the grid then puts each
+ * tile at the top of the shortest column (eg-masonry). Nothing is positioned absolutely.
+ * An event page has an eg-tile with a block of text below it in a framed wrapper; the tiles
+ * of events are eg-card--event cards.
+ */
+.eventgallery-tiles-list {
+	container-type: inline-size;
+}
+
+.eventgallery-tiles-list .eventgallery-tiles {
+	.eg-grid-columns(@eg-tile-min-tiles);
+	gap: var(--eg-gap);
+	align-items: start;
+	margin: 0;
+	padding: 0;
+}
+
+/* the masonry of the script: rows of one unit, every tile spans its height and the gap */
+.eventgallery-tiles-list .eventgallery-tiles.eg-masonry {
+	grid-auto-rows: var(--eg-masonry-unit, 1px);
+	row-gap: 0;
+}
+
+.eventgallery-tiles-list .eventgallery-tiles.eg-masonry > .eventgallery-tile {
+	grid-row-end: ~"span var(--eg-span, 1)";
+}
+
+/* On a page whose tiles the script stacks (it says so on the root element before the first tile is
+   parsed, TilesCollection.announce()), a tile the script has not measured yet - the browser added it
+   to the page after the last frame - is not shown until it has its span, which the script writes
+   before the next frame is painted (whileParsing.js): nobody sees it hidden. Without a span it
+   stands in a row of the grid, or in a masonry at the top of the shortest column, and a browser
+   which looks at the page before the frame of the script - Chromium does, for the pointer over the
+   page - counts the way from there to its place as a layout shift, though nothing was painted
+   between: 0.09 to 0.42 for a document whose list arrives after the top of the page, 0.21 for one in
+   pieces of 16 kB (decisions/frontend-lists-and-layouts.md). A hidden box is not
+   tracked. Without the script nothing is hidden, and the tiles stand in the rows of the grid. */
+.eg-masonry-script .eventgallery-tiles-list .eventgallery-tiles > .eventgallery-tile:not([style*="--eg-span"]) {
+	visibility: hidden;
+}
+
+.eventgallery-tiles-list .eventgallery-tile {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* The box of the image takes the proportions of the original, which the snippet prints on the tile
+   (--eg-ratio) when the size is known, not those of the file: a thumbnail file is a few tenths of a
+   pixel off in proportion, so the image grew by half a pixel when it arrived, the script gave its
+   tile one row more, and the masonry put the next tiles into other columns - on a desktop right
+   after the first paint (CLS 0.064, the maintainer's answer 60). The image fills the box (tile.less,
+   object-fit: cover). A tile without the size (an image of unknown size, an override of before)
+   keeps the proportions of its image. */
+.eventgallery-tiles-list .eg-tile {
+	--eg-tile-ratio: var(--eg-ratio, auto);
+}
+
+.eventgallery-tiles-list .eventgallery-tile .event-thumbnails {
+	position: relative;
+	line-height: 0;
+}
+
+/* The calm card of a tile with its words (the maintainer's design feedback, variant A): the tiles of
+   an event (the tile and the block of text below it in .wrapper, event/tiles_thumbnails; the plugin
+   prints the same) and the cards of the tiles of the events (an eg-card--event) are framed by a
+   hairline on the surface, the body below the image a small title of two lines at most and a muted
+   text of three, hyphenated in the language of the page. Until then the title of an image was as
+   large as the heading of a card, a long German word broke anywhere (word-break), and the cards of
+   the events stood without a frame. */
+.eventgallery-event-tiles-list .wrapper,
+.eventgallery-events-tiles-list .eg-card--event {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--eg-border);
+    border-radius: var(--eg-radius-md);
+    background: var(--eg-surface);
+    color: var(--eg-text);
+    overflow: hidden;
+}
+
+.eventgallery-event-tiles-list .wrapper .eg-tile,
+.eventgallery-events-tiles-list .eg-card--event .eg-tile {
+    border-radius: 0;
+}
+
+.eg-tile-text,
+.eventgallery-events-tiles-list .eg-card__event-body {
+    display: grid;
+    gap: calc(var(--eg-space-1) * .75);
+    padding: calc(var(--eg-space-2) + var(--eg-space-1) / 2) var(--eg-space-3) var(--eg-space-3);
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.eg-tile-text__title,
+.eventgallery-events-tiles-list .eg-card__event-title {
+    margin: 0;
+    font-size: calc(var(--eg-text-md) * .9);
+    font-weight: var(--eg-weight-bold);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    .eg-line-clamp(2);
+}
+
+.eg-tile-text__text,
+.eventgallery-events-tiles-list .eg-card__event-text {
+    margin: 0;
+    font-size: var(--eg-text-sm);
+    line-height: 1.4;
+    color: var(--eg-text-muted);
+    .eg-line-clamp(3);
+}
+
+.eventgallery-events-tiles-list .eg-card__event-text > * {
+    margin: 0;
+}
+
+/* the file name below the caption; the date above the name of an event and its numbers below */
+.eg-tile-text__note,
+.eventgallery-events-tiles-list .eg-card__event-date,
+.eventgallery-events-tiles-list .eg-card__event-meta {
+    display: block;
+    margin: 0;
+    font-size: var(--eg-text-xs);
+    line-height: var(--eg-leading-tight);
+    color: var(--eg-text-muted);
+}

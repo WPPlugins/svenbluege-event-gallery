@@ -1,0 +1,49 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "eventgallery/image",
+    "title": "Event Gallery: Image",
+    "category": "media",
+    "icon": "format-image",
+    "description": "One image of one of your events, alone or with its title and caption.",
+    "keywords": ["gallery", "photo", "picture", "event"],
+    "textdomain": "svenbluege-event-gallery",
+    "attributes": {
+        "event": {
+            "type": "string",
+            "default": ""
+        },
+        "file": {
+            "type": "string",
+            "default": ""
+        },
+        "attr": {
+            "type": "string",
+            "enum": ["image", "figure", "title", "caption", "id"],
+            "default": "image"
+        },
+        "mode": {
+            "type": "string",
+            "enum": ["lightbox", "raw", "link"],
+            "default": "lightbox"
+        },
+        "thumb_width": {
+            "type": "integer",
+            "default": 50
+        },
+        "crop": {
+            "type": "boolean",
+            "default": false
+        },
+        "use_cart": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "supports": {
+        "align": ["left", "center", "right", "wide", "full"],
+        "html": false
+    },
+    "editorScript": "eventgallery-blocks",
+    "editorStyle": "eventgallery"
+}

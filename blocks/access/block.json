@@ -1,0 +1,25 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "eventgallery/access",
+    "title": "Event Gallery: Event Access",
+    "category": "media",
+    "icon": "unlock",
+    "description": "A form which takes the password of an event and leads to that event. The page this block stands on is the address you hand out with a password.",
+    "keywords": ["gallery", "password", "access", "event"],
+    "textdomain": "svenbluege-event-gallery",
+    "attributes": {
+        "eventaccess_instructions": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "html": false,
+        "multiple": false,
+        "reusable": false
+    },
+    "editorScript": "eventgallery-blocks",
+    "editorStyle": "eventgallery"
+}

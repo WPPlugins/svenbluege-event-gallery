@@ -1,0 +1,187 @@
+/*
+ * The edit form of an email template - the cards come from forms.css -, the preview of the mail and
+ * the placeholder reference, and the page of the email templates.
+ *
+ * The back end has no LESS sources and none of the --eg-* tokens of the frontend - those belong to
+ * the pages of the site. Colours here come from the variables of the administrator template, so the
+ * form follows its light and dark mode: Atum's unprefixed variable first (`--border-color`; Atum
+ * builds Bootstrap 5 without the `bs-` prefix), then `--bs-*` and a fixed value, as in batch.css.
+ */
+
+/* Send test mail and Load Default stand apart from Save ... Close; a link button carries its id on
+   the <a> inside the toolbar element */
+body.view-emailtemplate #toolbar > joomla-toolbar-button:has(> #toolbar-mail) {
+    margin-inline-start: auto;
+}
+
+/* the body is the widest field of the form, and the editor below 992 px has the whole width */
+.eg-emailtemplate-page .eg-form-card .control-group .controls textarea,
+.eg-emailtemplate-page .eg-form-card .control-group .controls joomla-editor-codemirror {
+    width: 100%;
+    max-width: none;
+}
+
+/* CodeMirror's "Press F10 to toggle Full Screen editing" floats to the right inside the editor;
+   without this the hint of the field below flows around it, on a phone line by line */
+.eg-emailtemplate-page joomla-editor-codemirror {
+    display: flow-root;
+}
+
+.eg-mailpreview,
+.eg-mailplaceholders {
+    margin-top: 1rem;
+}
+
+.eg-mailpreview__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.eg-mailpreview__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.eg-mailpreview__description,
+.eg-mailpreview__subject-label {
+    color: var(--secondary-color, var(--bs-secondary-color, #6c757d));
+}
+
+.eg-mailpreview__subject {
+    margin-bottom: 0.75rem;
+}
+
+/* The stage is the desk the mail lies on; the mail brings its own background. */
+.eg-mailpreview__stage {
+    padding: 1rem;
+    border: 1px solid var(--border-color, var(--bs-border-color, #dee2e6));
+    border-radius: var(--border-radius, var(--bs-border-radius, 0.375rem));
+    background-color: var(--tertiary-bg, var(--bs-tertiary-bg, #f8f9fa));
+    overflow-x: auto;
+}
+
+.eg-mailpreview__frame {
+    display: block;
+    width: 100%;
+    min-height: 20rem;
+    margin: 0 auto;
+    border: 1px solid var(--border-color, var(--bs-border-color, #dee2e6));
+    background-color: #ffffff;
+    transition: width 0.2s ease;
+}
+
+/* a phone: the width the small-screen rules of the mails are made for */
+.eg-mailpreview__stage[data-mode="phone"] .eg-mailpreview__frame {
+    width: 375px;
+    max-width: 100%;
+    border-radius: 1rem;
+}
+
+.eg-mailpreview__stage.is-loading {
+    opacity: 0.6;
+}
+
+.eg-mailpreview__text {
+    max-width: 45rem;
+    margin: 0 auto;
+    padding: 1rem;
+    border: 1px solid var(--border-color, var(--bs-border-color, #dee2e6));
+    background-color: var(--body-bg, var(--bs-body-bg, #ffffff));
+    color: var(--body-color, var(--bs-body-color, #212529));
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* a long placeholder or example (an address) breaks where it must instead of pushing the page
+   sideways on a phone */
+.eg-mailplaceholders__table td {
+    overflow-wrap: anywhere;
+}
+
+/* The list of email templates: which mail is sent per purpose and language. */
+.eg-mailoverview {
+    margin-bottom: 1.5rem;
+}
+
+/* the name of the mail on the line of the first template of its row */
+.eg-mailoverview__table th,
+.eg-mailoverview__table td {
+    vertical-align: top;
+}
+
+.eg-mailoverview__sent {
+    margin-bottom: 0.35rem;
+}
+
+.eg-mailoverview__template,
+.eg-mailoverview__new {
+    display: block;
+    white-space: nowrap;
+    /* a click target of 24 px at least, and the space between two templates of one cell */
+    min-height: 1.5rem;
+    padding-block: .25rem;
+    margin-block: .125rem;
+}
+
+.eg-mailoverview__unpublished {
+    color: var(--secondary-color, var(--bs-secondary-color, #6c757d));
+}
+
+.eg-mailoverview__listtitle {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+}
+
+/* below md: one block per mail, one line per language, the links wrap */
+.eg-mailoverview__block + .eg-mailoverview__block {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.eg-mailoverview__blocktitle {
+    margin: 0 0 .5rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.eg-mailoverview__line {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: .75rem;
+    padding: .375rem 0;
+}
+
+.eg-mailoverview__line > :not(.eg-mailoverview__language) {
+    grid-column: 2;
+}
+
+.eg-mailoverview__language {
+    grid-row: span 4;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.eg-mailoverview__blocks .eg-mailoverview__template,
+.eg-mailoverview__blocks .eg-mailoverview__new,
+.eg-mailoverview__blocks .badge {
+    white-space: normal;
+    text-align: start;
+}
+
+/* the own templates, grouped by mail: the header row of a group */
+.eg-mailtemplates-group > th {
+    padding-top: 1.25rem;
+    font-weight: 700;
+    background-color: var(--tertiary-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eg-mailpreview__frame {
+        transition: none;
+    }
+}

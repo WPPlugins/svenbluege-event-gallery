@@ -1,0 +1,211 @@
+/**
+ * The upload page: the source tabs, the drop zone and the upload queue.
+ *
+ * The queue is a batch panel with rows, so the rows and the list reuse the
+ * `eg-batch__*` classes of batch.css and this file only adds what the upload has
+ * and a batch run has not: a drop zone, a thumbnail, a name which wraps, buttons
+ * on a row, and the lines which say how many rows are not shown.
+ *
+ * The page is served in the administrator (Atum) and on the site, where the
+ * template may have no Bootstrap, no Atum variables, no icon font and a dark
+ * background. So every colour is a chain: Atum's unprefixed variable first
+ * (`--border-color`; Atum builds Bootstrap without the `bs-` prefix, and only
+ * these follow its dark mode), then Bootstrap's `--bs-*` of a site template,
+ * then a literal fallback or `currentColor`. The drop zone has no background of
+ * its own, the rules a
+ * template without Bootstrap needs sit at zero specificity in `:where()` so that
+ * Bootstrap wins where it exists, and the file brings its own visually-hidden
+ * rule because `visually-hidden` is Bootstrap's. The frontend's `--eg-*` design
+ * tokens are not loaded here at all; `--eg-upload-progress` and
+ * `--eg-batch-progress` are properties the components set on themselves.
+ *
+ * Logical properties throughout: the administrator runs in right-to-left
+ * languages too.
+ */
+
+/* the sr-only live region is positioned relative to the block, not to the page */
+.eg-upload {
+    position: relative;
+}
+
+/* visible to a screen reader only; the file input and the live region use it */
+.eg-upload__sr-only {
+    position: absolute !important;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/*
+ * The source tabs. Bootstrap's `nav-tabs` draws them; without Bootstrap they
+ * are still a row of buttons, which is enough - the selected one carries the
+ * check icon and `aria-selected`.
+ */
+.eg-upload__tabs {
+    margin-block-end: 1rem;
+}
+
+:where(.eg-upload__tabs) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+/*
+ * The drop zone. A dashed border in the text colour of the page and no
+ * background at all: a light background of its own would sit under light text
+ * in a dark site template.
+ */
+.eg-upload__dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    border: 2px dashed var(--border-color, var(--bs-border-color, currentColor));
+    border-radius: var(--border-radius, var(--bs-border-radius, 0.375rem));
+    background-color: transparent;
+    text-align: center;
+}
+
+/* while files hover: the border changes, and DropZone.vue changes the words */
+.eg-upload__dropzone[data-eg-upload-dragging] {
+    border-style: solid;
+    border-color: var(--primary, var(--bs-primary, currentColor));
+}
+
+@media (forced-colors: active) {
+    .eg-upload__dropzone {
+        border-color: CanvasText;
+    }
+}
+
+.eg-upload__drop-hint,
+.eg-upload__hint {
+    color: var(--secondary-color, var(--bs-secondary-color, inherit));
+}
+
+/* `small` is Bootstrap's; a template without it gets the size from here */
+:where(.eg-upload__hint) {
+    font-size: 0.875em;
+}
+
+/* a phone cannot drop, so it is not told to */
+@media (hover: none), (pointer: coarse) {
+    .eg-upload__drop-hint {
+        display: none;
+    }
+}
+
+/*
+ * The progress bar of the run. The width comes from a custom property the
+ * panel sets on the wrapper, so there is no `style="width"` in the markup. The
+ * `:where()` rules give a template without Bootstrap a bar at all.
+ */
+:where(.eg-upload__progress) :where(.progress) {
+    height: 1rem;
+    overflow: hidden;
+    background: var(--secondary-bg, var(--bs-secondary-bg, #e9ecef));
+    border-radius: var(--border-radius, var(--bs-border-radius, 0.375rem));
+}
+
+:where(.eg-upload__progress) :where(.progress-bar) {
+    height: 100%;
+    background: var(--primary, var(--bs-primary, #0d6efd));
+}
+
+.eg-upload__progress .progress-bar {
+    width: var(--eg-upload-progress, 0%);
+    transition: width 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eg-upload__progress .progress-bar {
+        transition: none;
+    }
+}
+
+/*
+ * One column, unlike the batch lists: the rows have to read top to bottom in
+ * the order the files were added, and a row carries a thumbnail and buttons
+ * which leave no room for a second column.
+ */
+.eg-batch__list.eg-upload__list {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* a thumbnail and buttons sit better centred than on the baseline of the name */
+.eg-upload__item {
+    align-items: center;
+}
+
+.eg-upload__thumb {
+    flex: 0 0 auto;
+    inline-size: 48px;
+    block-size: 48px;
+    object-fit: cover;
+    border-radius: var(--border-radius-sm, var(--bs-border-radius-sm, 0.25rem));
+}
+
+.eg-upload__body {
+    flex: 1 1 12rem;
+    min-inline-size: 0;
+}
+
+/* a file name has no spaces to break at */
+.eg-upload__name,
+.eg-upload__meta {
+    overflow-wrap: anywhere;
+}
+
+/* what the server had to say about a file which did get there */
+.eg-upload__warning {
+    flex: 1 1 100%;
+    color: var(--warning-text-emphasis, var(--bs-warning-text-emphasis, inherit));
+}
+
+/*
+ * The buttons of a row: separate actions with a gap, not a `btn-group`.
+ * `min-block-size` keeps them a target even where `btn-sm` is not defined.
+ */
+.eg-upload__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+}
+
+.eg-upload__actions .btn {
+    min-block-size: 24px;
+}
+
+/* "Finished and not shown: 120." and the button which shows them all */
+.eg-upload__more {
+    color: var(--secondary-color, var(--bs-secondary-color, inherit));
+    font-size: 0.875em;
+}
+
+.eg-upload__summary-link {
+    display: inline-block;
+    margin-block-start: 0.5rem;
+}
+
+/*
+ * The wash behind a row fills it from the start of the line. batch.css draws
+ * it from the left; in a right-to-left page the start is the right, and the
+ * rule is scoped to the upload row so that the batch screens are not touched.
+ */
+[dir="rtl"] .eg-upload__item[style*="--eg-batch-progress"] {
+    background-image: linear-gradient(
+        to left,
+        var(--eg-batch-fill) var(--eg-batch-progress, 0%),
+        transparent var(--eg-batch-progress, 0%)
+    );
+}

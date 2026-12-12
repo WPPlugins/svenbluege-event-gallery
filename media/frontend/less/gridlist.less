@@ -1,0 +1,97 @@
+/*
+ * Event - Grid: a grid of thumbnails which keep their own aspect ratio, as many columns
+ * as --eg-tile-min allows or the columns the breakpoint editor writes on the wrapper. A
+ * landscape thumbnail takes the width of its column, a portrait one is at most as tall as
+ * the column is wide and stands centred - the stylesheet alone draws this since 7.0.0
+ * (until then a script sized every thumbnail after the page had loaded, and the page
+ * jumped). As a slider (data-slider) the script moves the tiles into the slides of Glide;
+ * a slide is the same grid, and the slider spans every column of the list.
+ */
+.eventgallery-event-gridlist {
+	container-type: inline-size;
+}
+
+.eventgallery-gridlist {
+	.eg-grid-columns(@eg-tile-min-squares);
+	gap: var(--eg-gap);
+	align-items: center;
+}
+
+/* a tile is a container, so the thumbnail reads the width of its column (100cqw); it is the
+   container eg-tile which the controls of the thumbnail ask for the width (tile.less) as well
+   when the thumbnail cannot be one, see below */
+.eventgallery-gridlist .eventgallery-gridlist-tile {
+	min-width: 0;
+	container: eg-tile / inline-size;
+}
+
+/* Centers the thumbnail inside the tile. Don't go back to the old
+   `left: 50%; transform: translateX(-50%)` trick: `left` is relative to the
+   *static* position, which already includes the anchor's margin-left, so the
+   thumbnail ends up margin-left px too far to the right. */
+.eventgallery-gridlist .event-thumbnails {
+	text-align: center;
+}
+
+/* The thumbnail is as wide as its image (fit-content), and a container is as wide as it would
+   be without its content: nothing. So it is no container, although tile.less makes a tile with
+   controls or the tick one; the column above stands in for it, unless the column carries the
+   proportions of the image (below). Until the fix every thumbnail of the grid shrank to a width
+   of 0 when the visitor switched to buy mode. */
+.eventgallery-gridlist .eg-tile {
+	--eg-tile-ratio: auto;
+	width: fit-content;
+	max-width: 100%;
+	margin-inline: auto;
+	container-type: normal;
+}
+
+.eventgallery-gridlist .eg-tile__media img {
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 100cqw;
+}
+
+/* With the proportions of its image, which grid_thumbnails.php prints on the column (--eg-ratio)
+   when the size is known, the thumbnail has a width of its own before the image arrives: the
+   column for a landscape image, for a portrait one the share of the column which the image takes
+   at the height of the column. Then it is the container eg-tile itself, and its corner controls go
+   below 120 px like those of every tile (tile.less): a tall portrait of the grid is 60 to 90 px
+   wide on a phone, where the tick covered the cart control, and the column - the container until
+   the review after WP9 - kept them. The image fills the thumbnail in its proportions; its height
+   is at most the width of the column by the width alone, because 100cqw would now be the width of
+   the thumbnail. A column without the proportions (an image of unknown size, a template override
+   of grid_thumbnails.php from before) keeps the rules above. */
+.eventgallery-gridlist .eventgallery-gridlist-tile[style*="--eg-ratio"] .eg-tile {
+	width: ~"min(100%, 100cqw * var(--eg-ratio))";
+	container: eg-tile / inline-size;
+}
+
+.eventgallery-gridlist .eventgallery-gridlist-tile[style*="--eg-ratio"] .eg-tile__media img {
+	width: 100%;
+	max-height: none;
+	aspect-ratio: var(--eg-ratio);
+}
+
+/* Slider mode. Thumbnails keep their aspect ratio here, so tile heights differ
+   and every level of the slider needs to center them explicitly.
+
+   The track: Glide's core CSS gives .glide__slide a `height: 100%`, which
+   resolves to auto against the content-sized track. The cross size is therefore
+   not `auto`, so stretch does not apply and every slide would sit at the top of
+   a track as tall as the tallest slide. */
+.eventgallery-gridlist > .glide {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.eventgallery-gridlist .glide__slides {
+	align-items: center;
+}
+
+.eventgallery-gridlist .glide__slide {
+	.eg-grid-columns(@eg-tile-min-squares);
+	gap: var(--eg-gap);
+	align-items: center;
+}

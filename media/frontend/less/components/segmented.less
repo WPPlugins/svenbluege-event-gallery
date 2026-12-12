@@ -1,0 +1,60 @@
+/*
+ * eg-segmented: a few choices side by side in one pill, of which one is active - the page sizes
+ * above the images of an event (snippets/event/inc/paging_top). The group is a role="group"
+ * with a name; every __item is a link (or a button) with its own target, the active one carries
+ * aria-current="true" and is filled with the accent, the others are text on the surface and take
+ * the soft accent under the pointer. The track is as high as a small control
+ * (--eg-control-height-sm), an item at least 2rem high and 2.5rem wide - 44 px high and wide under
+ * a coarse pointer (below); it never wraps inside. A
+ * place which needs narrower items sets --eg-segmented-item-min and --eg-segmented-item-pad on an
+ * ancestor (the toolbar of the paging in a narrow container).
+ */
+.eg-segmented {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 1px;
+  border: 1px solid var(--eg-border-strong);
+  border-radius: var(--eg-radius-pill);
+  background: var(--eg-surface);
+}
+
+.eg-segmented__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--eg-segmented-item-min, 2.5rem);
+  min-height: 2rem;
+  padding: 0 var(--eg-segmented-item-pad, var(--eg-space-3));
+  border-radius: var(--eg-radius-pill);
+  font-size: var(--eg-text-sm);
+  font-weight: var(--eg-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--eg-text);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--eg-duration) var(--eg-ease), color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-segmented__item:hover {
+  background: var(--eg-accent-soft);
+  color: var(--eg-text);
+  text-decoration: none;
+}
+
+.eg-segmented__item[aria-current="true"] {
+  background: var(--eg-accent);
+  color: var(--eg-on-accent);
+}
+
+/* A finger needs a target of 44 px (--eg-control-height), a mouse the small control of the paging:
+   the segments grow under a coarse pointer only, so the toolbar stays one line on a desktop as
+   drawn (the maintainer's answer 70; until then 32 px on a phone as well). */
+@media (pointer: coarse) {
+  .eg-segmented__item {
+    min-height: var(--eg-control-height);
+    min-width: var(--eg-control-height);
+  }
+}

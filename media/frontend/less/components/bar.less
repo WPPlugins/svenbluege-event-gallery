@@ -1,0 +1,406 @@
+/*
+ * eg-bar: a bar at the bottom of the viewport - the buy bar (the snippet imageset/orderimages
+ * keeps .eventgallery-buy-bar and .orderimages-container as the script hooks) and, as
+ * eg-bar--cart, the bar of the mini cart (snippets/cart.php) at the bottom of a page without a
+ * buy bar. A page has one bar at the bottom (the maintainer's answer 63): on an event page the
+ * toggle of the mini cart is the cart button at the start of the buy bar (__cart,
+ * minicart/CartBar.ts). __inner keeps the width of the content, __text and __count the words,
+ * __actions the buttons; in a narrow container the actions take the row and the primary button
+ * fills it. __panel is one state of the buy bar (idle, the buy mode), one at a time; it draws no
+ * box of its own, so its words and buttons stand in the line of the cart button. The bar is fixed
+ * to the viewport, so it keeps clear of the safe areas of a phone (the bottom one only where
+ * nothing stands below it).
+ */
+.eg-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--eg-z-bar);
+  background: var(--eg-surface-raised);
+  color: var(--eg-text);
+  border-top: 1px solid var(--eg-border);
+  box-shadow: var(--eg-shadow-md);
+  padding: var(--eg-space-3) var(--eg-space-4);
+  padding-bottom: ~"calc(var(--eg-space-3) + env(safe-area-inset-bottom))";
+  padding-left: ~"calc(var(--eg-space-4) + env(safe-area-inset-left))";
+  padding-right: ~"calc(var(--eg-space-4) + env(safe-area-inset-right))";
+  container-type: inline-size;
+}
+
+.eg-bar__inner {
+  max-width: var(--eg-content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2) var(--eg-space-3);
+  align-items: center;
+}
+
+/* a state of the buy bar: its words and buttons are items of the line of __inner */
+.eg-bar__panel {
+  display: contents;
+}
+
+.eg-bar__text {
+  font-size: var(--eg-text-sm);
+  color: var(--eg-text);
+}
+
+/*
+ * The sentence of the idle buy bar ("The images of this gallery are for sale.") in the place of
+ * the cart button while the cart is empty. It takes the room beside the primary button and is
+ * never higher than a control: the cart button takes its place without the bar changing its
+ * height or the primary button its place (the answer of the cart comes after the first paint).
+ */
+.eg-bar__pitch {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.eg-bar__inner:has(> .eg-bar__cart > :not([hidden])) .eg-bar__pitch {
+  display: none;
+}
+
+.eg-bar__count {
+  font-weight: var(--eg-weight-bold);
+  font-size: var(--eg-text-md);
+}
+
+.eg-bar__actions {
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--eg-space-2);
+  align-items: center;
+}
+
+@container (max-width: 36rem) {
+  .eg-bar__actions {
+    flex: 1 1 100%;
+    margin-inline-start: 0;
+  }
+
+  .eg-bar__actions .eg-btn--primary {
+    flex: 1 1 auto;
+  }
+
+  /* beside the sentence or the cart button the primary button keeps its width at the end of the
+     line, so it stays where it is when the cart button comes; three small lines at most */
+  .eg-bar__pitch {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    font-size: var(--eg-text-xs);
+    line-height: 1.2;
+  }
+
+  .eg-bar__pitch + .eg-bar__actions {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .eg-bar__pitch + .eg-bar__actions .eg-btn--primary {
+    flex: none;
+  }
+}
+
+/*
+ * A window 520 px high or less (@eg-bp-short) - a phone held sideways: the buy bar and the bar
+ * of the mini cart took 122 of 390 px, a third of the window (the maintainer's answer 57; it said
+ * 480 px, the frontend calls 520 px held sideways everywhere else). The buy bar drops
+ * its words - the pitch beside *Select images* and the help line of the buy mode with the cart
+ * button only - and takes the slim padding of the bar of the mini cart; the selection count stays
+ * on the line of the buttons and ends with an ellipsis where they leave it too little room (a
+ * screen reader hears the whole sentence of the live region). One line of buttons, 53 px of 390;
+ * the cart button stands in it (the maintainer's answer 63) and leaves it in the buy mode (answer
+ * 65, below).
+ */
+@media (max-height: @eg-bp-short) {
+  .eventgallery-buy-bar {
+    padding-top: var(--eg-space-1);
+    padding-bottom: ~"calc(var(--eg-space-1) + env(safe-area-inset-bottom))";
+  }
+
+  .eventgallery-buy-bar .eg-bar__inner {
+    flex-wrap: nowrap;
+  }
+
+  .eventgallery-buy-bar .eg-bar__text:not(:has(.selection-count)) {
+    display: none;
+  }
+
+  .eventgallery-buy-bar .eg-bar__text:has(.selection-count) {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .eventgallery-buy-bar .eg-bar__actions {
+    flex: 0 1 auto;
+    margin-inline-start: auto;
+  }
+}
+
+/*
+ * eg-bar--cart: the bar of the mini cart at the bottom of a page without a buy bar: the cart
+ * button (__toggle, below) at its start, the same outlined button as at the start of the buy bar
+ * (the maintainer's answer 78; until then one toggle across the bar with the words "Your Cart" and
+ * a chevron), which opens the panel of the mini cart. With the buy bar its toggle is the cart button of
+ * the buy bar (__cart below) and the bar stays hidden; only beside a buy bar of an override from
+ * before, which has no place for it, does it stand on top of the buy bar (--eg-buy-bar-height,
+ * which the script of the buy bar publishes; unset where there is none) and below it in the
+ * stacking order, so it slides out from behind it when the cart gets its first item; the safe
+ * area at the bottom belongs to the bar below it. Its own height is published as
+ * --eg-cart-bar-height (minicart/CartBar.ts).
+ */
+.eg-bar--cart {
+  bottom: var(--eg-buy-bar-height, 0px);
+  z-index: calc(var(--eg-z-bar) - 1);
+  padding-top: var(--eg-space-1);
+  padding-bottom: var(--eg-space-1);
+  transition: transform var(--eg-duration-slow) var(--eg-ease);
+}
+
+/* alone at the bottom of the page: the safe area of a phone below the toggle */
+body:not(:has(.eventgallery-buy-bar)) .eg-bar--cart {
+  padding-bottom: ~"calc(var(--eg-space-1) + env(safe-area-inset-bottom))";
+}
+
+/* it slides in when it appears; the duration tokens are 0 for a visitor who asked for less motion */
+@starting-style {
+  .eg-bar--cart {
+    transform: translateY(100%);
+  }
+}
+
+/*
+ * __toggle: the cart button, the toggle of the mini cart - an outlined button with the cart glyph,
+ * the count badge and the subtotal (__sum, "3 · 21.60 EUR"; the gap is the room between the two,
+ * the blank of the markup keeps them two words), named "Your Cart, items: 3, 21.60 EUR"
+ * (minicart/CartBar.ts) -, at the start of the buy bar (__cart) and of the bar of its own alike.
+ */
+.eg-bar__toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--eg-space-2);
+  min-height: var(--eg-control-height);
+  margin: 0;
+  padding: 0 var(--eg-space-3);
+  border: 1px solid var(--eg-border-strong);
+  border-radius: var(--eg-radius-sm);
+  background: var(--eg-surface);
+  color: var(--eg-text);
+  font: inherit;
+  font-weight: var(--eg-weight-medium);
+  text-align: start;
+  cursor: pointer;
+  transition: opacity var(--eg-duration) var(--eg-ease), background-color var(--eg-duration) var(--eg-ease);
+}
+
+.eg-bar__toggle:hover {
+  background: var(--eg-surface-muted);
+}
+
+.eg-bar__sum {
+  font-weight: var(--eg-weight-bold);
+  white-space: nowrap;
+}
+
+/*
+ * __cart: the place of the cart button at the start of the buy bar (variant A of the maintainer's
+ * answer 63). The toggle of the mini cart stands there; in the buy mode it shows the glyph and the
+ * count only, so the selection has the room. The place
+ * takes no room while it holds no button (an empty cart, a page without the mini cart). The
+ * button fades in when the cart gets its first item; while a cart module of the page can be seen
+ * it turns invisible and keeps its room (is-stepped-back), so nothing of the bar moves.
+ */
+.eg-bar__cart {
+  display: flex;
+  flex: none;
+}
+
+.eg-bar__cart:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+@starting-style {
+  .eg-bar__toggle:where(.eg-bar__cart > *) {
+    opacity: 0;
+  }
+}
+
+.eg-bar__sum:where(.eventgallery-buy-mode .eg-bar__cart *) {
+  display: none;
+}
+
+.eg-bar__toggle.is-stepped-back {
+  visibility: hidden;
+}
+
+/*
+ * A phone in the buy mode - a bar narrower than 36rem, or a window 520 px high or less
+ * (@eg-bp-short, a phone held sideways): the cart button leaves the bar, so the selection count
+ * and its buttons have the room (the maintainer's answer 65); it comes back when the buy mode ends.
+ * The cart stays in reach through *View cart* of the format dialog, the cart page and the module.
+ * The bar then holds no button which comes or goes with an answer of the cart: nothing of it moves
+ * when a page opens in the buy mode.
+ */
+@container (max-width: 36rem) {
+  .eg-bar__cart:where(.eventgallery-buy-mode *) {
+    display: none;
+  }
+}
+
+@media (max-height: @eg-bp-short) {
+  .eg-bar__cart:where(.eventgallery-buy-mode *) {
+    display: none;
+  }
+}
+
+/*
+ * The cart button and the primary button share one line on a phone, in German as well ("Bilder
+ * auswählen", 184 px, beside "3 · 7,50 EUR", 151 px, wrapped below 390 px): in a bar narrower
+ * than 36rem the buttons take the small side padding and the cart button the small gaps and a
+ * smaller sum; below 21rem (a phone of 360 px) the primary button beside it drops its glyph, below
+ * 20rem (340 px and less) the cart button its sum - the glyph and the count stay, its name says
+ * the subtotal. Measured for the German words with a cart of 12 items and "30,00 EUR".
+ */
+@container (max-width: 36rem) {
+  .eg-bar__inner {
+    column-gap: var(--eg-space-2);
+  }
+
+  .eg-btn:where(.eg-bar *) {
+    padding-inline: var(--eg-space-3);
+  }
+
+  .eg-bar__toggle {
+    gap: var(--eg-space-1);
+  }
+
+  .eg-bar__sum {
+    font-size: var(--eg-text-sm);
+  }
+}
+
+@container (max-width: 21rem) {
+  .eg-icon:where(.eg-bar__pitch + .eg-bar__actions .eg-btn--primary *) {
+    display: none;
+  }
+}
+
+@container (max-width: 20rem) {
+  .eg-bar__sum:where(.eg-bar__cart *) {
+    display: none;
+  }
+}
+
+/*
+ * __more: "Select all" and "Clear" of the buy mode with the button "More" (__more-toggle, the
+ * ellipsis; the maintainer's answer 78). In a bar of 48rem and more the button is hidden and the
+ * two buttons stand in the line as before; in a narrower bar - a phone, a tablet held upright -
+ * they go into the small menu (__menu) above the button, which shows while the button says
+ * aria-expanded="true" (minicart/BuyBarMenu.ts), and the buy mode is one row like the approved
+ * draft: the selection count, *Done*, *More* and *Choose format*, on a tablet with the cart button
+ * at the start. The count takes the room the buttons leave, two small lines at most (the live
+ * region says the whole sentence); *Done* takes the small padding and, up to a phone of 414 px,
+ * *Choose format* drops its glyph, so the German words fit a phone of 360 px. A bar too narrow for
+ * the count beside the buttons (320 px) puts it on a row of its own. Until the review of #1894 the
+ * menu began below 36rem, and on a tablet of 768 px the German words with the cart button broke
+ * the bar into two rows.
+ */
+.eg-bar__more,
+.eg-bar__menu {
+  display: contents;
+}
+
+.eg-bar__more-toggle {
+  display: none;
+}
+
+@container (max-width: 48rem) {
+  .eg-bar__more {
+    position: relative;
+    display: flex;
+    flex: none;
+  }
+
+  .eg-bar__more-toggle {
+    display: inline-flex;
+  }
+
+  .eg-bar__menu {
+    display: none;
+    position: absolute;
+    inset-block-end: ~"calc(100% + var(--eg-space-2))";
+    inset-inline-end: 0;
+    z-index: 1;
+    flex-direction: column;
+    gap: var(--eg-space-1);
+    min-width: 12rem;
+    padding: var(--eg-space-1);
+    border: 1px solid var(--eg-border);
+    border-radius: var(--eg-radius-md);
+    background: var(--eg-surface-raised);
+    box-shadow: var(--eg-shadow-md);
+    /* moved back inside the bar where the button stands too far from its end - the count on a row
+       of its own at 320 px (minicart/BuyBarMenu.ts keepInsideTheBar()) */
+    translate: var(--eg-bar-menu-shift, 0px) 0;
+  }
+
+  .eg-bar__more-toggle[aria-expanded="true"] + .eg-bar__menu {
+    display: flex;
+  }
+
+  .eg-btn:where(.eg-bar__menu *) {
+    justify-content: flex-start;
+    width: 100%;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .eg-btn:where(.eg-bar__menu *):hover {
+    background: var(--eg-surface-muted);
+  }
+
+  .eg-bar__text:has(> .eg-bar__count) {
+    flex: 1 1 0;
+    min-width: 4rem;
+  }
+
+  .eg-bar__count {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--eg-text-xs);
+    line-height: 1.25;
+  }
+
+  .eg-bar__text:has(> .eg-bar__count) + .eg-bar__actions {
+    flex: 0 1 auto;
+    margin-inline-start: auto;
+  }
+
+  .eg-bar__text:has(> .eg-bar__count) + .eg-bar__actions .eg-btn--primary {
+    flex: none;
+  }
+
+  .eg-bar__text:has(> .eg-bar__count) + .eg-bar__actions .eg-btn--quiet {
+    padding-inline: var(--eg-space-2);
+  }
+}
+
+/* a phone up to 414 px: *Choose format* of the buy mode without its glyph, so the count beside it keeps two
+   lines of its words (the idle primary button does the same below 21rem) */
+@container (max-width: 24rem) {
+  .eg-icon:where(.eg-bar__text:has(> .eg-bar__count) + .eg-bar__actions .eg-btn--primary *) {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+    "sitename": "My Photo Site",
+    "sender": {
+        "name": "Peter Lustig",
+        "email": "peter@example.com"
+    },
+    "recipient": {
+        "email": "anna@example.com"
+    },
+    "message": "Look at this picture, I think you'll like it!",
+    "image": {
+        "cid": "eg_shared_image",
+        "filename": "IMG_2345.jpg",
+        "title": "Sunset at the beach",
+        "caption": "Taken shortly before the sun went down.",
+        "eventname": "Summer Party 2024",
+        "link": "https://www.example.com/index.php?option=com_eventgallery&view=singleimage&folder=summer-party&file=IMG_2345.jpg",
+        "isoriginal": 0
+    }
+}
